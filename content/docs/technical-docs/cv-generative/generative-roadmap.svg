@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="现代视觉生成模型全景架构图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#4b5563" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#2c5282" />
+    </marker>
+  </defs>
+
+  <style>
+    .bg { fill: #fffff8; }
+    .panel { fill: #f6f7f9; stroke: #cbd5e1; stroke-width: 1.4; rx: 12; }
+    .panel-latent { fill: #eef4fa; stroke: #93b4d4; stroke-width: 1.6; stroke-dasharray: 6 4; rx: 14; }
+    .box { fill: #ffffff; stroke: #64748b; stroke-width: 1.5; rx: 9; }
+    .box-blue { fill: #ebf4ff; stroke: #2c5282; stroke-width: 1.6; rx: 9; }
+    .box-amber { fill: #fef9ec; stroke: #b7791f; stroke-width: 1.6; rx: 9; }
+    .box-green { fill: #edf7f1; stroke: #2f855a; stroke-width: 1.6; rx: 9; }
+    .box-purple { fill: #f5f0ff; stroke: #6b46c1; stroke-width: 1.6; rx: 9; }
+    .title { font: 700 20px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #1e293b; }
+    .subtitle { font: 400 13px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #64748b; }
+    .h2 { font: 700 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #1e293b; }
+    .h2-blue { font: 700 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #1e40af; }
+    .h2-amber { font: 700 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #975a16; }
+    .h2-green { font: 700 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #22543d; }
+    .h2-purple { font: 700 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #553c9a; }
+    .body { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #334155; }
+    .muted { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #64748b; }
+    .badge { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #475569; }
+    .line { fill: none; stroke: #4b5563; stroke-width: 1.7; marker-end: url(#arrow); }
+    .line-accent { fill: none; stroke: #2c5282; stroke-width: 1.8; marker-end: url(#arrow-accent); }
+    .line-dashed { fill: none; stroke: #6b46c1; stroke-width: 1.6; stroke-dasharray: 5 4; marker-end: url(#arrow); }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1120" height="560" />
+
+  <!-- Header -->
+  <text class="title" x="36" y="42">现代视觉生成模型全景：四大核心模块如何拼装成文生图系统</text>
+  <text class="subtitle" x="36" y="64">以 Stable Diffusion（LDM）→ SD3 / FLUX 为主线，串联空间压缩、生成范式、去噪骨干与跨模态条件控制</text>
+
+  <!-- Top Row: Conditioning (CLIP) -->
+  <rect class="panel" x="36" y="88" width="1048" height="106" />
+  <text class="badge" x="54" y="110">④ 跨模态语义对齐与条件控制（TEXT CONDITIONING）</text>
+
+  <rect class="box" x="56" y="124" width="190" height="54" />
+  <text class="h2" x="151" y="147" text-anchor="middle">自然语言 Prompt</text>
+  <text class="muted" x="151" y="166" text-anchor="middle">"一只戴墨镜的宇航员猫"</text>
+
+  <path class="line" d="M 246 151 L 296 151" />
+
+  <rect class="box-purple" x="300" y="120" width="290" height="62" />
+  <text class="h2-purple" x="445" y="144" text-anchor="middle">CLIP Text Encoder（+ T5）</text>
+  <text class="body" x="445" y="166" text-anchor="middle">对比学习对齐图文共享空间 → 条件嵌入 c</text>
+
+  <path class="line" d="M 590 151 L 644 151" />
+
+  <rect class="box-purple" x="648" y="120" width="414" height="62" />
+  <text class="h2-purple" x="855" y="144" text-anchor="middle">条件注入与引导机制</text>
+  <text class="body" x="855" y="166" text-anchor="middle">Cross-Attention / adaLN-Zero / MM-DiT + Classifier-Free Guidance</text>
+
+  <!-- Main Row: Pixel -> VAE -> Latent Generation -> VAE -> Output -->
+  <!-- Left: Input / Training Pixel Space -->
+  <rect class="box-green" x="36" y="242" width="176" height="134" />
+  <text class="badge" x="50" y="264">① 像素空间压缩</text>
+  <text class="h2-green" x="124" y="294" text-anchor="middle">VAE Encoder</text>
+  <text class="body" x="124" y="317" text-anchor="middle">高维图像 x → 潜变量 z</text>
+  <text class="muted" x="124" y="338" text-anchor="middle">重参数化 + KL 正则</text>
+  <text class="muted" x="124" y="356" text-anchor="middle">(训练期编码真实图像)</text>
+
+  <path class="line" d="M 212 309 L 254 309" />
+
+  <!-- Center: Latent Generation Box -->
+  <rect class="panel-latent" x="258" y="218" width="604" height="236" />
+  <text class="badge" x="278" y="242">低维潜空间 LATENT SPACE（大幅降低计算量，保留语义与空间结构）</text>
+
+  <!-- Generative Paradigm Sub-box -->
+  <rect class="box-blue" x="278" y="258" width="270" height="176" />
+  <text class="badge" x="292" y="280">② 生成范式演进（学什么目标）</text>
+  <text class="h2-blue" x="413" y="308" text-anchor="middle">DDPM → Score/SDE → Flow</text>
+  <text class="body" x="294" y="334">• DDPM：离散加噪，预测噪声 ε</text>
+  <text class="body" x="294" y="357">• Score / SDE：学 ∇log p(x) 与连续流</text>
+  <text class="body" x="294" y="380">• Flow Matching：直线路径，预测速度 v</text>
+  <text class="muted" x="294" y="410">共同本质：从 N(0,I) 逐步搬运到 p_data</text>
+
+  <!-- Bidirectional connection between Paradigm & Backbone -->
+  <path class="line-accent" d="M 548 332 L 580 332" />
+  <path class="line-accent" d="M 580 364 L 548 364" />
+
+  <!-- Backbone Sub-box -->
+  <rect class="box-amber" x="584" y="258" width="258" height="176" />
+  <text class="badge" x="598" y="280">③ 去噪骨干网络（用什么网络学）</text>
+  <text class="h2-amber" x="713" y="308" text-anchor="middle">U-Net  →  DiT</text>
+  <text class="body" x="600" y="334">• U-Net：卷积 + Skip + Time/Cross-Attn</text>
+  <text class="body" x="600" y="357">• 瓶颈：局部感受野、Scaling 不平滑</text>
+  <text class="body" x="600" y="380">• DiT：Patchify + Self-Attn + adaLN</text>
+  <text class="muted" x="600" y="410">解耦关系：同一范式可自由替换骨干</text>
+
+  <!-- Conditioning arrow down to Backbone -->
+  <path class="line-dashed" d="M 760 182 L 760 254" />
+  <text class="muted" x="770" y="206">注入时间步 t 与文本条件 c</text>
+
+  <!-- Right: VAE Decoder -> Generated Image -->
+  <path class="line" d="M 862 309 L 904 309" />
+
+  <rect class="box-green" x="908" y="242" width="176" height="134" />
+  <text class="badge" x="922" y="264">① 像素空间重建</text>
+  <text class="h2-green" x="996" y="294" text-anchor="middle">VAE Decoder</text>
+  <text class="body" x="996" y="317" text-anchor="middle">干净潜变量 z₀ → 图像</text>
+  <text class="muted" x="996" y="338" text-anchor="middle">还原高分辨率细节</text>
+  <text class="muted" x="996" y="356" text-anchor="middle">(推理期解码生成结果)</text>
+
+  <!-- Bottom Evolution Timeline Bar -->
+  <rect class="panel" x="36" y="476" width="1048" height="62" />
+  <text class="h2" x="56" y="512">典型组合演进：</text>
+  <text class="body" x="176" y="512">SD 1.5 / SDXL（VAE + DDPM/SDE + U-Net + CLIP）</text>
+  <text class="h2-blue" x="552" y="512">━━▶</text>
+  <text class="body" x="604" y="512">SD3 / FLUX / Sora（VAE + Flow Matching + DiT/MM-DiT + CLIP &amp; T5）</text>
+</svg>

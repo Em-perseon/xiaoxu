@@ -726,6 +726,67 @@ figure > table {
     background: #fff;
 }
 
+.doc-figure {
+    box-sizing: border-box;
+    width: 55%;
+    max-width: 55%;
+    margin: 1.4rem 0 1.8rem;
+}
+
+.doc-figure-wide {
+    box-sizing: border-box;
+    width: min(76%, 54rem);
+    max-width: none;
+    margin: 1.6rem 0 2rem;
+}
+
+.doc-figure img,
+.doc-figure-wide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    border: 1px solid rgba(90, 90, 90, 0.2);
+    border-radius: 6px;
+    background: #fff;
+}
+
+.doc-figure figcaption,
+.doc-figure-wide figcaption {
+    margin-top: 0.55rem;
+    color: #666;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.doc-figure-wide figcaption {
+    max-width: 44rem;
+}
+
+.doc-figure-compact {
+    box-sizing: border-box;
+    width: min(42%, 28rem);
+    max-width: 55%;
+    margin: 1.4rem 0 1.8rem;
+}
+
+.doc-figure-compact img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    border: 1px solid rgba(90, 90, 90, 0.2);
+    border-radius: 6px;
+    background: #fff;
+}
+
+.doc-figure-compact figcaption {
+    margin-top: 0.55rem;
+    color: #666;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
 .agent-eval-figure {
     box-sizing: border-box;
     width: min(92%, 76rem);
@@ -1049,8 +1110,12 @@ figure[role="math"] > svg {
     }
 
     .essay-main-image,
-    .blog-wide-image {
+    .blog-wide-image,
+    .doc-figure,
+    .doc-figure-wide,
+    .doc-figure-compact {
         width: 100%;
+        max-width: 100%;
     }
 
     .writing-note,

@@ -10,6 +10,15 @@
 
 #html.elem("div", attrs: (class: "timeline"))[
   #html.elem("article", attrs: (class: "timeline-item"))[
+    #html.elem("time", attrs: (datetime: "2026-12-10"))[2026 · 12 · 10]
+    #html.elem("div", attrs: (class: "timeline-content"))[
+      #html.elem("h3")[视觉生成模型的漫游指南]
+      #html.elem("p")[整理了这段时间学的 CV 生成模型脉络，顺便补齐了 CLIP 与 SDE 视角，把 VAE、DDPM、Score/SDE、Flow Matching、U-Net/DiT 到文生图条件控制串成了一个完整专题。]
+      #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/docs/technical-docs/cv-generative/")[阅读视觉生成专题 →]]
+    ]
+  ]
+
+  #html.elem("article", attrs: (class: "timeline-item"))[
     #html.elem("time", attrs: (datetime: "2026-11-25"))[2026 · 11 · 25]
     #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[初入 Design Science Research 有感]
