@@ -70,6 +70,12 @@ U-Net 最初诞生于医学图像分割任务，天然满足“输入输出同�
   [经典 U-Net 架构：左侧下采样提取语义、右侧上采样恢复分辨率，中间由横向 Skip Connection 传递多尺度空间细节。出处：Ronneberger et al. (2015), U-Net 原论文。],
 )
 
+#doc-figure(
+  "unet-skip-concat.png",
+  [Skip Connection 的具体拼接方式：将左侧编码器保存的高分辨率特征与下方上采样得到的特征沿通道维 Concat，再经卷积融合回目标通道数。出处：个人学习笔记示意图。],
+  cls: "doc-figure-compact",
+)
+
 === 带噪声时间步与条件的扩散 U-Net
 
 直接拿普通 U-Net 做扩散还不够，因为同一个网络要在 $t = 1$（微弱噪声，修细节）到 $t = 1000$（几乎纯噪声，定构图）的所有时刻复用。因此 DDPM 与 Stable Diffusion 对 U-Net 做了两项关键改造：
@@ -108,6 +114,11 @@ ViT 的主要舞台在*视觉理解*：
 *DiT（Peebles & Xie, 2023）*在 ViT 的基础上，针对潜空间扩散生成做了干净利落的改造，彻底用纯 Transformer 替代了 U-Net：
 
 1. *潜空间 Patchify：* 不直接在高维像素上切块，而是先由 *VAE Encoder* 压缩成潜变量特征图 $z_t$（如 $32 times 32 times 4$），再切成 Patch Token 序列（如 $p = 2$ 得到 $256$ 个 Token）并加上二维位置编码；
+
+#doc-figure(
+  "dit-patching-butterfly.png",
+  [DiT 的 Patchify 序列化过程：将二维带噪特征切分为小块（Patching），线性投影为 Token 序列（Tokenization），再交由多层 Transformer Block 做全局自注意力建模。出处：B 站参考视频 BV1Y8mtBpEUi。],
+)
 2. *全局 Self-Attention 建模：* 每一个 Patch Token 在每一层都能直接与画面中任意其他位置的 Token 交互，天然具备全局构图视野；
 3. *条件注入机制——adaLN-Zero（Adaptive Layer Norm）：* 这是 DiT 最关键的设计细节。不同于 U-Net 的简单相加，DiT 把时间步嵌入 $t$ 和条件嵌入 $c$ 拼合后，通过 MLP 回归出每一层 LayerNorm 的缩放系数 $gamma$、平移系数 $beta$，以及残差分支的门控缩放系数 $alpha$（初始化为 $0$，即 Zero-Initialization，保证训练初期每个 Block 近似恒等映射、大幅稳定深层训练）：
    $ "adaLN"(h, c) = gamma(c) dot.o "LayerNorm"(h) + beta(c) $

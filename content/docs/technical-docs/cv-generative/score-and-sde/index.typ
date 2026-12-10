@@ -52,6 +52,34 @@
 
 前两章反复提到，真实图像只集中在高维像素空间里极小的一片区域，记作 $p_"data" (x)$。
 
+#context {
+  if target() == "html" {
+    html.elem("figure", attrs: (class: "doc-figure-wide"))[
+      #html.elem("div", attrs: (class: "screenshot-comparison"))[
+        #html.elem("div", attrs: (class: "screenshot-comparison-item"))[
+          #html.elem("p", attrs: (class: "screenshot-label"))[高维空间中的尖峰状真实分布 $p_"data"$]
+          #image("score-pdata-3d.png", width: 100%)
+        ]
+        #html.elem("div", attrs: (class: "screenshot-comparison-item"))[
+          #html.elem("p", attrs: (class: "screenshot-label"))[清晰合理图对应高密度，失真图对应低密度]
+          #image("score-pdata-samples.png", width: 100%)
+        ]
+      ]
+      #html.elem("figcaption")[真实数据分布 $p_"data"$ 的直观理解：合理图像集中在极少数高密度尖峰上，其余广大空间概率密度接近于 0。出处：B 站 UP 主 RethinkFun Score-Based Model 教学视频笔记截图。]
+    ]
+  } else {
+    figure(
+      grid(
+        columns: (1fr, 1fr),
+        gutter: 10pt,
+        image("score-pdata-3d.png", width: 100%),
+        image("score-pdata-samples.png", width: 100%),
+      ),
+      caption: [真实数据分布 $p_"data"$ 的三维尖峰示意与高低密度样本对比。出处：B 站 UP 主 RethinkFun Score-Based Model 教学视频笔记截图。],
+    )
+  }
+}
+
 假设我们现在已经知道了 $p_"data" (x)$，想从空间里随机撒一个点，沿着概率密度增大的方向（梯度上升）把它推向真实图像分布——很快就会碰壁：*真实分布之外的广大区域几乎全是空白噪声，概率密度几乎恒为 $0$，导数也几乎是 $0$。* 随机初始点一旦落在这些低密度区，梯度根本给不出方向，完全动弹不得。
 
 #doc-figure(
@@ -73,6 +101,11 @@ $ s(x) = nabla_x log p(x) = frac(nabla_x p(x), p(x)) $
    归一化常数（配分函数）$Z(theta)$ 需要对整个几万维空间做积分，完全算不出来。但一旦取对数再对 $x$ 求梯度，$Z(theta)$ 与 $x$ 无关，求导直接为 $0$：
    $ nabla_x log p_theta (x) = -nabla_x E_theta (x) - underbrace(nabla_x log Z(theta), = 0) = -nabla_x E_theta (x) $
    因此我们可以直接训练一个神经网络 $s_theta (x)$ 去拟合向量场 $nabla_x log p(x)$，完全不用关心归一化常数。
+
+#doc-figure(
+  "score-energy-net.png",
+  [能量模型建模密度需要指数化并除以高维积分配分函数 $Z_theta$，而直接对 $log p_theta (x)$ 求梯度可以自然消掉 $Z_theta$。出处：B 站 UP 主 RethinkFun Score-Based Model 教学视频笔记截图。],
+)
 
 == 两个现实难题与多尺度加噪的解法
 

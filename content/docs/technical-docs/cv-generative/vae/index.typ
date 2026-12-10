@@ -58,6 +58,11 @@
 2. *分布极其复杂、无法解析写出：* $p_"data" (x)$ 不像正态分布或泊松分布那样只需几个参数就能刻画，像素之间存在高度非线性的语义约束（比如眼睛对称、发际线连续）。
 3. *即使写出了密度函数也很难直接采样：* 高维非归一化的复杂密度难以直接抽样。
 
+#doc-figure(
+  "vae-problem-essence.png",
+  [图像生成问题的本质与难点：在高维像素空间中，有意义的图像分布 $P(x)$ 只占极小一块核心区域，周围绝大部分都是噪声，且 $P(x)$ 过于复杂难以求解与直接采样。出处：B 站 UP 主 RethinkFun《VAE 算法讲解（BV1xFxMz1EMS）》。],
+)
+
 == 引入隐变量：从像素空间到潜空间
 
 与其在 $30000$ 维空间里硬碰硬，不如假设每张真实图像背后都由一组*低维隐变量（latent variable）* $z$ 控制——比如发量、脸型宽高比、姿态、光照等抽象因子。这样立刻带来两个好处：
@@ -65,12 +70,22 @@
 - *维度大幅降低：* 只需较少的维度就能表达图像的主要语义结构；
 - *容易采样：* 我们可以直接规定 $z$ 服从简单的先验分布 $p(z) = cal(N)(0, I)$，再交给一个神经网络（解码器）把 $z$ 映射回高维像素空间。
 
+#doc-figure(
+  "vae-latent-intro.png",
+  [引入低维隐变量（例如把 $30000$ 维图像压缩为 $128$ 维语义因子）：先从简单分布采样隐变量 $z$，再经神经网络映射回复杂的真实图像分布。出处：B 站 UP 主 RethinkFun《VAE 算法讲解（BV1xFxMz1EMS）》。],
+)
+
 == 为什么普通 Auto-Encoder 不能直接用来生成
 
 最直观的想法是先训一个*自编码器（Auto-Encoder, AE）*：
 - 编码器 $E$ 把高维图像 $x$ 压缩成低维隐向量 $z$；
 - 解码器 $D$ 再把 $z$ 还原成重建图像 $hat(x)$；
 - 训练时最小化重构误差 $norm(x - hat(x))^2$。
+
+#doc-figure(
+  "vae-ae-arch.png",
+  [经典 Auto-Encoder（自编码器）架构：Encoder 将高维图像压缩为低维 Code，Decoder 再将其还原回原始图像。出处：B 站 UP 主 RethinkFun《VAE 算法讲解（BV1xFxMz1EMS）》。],
+)
 
 那能不能训完 AE 之后扔掉编码器，在隐空间里随机采一个向量 $z$ 扔给解码器，让它画一张新图？*答案是不行的。*
 
@@ -96,10 +111,33 @@
 
 2. *用标准正态分布把所有区域“聚拢”起来：* 如果放任每个样本的 $mu$ 和 $sigma$ 自由漂移，不同样本的分布还是会散落在隐空间各处，中间仍然留有大片空白，或者方差缩成 0 退化成普通 AE。因此 VAE 引入正则约束，把每个样本编码出的分布都拉向同一个标准正态先验 $p(z) = cal(N)(0, I)$，让有效编码紧密填充在原点附近——这样推理时直接从 $cal(N)(0, I)$ 采样，落点几乎总能对应有意义的图像。
 
-#doc-figure(
-  "vae-standard-normal.png",
-  [通过 KL 正则调整各样本的均值与方差，将编码分布聚拢到标准正态先验 $cal(N)(0, I)$ 附近，消除隐空间空洞（实现时神经网络通常输出对数方差 $log sigma^2$，再取指数保证方差恒正）。出处：B 站 UP 主 RethinkFun《VAE 算法讲解（BV1xFxMz1EMS）》。],
-)
+#context {
+  if target() == "html" {
+    html.elem("figure", attrs: (class: "doc-figure-wide"))[
+      #html.elem("div", attrs: (class: "screenshot-comparison"))[
+        #html.elem("div", attrs: (class: "screenshot-comparison-item"))[
+          #html.elem("p", attrs: (class: "screenshot-label"))[未约束时：各分布散落，仍有空白]
+          #image("vae-scattered-latent.png", width: 100%)
+        ]
+        #html.elem("div", attrs: (class: "screenshot-comparison-item"))[
+          #html.elem("p", attrs: (class: "screenshot-label"))[加入 KL 正则：向标准正态聚拢]
+          #image("vae-standard-normal.png", width: 100%)
+        ]
+      ]
+      #html.elem("figcaption")[左：若不加正则，各样本编码出的分布散落各处、难以覆盖隐空间；右：通过 KL 散度调整均值与方差，将分布聚拢到标准正态先验 $cal(N)(0, I)$ 附近（实现时神经网络常输出对数方差 $log sigma^2$，再取指数保证方差恒正）。出处：B 站 UP 主 RethinkFun《VAE 算法讲解（BV1xFxMz1EMS）》。]
+    ]
+  } else {
+    figure(
+      grid(
+        columns: (1fr, 1fr),
+        gutter: 10pt,
+        image("vae-scattered-latent.png", width: 100%),
+        image("vae-standard-normal.png", width: 100%),
+      ),
+      caption: [未加 KL 约束（左）与拉向标准正态先验（右）的隐空间分布对比。出处：B 站 UP 主 RethinkFun《VAE 算法讲解（BV1xFxMz1EMS）》。],
+    )
+  }
+}
 
 == 概率符号与重参数化技巧
 
@@ -109,6 +147,11 @@
 - $p_theta (x | z)$：解码器（生成模型），给定隐变量 $z$ 生成图像 $x$ 的条件分布；
 - $p_theta (z | x) = frac(p_theta (x | z) p(z), p_theta (x))$：真实后验分布。因为分母边缘似然 $p_theta (x) = integral p_theta (x | z) p(z) dif z$ 难以积分计算，真实后验无法直接求解；
 - $q_phi (z | x) = cal(N)(z; mu_phi (x), op("diag")(sigma_phi^2 (x)))$：编码器（变分近似后验），用神经网络参数 $phi$ 来逼近真实后验 $p_theta (z | x)$。
+
+#doc-figure(
+  "vae-prob-mapping.png",
+  [概率符号与网络结构的对应关系：左侧编码器定义近似后验 $q_phi (z | x)$，中间潜空间对齐先验 $p(z)$，右侧解码器定义生成似然 $p_theta (x | z)$。出处：B 站 UP 主 RethinkFun《VAE 算法讲解（BV1xFxMz1EMS）》。],
+)
 
 === 反向传播难题与重参数化（Reparameterization Trick）
 
@@ -155,6 +198,11 @@ $
   = underbrace(-bb(E)_(z ~ q_phi (z | x)) [log p_theta (x | z)], cal(L)_"rec")
   + underbrace(D_"KL" (q_phi (z | x) || p(z)), cal(L)_"KL")
 $
+
+#doc-figure(
+  "vae-loss-overview.png",
+  [VAE 两项损失在结构上的直观落点：上方对比输入与重建图像得到重构损失 $cal(L)_"rec"$，下方约束潜空间分布贴近标准正态得到分布相似损失 $cal(L)_"KL"$。出处：B 站 UP 主 RethinkFun《VAE 算法讲解（BV1xFxMz1EMS）》。],
+)
 
 === 高斯 KL 散度的闭式解
 

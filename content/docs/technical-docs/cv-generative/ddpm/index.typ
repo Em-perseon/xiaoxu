@@ -71,6 +71,11 @@ VAE 想用解码器一步从 $z ~ cal(N)(0, I)$ 跨到清晰图像 $x$，一步�
 1. *方差不断膨胀、均值不归零：* 随着 $t$ 增大，均值始终停留在 $x_0$，方差会一直累加发散，无法让最终的 $x_T$ 收敛到均值为 $0$、方差为 $1$ 的标准正态分布 $cal(N)(0, I)$；
 2. *固定噪声步长 $beta$ 不合理：* 越往后图像已经被破坏得越模糊，若想保持与前一步相当的“破坏力度”，需要更大的 $beta_t$。因此 DDPM 采用随时间递增的*方差调度（noise schedule）* $0 < beta_1 < beta_2 < dots < beta_T < 1$（例如从 $10^(-4)$ 线性递增到 $0.02$）。
 
+#doc-figure(
+  "ddpm-naive-noise.png",
+  [若采用朴素叠加 $x_t = x_0 + t beta epsilon$，均值始终停留在原图 $x_0$ 且方差不断发散，无法收敛到标准正态分布 $cal(N)(0, I)$。出处：B 站 UP 主 RethinkFun 扩散模型教学视频笔记截图。],
+)
+
 === 缩放加噪公式与一步采样闭式
 
 为保证方差守恒且最终收敛到 $cal(N)(0, I)$，DDPM 在加噪前先对上一帧按 $sqrt(1 - beta_t)$ 缩小：
@@ -113,6 +118,11 @@ $
   = q(x_t | x_(t-1)) frac(q(x_(t-1) | x_0), q(x_t | x_0))
 $
 
+#doc-figure(
+  "ddpm-bayes-graph.png",
+  [引入原图 $x_0$ 后，逆向条件分布 $q(x_(t-1) | x_t, x_0)$ 可以通过贝叶斯公式完全由已知的前向分布表示出来，并成为神经网络 $p_theta (x_(t-1) | x_t)$ 的拟合目标。出处：B 站 UP 主 RethinkFun 扩散模型教学视频笔记截图。],
+)
+
 把三个高斯密度相乘并配方整理，可以得到一个精确的高斯分布 $cal(N)(x_(t-1); tilde(mu)_t (x_t, x_0), tilde(beta)_t I)$，其中方差是与图像无关的常数：
 
 $ tilde(beta)_t = frac(1 - bar(alpha)_(t-1), 1 - bar(alpha)_t) beta_t $
@@ -152,6 +162,11 @@ $ x_(t-1) = frac(1, sqrt(alpha_t)) (x_t - frac(beta_t, sqrt(1 - bar(alpha)_t)) e
 
 1. *取原图（或潜变量）：* 从训练集取出 $x_0 in bb(R)^(3 times 64 times 64)$（在 Latent Diffusion 中则是 VAE 编码出的 $z_0$）。
 2. *DDPM 一步加噪：* 随机抽时间步 $t ~ "Uniform"{1, dots, T}$ 与同形状高斯噪声 $epsilon ~ cal(N)(0, I)$，算出 $x_t = sqrt(bar(alpha)_t) x_0 + sqrt(1 - bar(alpha)_t) epsilon$。
+
+#doc-figure(
+  "ddpm-add-noise-cat.png",
+  [训练期一步加噪示意：原始图像 $x_0$ 与随机高斯噪声 $epsilon$ 按调度系数混合得到带噪图像 $x_500$（此步纯属数学加噪，U-Net 或 DiT 尚未参与计算）。出处：个人学习笔记示意图。],
+)
 3. *骨干网络预测噪声：* 把 $(x_t, t)$ 送入网络，得到 $hat(epsilon) = epsilon_theta (x_t, t)$。
 4. *计算 MSE Loss 并反传：* 计算 $cal(L) = norm(epsilon - hat(epsilon))^2$。
    - 若骨干是 *U-Net*，就更新 U-Net 内部的卷积核、时间步嵌入与 Attention 参数；
