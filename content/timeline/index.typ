@@ -12,6 +12,15 @@
   #html.elem("article", attrs: (class: "timeline-item"))[
     #html.elem("time", attrs: (datetime: "2026-12-10"))[2026 · 12 · 10]
     #html.elem("div", attrs: (class: "timeline-content"))[
+      #html.elem("h3")[关于秩序感]
+      #html.elem("p")[一次久违的自省：聊聊 AI 与短视频带来的时间碎片化，怀念曾经连贯充实的日子，也在新环境里试着慢慢找回自己的秩序感。]
+      #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/blog/sense-of-order/")[阅读文章 →]]
+    ]
+  ]
+
+  #html.elem("article", attrs: (class: "timeline-item"))[
+    #html.elem("time", attrs: (datetime: "2026-12-10"))[2026 · 12 · 10]
+    #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[视觉生成模型的漫游指南]
       #html.elem("p")[整理了这段时间学的 CV 生成模型脉络，顺便补齐了 CLIP 与 SDE 视角，把 VAE、DDPM、Score/SDE、Flow Matching、U-Net/DiT 到文生图条件控制串成了一个完整专题。]
       #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/docs/technical-docs/cv-generative/")[阅读视觉生成专题 →]]
@@ -212,15 +221,6 @@
       #html.elem("h3")[文档体系]
       #html.elem("p")[建立“大语言模型的漫游指南”与检索增强生成内容框架，同时加入高级计量经济学和高级微观经济学分类。]
       #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/docs/")[浏览文档 →]]
-    ]
-  ]
-
-  #html.elem("article", attrs: (class: "timeline-item"))[
-    #html.elem("time", attrs: (datetime: "2026-06-25"))[2026 · 06 · 25]
-    #html.elem("div", attrs: (class: "timeline-content"))[
-      #html.elem("h3")[一次讨论]
-      #html.elem("p")[记录一段值得留下的讨论。]
-      #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/blog/2026-06-25-discussion/")[阅读随笔 →]]
     ]
   ]
 
