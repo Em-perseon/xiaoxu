@@ -66,7 +66,7 @@ CLIP 的结构非常简洁，是一个对称的*双塔（Dual-Encoder）*架构�
 2. *文本编码器（Text Encoder $f_T$）：* 采用 Causal Transformer，将自然语言文本 $T$ 分词后编码为文本特征向量（取 `[EOS]` 位置的表示）；
 3. *线性投影与 $L_2$ 归一化：* 两个编码器的输出分别经过线性投影头 $W_I, W_T$ 映射到相同维度 $d$，再做 $L_2$ 归一化，落到单位超球面上：
 
-$ u_i = frac(W_I f_I(I_i), norm(W_I f_I(I_i))_2), quad v_j = frac(W_T f_T(T_j), norm(W_T f_T(T_j))_2) $
+$ u_i = frac(W_I f_I (I_i), norm(W_I f_I (I_i))_2), quad v_j = frac(W_T f_T (T_j), norm(W_T f_T (T_j))_2) $
 
 由于向量都在单位球面上，任意一张图 $I_i$ 与任意一段文字 $T_j$ 之间的语义相似度，直接就是它们的点积（余弦相似度）：$u_i^top v_j$。
 
@@ -126,14 +126,14 @@ CLIP Text Encoder 输出文本的 Token 序列特征 $c_"seq"$（逐词细粒度
 
 光把文本条件 $c$ 塞进网络，生成结果往往还是偏保守、不够贴合 Prompt。现代扩散与 Flow Matching 模型几乎标配 *无分类器引导（Classifier-Free Guidance, CFG）*：
 
-- *训练时：* 以一定概率（如 10%）把文本条件 $c$ 随机置空（替换为空字符串 `""` 的嵌入 $emptyset$），让同一个网络同时学会*条件预测* $epsilon_theta(x_t, t, c)$ 和*无条件预测* $epsilon_theta(x_t, t, emptyset)$。
+- *训练时：* 以一定概率（如 10%）把文本条件 $c$ 随机置空（替换为空字符串 `""` 的嵌入 $emptyset$），让同一个网络同时学会*条件预测* $epsilon_theta (x_t, t, c)$ 和*无条件预测* $epsilon_theta (x_t, t, emptyset)$。
 - *推理时：* 每一步做两次前向推理（有条件与无条件），沿着“条件相对于无条件的偏移方向”放大 $w$ 倍（通常 $w approx 5$–$7.5$）：
 
-$ tilde(epsilon)_theta(x_t, t, c) = epsilon_theta(x_t, t, emptyset) + w dot (epsilon_theta(x_t, t, c) - epsilon_theta(x_t, t, emptyset)) $
+$ tilde(epsilon)_theta (x_t, t, c) = epsilon_theta (x_t, t, emptyset) + w dot (epsilon_theta (x_t, t, c) - epsilon_theta (x_t, t, emptyset)) $
 
 （在 Flow Matching 中，把噪声 $epsilon_theta$ 直接换成速度场 $v_theta$，形式完全一致。）
 
-直觉上，$epsilon_theta(x_t, t, c) - epsilon_theta(x_t, t, emptyset)$ 正是“文字 Prompt 额外施加的语义推力”。增大引导系数 $w$，画面会更严格地遵循文本描述、构图更锐利，但 $w$ 过大也会牺牲多样性、导致过饱和。
+直觉上，$epsilon_theta (x_t, t, c) - epsilon_theta (x_t, t, emptyset)$ 正是“文字 Prompt 额外施加的语义推力”。增大引导系数 $w$，画面会更严格地遵循文本描述、构图更锐利，但 $w$ 过大也会牺牲多样性、导致过饱和。
 
 #note-box("CLIP 的短板与现代多编码器组合")[
   CLIP 虽然对齐了视觉语义，但也有两个广为人知的局限：

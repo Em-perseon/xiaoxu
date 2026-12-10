@@ -66,32 +66,32 @@
 要把“概率密度流动”写成可训练的数学对象，只需要理清四个概念：
 
 1. *轨迹（Trajectory）：* 单个样本粒子从 $t = 0$ 到 $t = 1$ 随时间移动留下的路径 $x_t$，起点 $x_0 ~ p_0$，终点 $x_1 ~ p_1$。
-2. *向量场 / 速度场（Vector Field / Velocity Field）：* 一个随位置和时间变化的函数 $v_t(x): [0, 1] times bb(R)^d arrow.r bb(R)^d$，它规定了在时刻 $t$、处于位置 $x$ 的粒子应该朝哪个方向、以多快的速度移动。
-3. *流（Flow）：* 一族随时间演化的空间映射 $psi_t: bb(R)^d arrow.r bb(R)^d$，把任意起点 $x_0$ 映射到它在时刻 $t$ 所处的新位置 $psi_t(x_0)$，且满足初始条件 $psi_0(x_0) = x_0$。
+2. *向量场 / 速度场（Vector Field / Velocity Field）：* 一个随位置和时间变化的函数 $v_t (x): [0, 1] times bb(R)^d arrow.r bb(R)^d$，它规定了在时刻 $t$、处于位置 $x$ 的粒子应该朝哪个方向、以多快的速度移动。
+3. *流（Flow）：* 一族随时间演化的空间映射 $psi_t: bb(R)^d arrow.r bb(R)^d$，把任意起点 $x_0$ 映射到它在时刻 $t$ 所处的新位置 $psi_t (x_0)$，且满足初始条件 $psi_0 (x_0) = x_0$。
 4. *向量场与流的关系（常微分方程 ODE）：* 流 $psi_t$ 正是由速度场 $v_t$ 积分生成的：
 
-$ frac(dif, dif t) psi_t(x) = v_t(psi_t(x)), quad psi_0(x) = x $
+$ frac(dif, dif t) psi_t (x) = v_t (psi_t (x)), quad psi_0 (x) = x $
 
-反过来说，只要神经网络学好了速度场 $v_theta(x, t)$，推理生成就非常简单：先从 $p_0 = cal(N)(0, I)$ 采一个随机噪声点 $x_0$，然后用最基础的欧拉法（或中点法、Runge-Kutta 等 ODE 求解器）从 $t = 0$ 一路积分走到 $t = 1$：
+反过来说，只要神经网络学好了速度场 $v_theta (x, t)$，推理生成就非常简单：先从 $p_0 = cal(N)(0, I)$ 采一个随机噪声点 $x_0$，然后用最基础的欧拉法（或中点法、Runge-Kutta 等 ODE 求解器）从 $t = 0$ 一路积分走到 $t = 1$：
 
-$ x_(t + Delta t) = x_t + Delta t dot v_theta(x_t, t) $
+$ x_(t + Delta t) = x_t + Delta t dot v_theta (x_t, t) $
 
 #doc-figure(
   "fm-vector-field-flow.png",
-  [向量场（速度场）与流（粒子轨迹族）的关系：给定每个位置的瞬时速度，从任意初始点 $x_0$ 出发沿常微分方程积分即可确定唯一轨迹 $psi_t(x_0)$。出处：B 站 UP 主 RethinkFun Flow Matching 教学视频笔记截图。],
+  [向量场（速度场）与流（粒子轨迹族）的关系：给定每个位置的瞬时速度，从任意初始点 $x_0$ 出发沿常微分方程积分即可确定唯一轨迹 $psi_t (x_0)$。出处：B 站 UP 主 RethinkFun Flow Matching 教学视频笔记截图。],
 )
 
 == Conditional Flow Matching：为什么“不可算的目标”变成了一行 MSE
 
 如果我们直接写理想的边际速度场回归损失：
 
-$ cal(L)_"FM"(theta) = bb(E)_(t ~ "Uniform"[0, 1], x ~ p_t) [norm(v_theta(x, t) - u_t(x))^2] $
+$ cal(L)_"FM" (theta) = bb(E)_(t ~ "Uniform"[0, 1], x ~ p_t) [norm(v_theta (x, t) - u_t (x))^2] $
 
-这里遇到和 DDPM 贝叶斯推导一模一样的拦路虎：边际概率路径 $p_t(x)$ 和边际速度场 $u_t(x)$ 涉及对所有训练数据求平均，根本写不出来。
+这里遇到和 DDPM 贝叶斯推导一模一样的拦路虎：边际概率路径 $p_t (x)$ 和边际速度场 $u_t (x)$ 涉及对所有训练数据求平均，根本写不出来。
 
-Lipman et al.（2023）证明了一个极其漂亮的定理（*Conditional Flow Matching, CFM*）：*把目标换成“给定某一个具体训练样本 $x_1$ 时的条件速度场 $u_t(x | x_1)$”，最小化条件损失产生的梯度与最小化边际损失完全等价！*
+Lipman et al.（2023）证明了一个极其漂亮的定理（*Conditional Flow Matching, CFM*）：*把目标换成“给定某一个具体训练样本 $x_1$ 时的条件速度场 $u_t (x | x_1)$”，最小化条件损失产生的梯度与最小化边际损失完全等价！*
 
-$ cal(L)_"CFM"(theta) = bb(E)_(t, x_0 ~ p_0, x_1 ~ p_"data") [norm(v_theta(x_t, t) - u_t(x_t | x_0, x_1))^2] $
+$ cal(L)_"CFM" (theta) = bb(E)_(t, x_0 ~ p_0, x_1 ~ p_"data") [norm(v_theta (x_t, t) - u_t (x_t | x_0, x_1))^2] $
 
 === 最优传输直线路径（Rectified Flow / OT Path）
 
@@ -101,16 +101,16 @@ $ x_t = (1 - t) x_0 + t x_1, quad t in [0, 1] $
 
 对时间 $t$ 求导，这条直线路径上每时每刻的速度竟然是一个*与时间无关的常数向量*：
 
-$ u_t(x_t | x_0, x_1) = frac(dif x_t, dif t) = x_1 - x_0 $
+$ u_t (x_t | x_0, x_1) = frac(dif x_t, dif t) = x_1 - x_0 $
 
 于是整个 Flow Matching 的训练过程简洁到了极致：
 
 1. 采一个真实样本 $x_1 ~ p_"data"$（实际常为 VAE 编码后的潜变量 $z_1$）；
 2. 采一个同形状标准高斯噪声 $x_0 ~ cal(N)(0, I)$ 和随机时间 $t ~ "Uniform"[0, 1]$；
 3. 线性插值构造中间态 $x_t = (1 - t) x_0 + t x_1$；
-4. 让网络（U-Net 或 DiT）预测当前速度 $v_theta(x_t, t)$，最小化最朴素的均方误差：
+4. 让网络（U-Net 或 DiT）预测当前速度 $v_theta (x_t, t)$，最小化最朴素的均方误差：
 
-$ cal(L)_"CFM"(theta) = bb(E)_(t, x_0, x_1) [norm(v_theta(x_t, t) - (x_1 - x_0))^2] $
+$ cal(L)_"CFM" (theta) = bb(E)_(t, x_0, x_1) [norm(v_theta (x_t, t) - (x_1 - x_0))^2] $
 
 #note-box("为什么直线路径让采样快得多")[
   在 DDPM 中，前向轨迹是弯曲的三角/根号调度，逆向还要不断注入随机噪声，数值求解时步长稍微迈大一点就会偏离轨道，因此往往需要 50–1000 步。
@@ -133,10 +133,10 @@ $ cal(L)_"CFM"(theta) = bb(E)_(t, x_0, x_1) [norm(v_theta(x_t, t) - (x_1 - x_0))
     [*如何从噪声生成*],
     [*核心特点与定位*],
   ),
-  [*VAE*], [近似后验 $q_phi(z|x)$ 与解码似然 $p_theta(x|z)$], [一次前向解码 $z arrow.r x$], [单步生成易偏糊，但提供平滑低维潜空间底座],
-  [*DDPM*], [离散时间步噪声 $epsilon_theta(x_t, t)$], [多步随机去噪马尔可夫链], [画质高、多样性强，但轨迹弯曲、采样步数多],
-  [*Score / SDE*], [对数密度梯度 $nabla_x log p_t(x)$], [退火朗之万 / 逆向 SDE / 概率流 ODE], [消去配分函数，用 SDE 统一 DDPM 与 Score],
-  [*Flow Matching*], [连续时间速度场 $v_theta(x_t, t)$], [确定性 ODE 数值积分], [直线传输路径、训练稳定、少步高效，SD3/FLUX 主流],
+  [*VAE*], [近似后验 $q_phi (z|x)$ 与解码似然 $p_theta (x|z)$], [一次前向解码 $z arrow.r x$], [单步生成易偏糊，但提供平滑低维潜空间底座],
+  [*DDPM*], [离散时间步噪声 $epsilon_theta (x_t, t)$], [多步随机去噪马尔可夫链], [画质高、多样性强，但轨迹弯曲、采样步数多],
+  [*Score / SDE*], [对数密度梯度 $nabla_x log p_t (x)$], [退火朗之万 / 逆向 SDE / 概率流 ODE], [消去配分函数，用 SDE 统一 DDPM 与 Score],
+  [*Flow Matching*], [连续时间速度场 $v_theta (x_t, t)$], [确定性 ODE 数值积分], [直线传输路径、训练稳定、少步高效，SD3/FLUX 主流],
 )
 
 从工程上看，现代大模型（如 Stable Diffusion 3、FLUX）正是把两端强强联合：先用 *VAE* 把图像压进低维潜空间，再在潜空间里用 *Flow Matching* 做直线概率流生成。

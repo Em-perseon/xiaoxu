@@ -113,13 +113,13 @@ $
   = q(x_t | x_(t-1)) frac(q(x_(t-1) | x_0), q(x_t | x_0))
 $
 
-把三个高斯密度相乘并配方整理，可以得到一个精确的高斯分布 $cal(N)(x_(t-1); tilde(mu)_t(x_t, x_0), tilde(beta)_t I)$，其中方差是与图像无关的常数：
+把三个高斯密度相乘并配方整理，可以得到一个精确的高斯分布 $cal(N)(x_(t-1); tilde(mu)_t (x_t, x_0), tilde(beta)_t I)$，其中方差是与图像无关的常数：
 
 $ tilde(beta)_t = frac(1 - bar(alpha)_(t-1), 1 - bar(alpha)_t) beta_t $
 
 均值则是 $x_t$ 与 $x_0$ 的加权组合：
 
-$ tilde(mu)_t(x_t, x_0) = frac(sqrt(bar(alpha)_(t-1)) beta_t, 1 - bar(alpha)_t) x_0 + frac(sqrt(alpha_t)(1 - bar(alpha)_(t-1)), 1 - bar(alpha)_t) x_t $
+$ tilde(mu)_t (x_t, x_0) = frac(sqrt(bar(alpha)_(t-1)) beta_t, 1 - bar(alpha)_t) x_0 + frac(sqrt(alpha_t)(1 - bar(alpha)_(t-1)), 1 - bar(alpha)_t) x_t $
 
 === 为什么神经网络改成“预测噪声”
 
@@ -129,17 +129,17 @@ $ tilde(mu)_t(x_t, x_0) = frac(sqrt(bar(alpha)_(t-1)) beta_t, 1 - bar(alpha)_t) 
 
 $ x_0 = frac(1, sqrt(bar(alpha)_t)) (x_t - sqrt(1 - bar(alpha)_t) epsilon) $
 
-代入 $tilde(mu)_t(x_t, x_0)$ 并化简，神奇的事情发生了——$x_0$ 彻底消失，逆向均值只依赖当前带噪图 $x_t$ 和加进去的噪声 $epsilon$：
+代入 $tilde(mu)_t (x_t, x_0)$ 并化简，神奇的事情发生了——$x_0$ 彻底消失，逆向均值只依赖当前带噪图 $x_t$ 和加进去的噪声 $epsilon$：
 
 $ tilde(mu)_t = frac(1, sqrt(alpha_t)) (x_t - frac(beta_t, sqrt(1 - bar(alpha)_t)) epsilon) $
 
-因此，我们只需训练一个神经网络 $epsilon_theta(x_t, t)$，在*训练阶段*（此时有真实图像 $x_0$，也有我们亲手加进去的真实噪声 $epsilon$）学习预测这份噪声：
+因此，我们只需训练一个神经网络 $epsilon_theta (x_t, t)$，在*训练阶段*（此时有真实图像 $x_0$，也有我们亲手加进去的真实噪声 $epsilon$）学习预测这份噪声：
 
-$ cal(L)_"simple" = bb(E)_(t, x_0, epsilon) [norm(epsilon - epsilon_theta(sqrt(bar(alpha)_t) x_0 + sqrt(1 - bar(alpha)_t) epsilon, t))^2] $
+$ cal(L)_"simple" = bb(E)_(t, x_0, epsilon) [norm(epsilon - epsilon_theta (sqrt(bar(alpha)_t) x_0 + sqrt(1 - bar(alpha)_t) epsilon, t))^2] $
 
-等到*推理阶段*，网络看到纯噪声 $x_t$，预测出噪声 $hat(epsilon) = epsilon_theta(x_t, t)$，代入上面的均值公式，就能算出下一步的分布均值 $mu_theta(x_t, t)$，再叠加一点随机扰动采出 $x_(t-1)$：
+等到*推理阶段*，网络看到纯噪声 $x_t$，预测出噪声 $hat(epsilon) = epsilon_theta (x_t, t)$，代入上面的均值公式，就能算出下一步的分布均值 $mu_theta (x_t, t)$，再叠加一点随机扰动采出 $x_(t-1)$：
 
-$ x_(t-1) = frac(1, sqrt(alpha_t)) (x_t - frac(beta_t, sqrt(1 - bar(alpha)_t)) epsilon_theta(x_t, t)) + sigma_t z, quad z ~ cal(N)(0, I) $
+$ x_(t-1) = frac(1, sqrt(alpha_t)) (x_t - frac(beta_t, sqrt(1 - bar(alpha)_t)) epsilon_theta (x_t, t)) + sigma_t z, quad z ~ cal(N)(0, I) $
 
 #doc-figure(
   "ddpm-intuition-eyes.png",
@@ -152,7 +152,7 @@ $ x_(t-1) = frac(1, sqrt(alpha_t)) (x_t - frac(beta_t, sqrt(1 - bar(alpha)_t)) e
 
 1. *取原图（或潜变量）：* 从训练集取出 $x_0 in bb(R)^(3 times 64 times 64)$（在 Latent Diffusion 中则是 VAE 编码出的 $z_0$）。
 2. *DDPM 一步加噪：* 随机抽时间步 $t ~ "Uniform"{1, dots, T}$ 与同形状高斯噪声 $epsilon ~ cal(N)(0, I)$，算出 $x_t = sqrt(bar(alpha)_t) x_0 + sqrt(1 - bar(alpha)_t) epsilon$。
-3. *骨干网络预测噪声：* 把 $(x_t, t)$ 送入网络，得到 $hat(epsilon) = epsilon_theta(x_t, t)$。
+3. *骨干网络预测噪声：* 把 $(x_t, t)$ 送入网络，得到 $hat(epsilon) = epsilon_theta (x_t, t)$。
 4. *计算 MSE Loss 并反传：* 计算 $cal(L) = norm(epsilon - hat(epsilon))^2$。
    - 若骨干是 *U-Net*，就更新 U-Net 内部的卷积核、时间步嵌入与 Attention 参数；
    - 若骨干是 *DiT*，就更新 DiT 内部的 Patchify、$Q/K/V$、MLP 与 adaLN 参数。

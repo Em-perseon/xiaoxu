@@ -50,12 +50,12 @@
 
 == 图片生成问题的本质与难点
 
-一张 $100 times 100$ 的 RGB 彩色图像，本质上是一个 $30000$ 维的向量。把每个像素看成一个随机变量，整个图像数据集对应的就是这几万维空间上的一个联合概率分布 $p_"data"(x)$。
+一张 $100 times 100$ 的 RGB 彩色图像，本质上是一个 $30000$ 维的向量。把每个像素看成一个随机变量，整个图像数据集对应的就是这几万维空间上的一个联合概率分布 $p_"data" (x)$。
 
-如果我们真的掌握了 $p_"data"(x)$，图像生成就很简单：直接从 $p_"data"(x)$ 里采样即可。但现实中有三大障碍：
+如果我们真的掌握了 $p_"data" (x)$，图像生成就很简单：直接从 $p_"data" (x)$ 里采样即可。但现实中有三大障碍：
 
 1. *有效区域极度稀疏：* 在几万维空间里，像“清晰人脸”这样有意义的图像只占微乎其微的一小块流形，绝大多数坐标对应的都是毫无意义的雪花噪声。
-2. *分布极其复杂、无法解析写出：* $p_"data"(x)$ 不像正态分布或泊松分布那样只需几个参数就能刻画，像素之间存在高度非线性的语义约束（比如眼睛对称、发际线连续）。
+2. *分布极其复杂、无法解析写出：* $p_"data" (x)$ 不像正态分布或泊松分布那样只需几个参数就能刻画，像素之间存在高度非线性的语义约束（比如眼睛对称、发际线连续）。
 3. *即使写出了密度函数也很难直接采样：* 高维非归一化的复杂密度难以直接抽样。
 
 == 引入隐变量：从像素空间到潜空间
@@ -83,7 +83,7 @@
 
 == VAE 的核心思想：从“映射成点”到“映射成分布”
 
-*变分自编码器（Variational Autoencoder, VAE）*的突破非常巧妙：不再让编码器把一张图片映射成一个确定点，而是映射成一个*高斯分布* $cal(N)(mu(x), op("diag")(sigma^2(x)))$，然后从这个分布中随机采样一个 $z$ 送入解码器，要求还原出原图。
+*变分自编码器（Variational Autoencoder, VAE）*的突破非常巧妙：不再让编码器把一张图片映射成一个确定点，而是映射成一个*高斯分布* $cal(N)(mu(x), op("diag")(sigma^2 (x)))$，然后从这个分布中随机采样一个 $z$ 送入解码器，要求还原出原图。
 
 这样一来，隐空间的性质发生了根本变化：
 
@@ -106,9 +106,9 @@
 === 核心符号定义
 
 - $p(z) = cal(N)(0, I)$：隐变量的先验分布；
-- $p_theta(x | z)$：解码器（生成模型），给定隐变量 $z$ 生成图像 $x$ 的条件分布；
-- $p_theta(z | x) = frac(p_theta(x | z) p(z), p_theta(x))$：真实后验分布。因为分母边缘似然 $p_theta(x) = integral p_theta(x | z) p(z) dif z$ 难以积分计算，真实后验无法直接求解；
-- $q_phi(z | x) = cal(N)(z; mu_phi(x), op("diag")(sigma_phi^2(x)))$：编码器（变分近似后验），用神经网络参数 $phi$ 来逼近真实后验 $p_theta(z | x)$。
+- $p_theta (x | z)$：解码器（生成模型），给定隐变量 $z$ 生成图像 $x$ 的条件分布；
+- $p_theta (z | x) = frac(p_theta (x | z) p(z), p_theta (x))$：真实后验分布。因为分母边缘似然 $p_theta (x) = integral p_theta (x | z) p(z) dif z$ 难以积分计算，真实后验无法直接求解；
+- $q_phi (z | x) = cal(N)(z; mu_phi (x), op("diag")(sigma_phi^2 (x)))$：编码器（变分近似后验），用神经网络参数 $phi$ 来逼近真实后验 $p_theta (z | x)$。
 
 === 反向传播难题与重参数化（Reparameterization Trick）
 
@@ -121,44 +121,44 @@
 
 *重参数化技巧*把“随机性”从计算图的参数路径里剥离出来：先从固定分布独立采样一个标准高斯噪声 $epsilon ~ cal(N)(0, I)$，再通过确定性仿射变换构造隐变量：
 
-$ z = mu_phi(x) + sigma_phi(x) dot.o epsilon, quad epsilon ~ cal(N)(0, I) $
+$ z = mu_phi (x) + sigma_phi (x) dot.o epsilon, quad epsilon ~ cal(N)(0, I) $
 
 此时 $z$ 对 $mu_phi$ 和 $sigma_phi$ 都是光滑可微的，梯度就能畅通无阻地反向传播回编码器。
 
 == ELBO 与 VAE 损失函数的数学推导
 
-我们的终极目标是最大化训练数据的对数似然 $log p_theta(x)$。引入任意近似后验分布 $q_phi(z | x)$，利用贝叶斯恒等式可以将其严格拆成两项：
+我们的终极目标是最大化训练数据的对数似然 $log p_theta (x)$。引入任意近似后验分布 $q_phi (z | x)$，利用贝叶斯恒等式可以将其严格拆成两项：
 
 $
-  log p_theta(x)
-  &= integral q_phi(z | x) log p_theta(x) dif z \
-  &= integral q_phi(z | x) log frac(p_theta(x, z), p_theta(z | x)) dif z \
-  &= integral q_phi(z | x) log (frac(p_theta(x, z), q_phi(z | x)) dot frac(q_phi(z | x), p_theta(z | x))) dif z \
-  &= underbrace(integral q_phi(z | x) log frac(p_theta(x, z), q_phi(z | x)) dif z, "ELBO" (theta, phi; x))
-   + underbrace(D_"KL"(q_phi(z | x) || p_theta(z | x)), >= 0)
+  log p_theta (x)
+  &= integral q_phi (z | x) log p_theta (x) dif z \
+  &= integral q_phi (z | x) log frac(p_theta (x, z), p_theta (z | x)) dif z \
+  &= integral q_phi (z | x) log (frac(p_theta (x, z), q_phi (z | x)) dot frac(q_phi (z | x), p_theta (z | x))) dif z \
+  &= underbrace(integral q_phi (z | x) log frac(p_theta (x, z), q_phi (z | x)) dif z, "ELBO" (theta, phi; x))
+   + underbrace(D_"KL" (q_phi (z | x) || p_theta (z | x)), >= 0)
 $
 
-因为 KL 散度恒非负，所以第一项是 $log p_theta(x)$ 的*证据下界（Evidence Lower Bound, ELBO）*。最大化 ELBO 不仅能抬高数据似然下界，还会顺带压低 $D_"KL"(q_phi(z | x) || p_theta(z | x))$，让近似后验越来越贴近真实后验。
+因为 KL 散度恒非负，所以第一项是 $log p_theta (x)$ 的*证据下界（Evidence Lower Bound, ELBO）*。最大化 ELBO 不仅能抬高数据似然下界，还会顺带压低 $D_"KL" (q_phi (z | x) || p_theta (z | x))$，让近似后验越来越贴近真实后验。
 
-将联合分布展开为 $p_theta(x, z) = p_theta(x | z) p(z)$，ELBO 可以写成极其优雅的两项：
+将联合分布展开为 $p_theta (x, z) = p_theta (x | z) p(z)$，ELBO 可以写成极其优雅的两项：
 
 $
   "ELBO"(theta, phi; x)
-  = bb(E)_(z ~ q_phi(z | x))[log p_theta(x | z)]
-    - D_"KL"(q_phi(z | x) || p(z))
+  = bb(E)_(z ~ q_phi (z | x))[log p_theta (x | z)]
+    - D_"KL" (q_phi (z | x) || p(z))
 $
 
-取负号即得到最小化的 *VAE 损失函数*：
+取负号即得到最小化的 *VAE 损失函数*（第一项为重构损失 $cal(L)_"rec"$，第二项为 KL 正则项 $cal(L)_"KL"$）：
 
 $
   cal(L)_"VAE"
-  = underbrace(-bb(E)_(z ~ q_phi(z | x))[log p_theta(x | z)], cal(L)_"rec" "（重构损失）")
-  + underbrace(D_"KL"(q_phi(z | x) || p(z)), cal(L)_"KL" "（正则项）")
+  = underbrace(-bb(E)_(z ~ q_phi (z | x)) [log p_theta (x | z)], cal(L)_"rec")
+  + underbrace(D_"KL" (q_phi (z | x) || p(z)), cal(L)_"KL")
 $
 
 === 高斯 KL 散度的闭式解
 
-当 $q_phi(z | x) = cal(N)(mu, op("diag")(sigma^2))$、$p(z) = cal(N)(0, I)$ 且隐空间维度为 $d$ 时，将高斯概率密度代入 $D_"KL"(q || p) = integral q(z) log frac(q(z), p(z)) dif z$ 逐维积分展开：
+当 $q_phi (z | x) = cal(N)(mu, op("diag")(sigma^2))$、$p(z) = cal(N)(0, I)$ 且隐空间维度为 $d$ 时，将高斯概率密度代入 $D_"KL" (q || p) = integral q(z) log frac(q(z), p(z)) dif z$ 逐维积分展开：
 
 1. 第一部分（$q$ 的负熵）：
    $ integral q(z_j) log q(z_j) dif z_j = -frac(1, 2) log(2 pi e sigma_j^2) = -frac(1, 2) (1 + log(2 pi) + log sigma_j^2) $
@@ -167,7 +167,7 @@ $
 3. 两部分相加，常数 $frac(1, 2) log(2 pi)$ 恰好消掉，对所有 $d$ 个维度求和即得经典闭式解：
 
 $
-  D_"KL"(cal(N)(mu, op("diag")(sigma^2)) || cal(N)(0, I))
+  D_"KL" (cal(N)(mu, op("diag")(sigma^2)) || cal(N)(0, I))
   = -frac(1, 2) sum_(j=1)^d (1 + log sigma_j^2 - mu_j^2 - sigma_j^2)
 $
 
