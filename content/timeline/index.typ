@@ -10,6 +10,15 @@
 
 #html.elem("div", attrs: (class: "timeline"))[
   #html.elem("article", attrs: (class: "timeline-item"))[
+    #html.elem("time", attrs: (datetime: "2026-12-11"))[2026 · 12 · 11]
+    #html.elem("div", attrs: (class: "timeline-content"))[
+      #html.elem("h3")[企业级 Agent 与本体模型（Ontology）]
+      #html.elem("p")[在《大语言模型的漫游指南》下新增本体专题，梳理从 RAG / MCP / Skill 的局限、数据孤岛与知识图谱，到 Palantir 式现代企业本体如何作为 Agent 语义中间件落地。]
+      #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/docs/technical-docs/llm/enterprise-ontology/")[阅读企业本体专题 →]]
+    ]
+  ]
+
+  #html.elem("article", attrs: (class: "timeline-item"))[
     #html.elem("time", attrs: (datetime: "2026-12-10"))[2026 · 12 · 10]
     #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[关于秩序感]

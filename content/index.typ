@@ -33,7 +33,7 @@
       #html.elem("a", attrs: (class: "home-group-more", href: "/xiaoxu/docs/"))[全部文档 →]
     ]
     #html.elem("nav", attrs: (class: "home-list", aria-label: "漫游指南"))[
-      #html.elem("a", attrs: (href: "/xiaoxu/docs/technical-docs/llm/"))[#html.elem("span", attrs: (class: "home-list-title"))[大语言模型的漫游指南]#html.elem("span", attrs: (class: "home-list-sub"))[RAG · 强化学习 · 智能体记忆]]
+      #html.elem("a", attrs: (href: "/xiaoxu/docs/technical-docs/llm/"))[#html.elem("span", attrs: (class: "home-list-title"))[大语言模型的漫游指南]#html.elem("span", attrs: (class: "home-list-sub"))[RAG · 强化学习 · 智能体记忆 · 企业本体]]
       #html.elem("a", attrs: (href: "/xiaoxu/docs/technical-docs/cv-generative/"))[#html.elem("span", attrs: (class: "home-list-title"))[视觉生成模型的漫游指南]#html.elem("span", attrs: (class: "home-list-sub"))[VAE · DDPM · Flow Matching · DiT · CLIP]]
     ]
   ]
@@ -44,11 +44,11 @@
       #html.elem("a", attrs: (class: "home-group-more", href: "/xiaoxu/timeline/"))[完整时间线 →]
     ]
     #html.elem("nav", attrs: (class: "home-list", aria-label: "最近写下"))[
+      #html.elem("a", attrs: (href: "/xiaoxu/docs/technical-docs/llm/enterprise-ontology/"))[#html.elem("span", attrs: (class: "home-list-title"))[企业级 Agent 与本体模型（Ontology）]#html.elem("span", attrs: (class: "home-list-date"))[2026 · 12 · 11]]
       #html.elem("a", attrs: (href: "/xiaoxu/blog/sense-of-order/"))[#html.elem("span", attrs: (class: "home-list-title"))[关于秩序感]#html.elem("span", attrs: (class: "home-list-date"))[2026 · 12 · 10]]
       #html.elem("a", attrs: (href: "/xiaoxu/docs/technical-docs/cv-generative/"))[#html.elem("span", attrs: (class: "home-list-title"))[视觉生成模型的漫游指南]#html.elem("span", attrs: (class: "home-list-date"))[2026 · 12 · 10]]
       #html.elem("a", attrs: (href: "/xiaoxu/blog/first-steps-in-design-science-research/"))[#html.elem("span", attrs: (class: "home-list-title"))[初入 Design Science Research 有感]#html.elem("span", attrs: (class: "home-list-date"))[2026 · 11 · 25]]
       #html.elem("a", attrs: (href: "/xiaoxu/blog/inspiration-from-experiments/"))[#html.elem("span", attrs: (class: "home-list-title"))[做实验有感]#html.elem("span", attrs: (class: "home-list-date"))[2026 · 11 · 19]]
-      #html.elem("a", attrs: (href: "/xiaoxu/docs/course-notes/cmu-ai-agents-fall-2026/tool-use/"))[#html.elem("span", attrs: (class: "home-list-title"))[CMU AI Agents · 工具使用与长上下文]#html.elem("span", attrs: (class: "home-list-date"))[2026 · 11 · 09]]
     ]
   ]
 
