@@ -911,14 +911,15 @@ figure > table {
 
 .doc-figure figcaption,
 .doc-figure-wide figcaption {
-    margin-top: 0.55rem;
+    display: block;
+    float: none;
+    clear: both;
+    width: 100%;
+    max-width: none;
+    margin: 0.6rem 0 0;
     color: #666;
-    font-size: 0.88rem;
-    line-height: 1.5;
-}
-
-.doc-figure-wide figcaption {
-    max-width: 44rem;
+    font-size: 1.02rem;
+    line-height: 1.6;
 }
 
 .doc-figure-compact {
@@ -939,10 +940,15 @@ figure > table {
 }
 
 .doc-figure-compact figcaption {
-    margin-top: 0.55rem;
+    display: block;
+    float: none;
+    clear: both;
+    width: 100%;
+    max-width: none;
+    margin: 0.6rem 0 0;
     color: #666;
-    font-size: 0.88rem;
-    line-height: 1.5;
+    font-size: 1.02rem;
+    line-height: 1.6;
 }
 
 .agent-eval-figure {
@@ -964,11 +970,24 @@ figure > table {
 }
 
 .agent-eval-figure figcaption {
+    display: block;
+    float: none;
+    clear: both;
     width: 55%;
-    margin-top: 0.7rem;
+    max-width: none;
+    margin: 0.7rem 0 0;
     color: #666;
-    font-size: 0.9rem;
-    line-height: 1.45;
+    font-size: 1.02rem;
+    line-height: 1.55;
+}
+
+@media (prefers-color-scheme: dark) {
+    .doc-figure figcaption,
+    .doc-figure-wide figcaption,
+    .doc-figure-compact figcaption,
+    .agent-eval-figure figcaption {
+        color: #9ca3af;
+    }
 }
 
 @media (max-width: 850px) {
@@ -980,6 +999,10 @@ figure > table {
     .agent-eval-figure img {
         width: 760px;
         max-width: none;
+    }
+
+    .agent-eval-figure figcaption {
+        width: 100%;
     }
 }
 
