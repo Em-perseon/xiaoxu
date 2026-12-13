@@ -13,20 +13,6 @@
 
 工具使用把模型生成的 token 变成可执行动作。理解这条链，需要同时看动作表示、模板与解析器、格式约束、工具接口和执行系统，也需要区分合法调用与高质量决策。
 
-#html.elem("style")[
-.course-note { float: right; clear: right; width: 22%; margin-right: 18%; margin-bottom: 1rem; font-size: .9rem; line-height: 1.5; }
-.course-note p { width: auto; font-size: inherit; }
-\@media (max-width: 760px) { .course-note { float: none; width: 100%; margin: 1rem 0; box-sizing: border-box; } }
-.course-note-detail { margin-top: .45rem; }
-.course-note-detail summary { cursor: pointer; font-weight: 600; line-height: 1.5; }
-.course-note-content { max-height: 65vh; overflow: auto; padding: .4rem .2rem; }
-.course-note-content figure, .course-note-content img { max-width: 100%; }
-.course-note-figure { margin: 1rem 0; }
-.course-note-caption { margin-top: .35rem; font-size: .85rem; line-height: 1.6; }
-.course-note-content ul, .course-note-content ol { width: auto; padding-left: 1.3em; font-size: inherit; }
-.course-note-content .essay-main-image { width: 100%; margin: .6rem 0; }
-]
-
 #outline(title: [目录], depth: 2)
 
 #include "_body.typ"

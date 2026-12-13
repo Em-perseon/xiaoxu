@@ -14,20 +14,6 @@
 
 智能体运行得越久，历史就越长。模型需要找得到证据，系统需要负担得起计算，压缩之后还必须能够继续正确行动。这一讲把这三个问题连成了一条完整的工程链。
 
-#html.elem("style")[
-.course-note { float: right; clear: right; width: 22%; margin-right: 18%; margin-bottom: 1rem; font-size: .9rem; line-height: 1.5; }
-.course-note p { width: auto; font-size: inherit; }
-\@media (max-width: 760px) { .course-note { float: none; width: 100%; margin: 1rem 0; box-sizing: border-box; } }
-.course-note-detail { margin-top: .45rem; }
-.course-note-detail summary { cursor: pointer; font-weight: 600; line-height: 1.5; }
-.course-note-content { max-height: 65vh; overflow: auto; padding: .4rem .2rem; }
-.course-note-content figure, .course-note-content img { max-width: 100%; }
-.course-note-figure { margin: 1rem 0; }
-.course-note-caption { margin-top: .35rem; font-size: .85rem; line-height: 1.6; }
-.course-note-content ul, .course-note-content ol { width: auto; padding-left: 1.3em; font-size: inherit; }
-.course-note-content .essay-main-image { width: 100%; margin: .6rem 0; }
-]
-
 #outline(title: [目录], depth: 2)
 
 #include "_body.typ"

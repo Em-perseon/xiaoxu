@@ -4,11 +4,20 @@
   title: "Timeline",
 )
 
-#html.elem("a", attrs: (class: "back-link", href: "/xiaoxu/"))[← 返回首页]
+#import "../_components.typ": page-title, still
 
-= Timeline
+#page-title("Timeline", art: still(5, "名乃拉开窗帘"))[按时间记录小站里的新变化。]
 
 #html.elem("div", attrs: (class: "timeline"))[
+  #html.elem("article", attrs: (class: "timeline-item"))[
+    #html.elem("time", attrs: (datetime: "2026-12-12"))[2026 · 12 · 12]
+    #html.elem("div", attrs: (class: "timeline-content"))[
+      #html.elem("h3")[大模型 Infra 的漫游指南]
+      #html.elem("p")[新开独立的 AI Infra 专题，围绕显存墙、带宽墙与算力墙，把分布式训练（DP / DDP / DeepSpeed ZeRO）、FlashAttention、KV Cache 与 MLA、MoE、模型量化（LLM.int8()）以及 vLLM（PagedAttention）串成完整的六章体系。]
+      #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/docs/technical-docs/ai-infra/")[阅读大模型 Infra 专题 →]]
+    ]
+  ]
+
   #html.elem("article", attrs: (class: "timeline-item"))[
     #html.elem("time", attrs: (datetime: "2026-12-11"))[2026 · 12 · 11]
     #html.elem("div", attrs: (class: "timeline-content"))[

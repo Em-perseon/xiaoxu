@@ -1,22 +1,17 @@
 #import "../../config.typ": template, tufted
+#import "../_components.typ": page-title, portrait, group-heading, social
 
-#show: template.with(
-  title: "CV",
-)
+#show: template.with(title: "CV")
 
-#html.elem("a", attrs: (class: "back-link", href: "/xiaoxu/"))[← 返回首页]
+#page-title("CV", art: portrait)[Xiaoxu · 想做一个不一样的商科生]
 
-= CV
+#group-heading("Education")
+// 学校 / 专业 / 时间
+#html.div(class: "section-empty")[教育经历待补充。]
 
-== Education
+#group-heading("Experience")
+// 经历 / 项目 / 时间
+#html.div(class: "section-empty")[项目与实践经历待补充。]
 
-- 学校 / 专业 / 时间
-
-== Experience
-
-- 经历 / 项目 / 时间
-
-== Contact
-
-- Email:
-- GitHub:
+#group-heading("Contact")
+#social

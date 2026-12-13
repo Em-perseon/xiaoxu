@@ -28,7 +28,7 @@
 假设初始提示为 1K tokens，每轮新增 5K，调用过程如下：
 
 #table(columns: 3,
-[模型调用], [本轮输入], [累计处理输入],
+table.header([模型调用], [本轮输入], [累计处理输入]),
 [第 1 轮], [6K], [6K],
 [第 2 轮], [11K], [17K],
 [第 3 轮], [16K], [33K],
@@ -76,7 +76,7 @@ LLM 推理分为输入处理与逐 token 生成两个阶段：
 降低长上下文开销的常见技术有四类。
 
 #table(columns: 3,
-[技术], [核心思路], [主要问题],
+table.header([技术], [核心思路], [主要问题]),
 [Sliding Window Attention], [只关注最近的 $w$ 个 token], [远距离信息无法被单层直接访问],
 [Linear / Recurrent Attention], [将历史信息累积到固定大小的状态中], [历史信息可能相互干扰],
 [Sparse Attention], [只计算被选中的重要 token], [选择器可能漏掉关键信息],
@@ -142,7 +142,7 @@ Sparse Attention 的思路是：并不是所有历史 token 都必须相互计�
 位置表示与长度扩展有以下几种方法：
 
 #table(columns: 2,
-[方法], [主要思想],
+table.header([方法], [主要思想]),
 [Absolute Position], [给不同位置加入位置表示],
 [RoPE], [利用旋转变换体现相对位置关系],
 [NoPE], [不加入显式位置编码，依靠因果结构或循环动态学习顺序],
@@ -217,7 +217,7 @@ Available tools: ...
 === 相关的两种系统技术
 
 #table(columns: 3,
-[系统], [技术], [主要解决的问题],
+table.header([系统], [技术], [主要解决的问题]),
 [vLLM], [PagedAttention], [高效分配和管理 KV 内存],
 [SGLang], [RadixAttention], [识别并共享不同请求的重复前缀],
 )
@@ -261,7 +261,7 @@ $ p(A_"future" | H_t) approx p(A_"future" | hat(s)_t) $
 不同信息应采用不同保留策略，不能用同一种摘要方式处理所有历史。
 
 #table(columns: 2,
-[信息类别], [处理方式],
+table.header([信息类别], [处理方式]),
 [最初目标、用户明确约束], [原样保留],
 [已经完成的步骤、重要决策], [编码成 Checkpoint],
 [最近的工具调用和结果], [尽可能原样保留],
@@ -312,7 +312,7 @@ OpenHands 的早期压缩经验值得注意：压缩方案在 SWE-bench 上节�
 对于 Scheduling Agent，历史记录可以拆成不同类型：
 
 #table(columns: 2,
-[信息], [更合适的处理方式],
+table.header([信息], [更合适的处理方式]),
 [调度目标、系统约束], [长期固定保存],
 [当前队列、服务器状态], [实时更新],
 [过去的动作与成本变化], [按时间窗口或统计特征保存],
@@ -327,7 +327,7 @@ OpenHands 的早期压缩经验值得注意：压缩方案在 SWE-bench 上节�
 保持 Actor、环境和决策频率一致，比较：
 
 #table(columns: 2,
-[方法], [Context 管理],
+table.header([方法], [Context 管理]),
 [Full History], [保留所有可用历史],
 [Sliding Window], [只保留最近若干步],
 [Naive Summary], [利用 LLM 定期总结],

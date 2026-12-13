@@ -21,7 +21,7 @@
 工具可以提供四类能力：
 
 #table(columns: 3,
-[需求], [对应工具], [提供的能力],
+table.header([需求], [对应工具], [提供的能力]),
 [实时信息], [Web Search], [获得最新信息],
 [精确计算], [Calculator、Python], [执行确定性的计算],
 [私有数据], [Database、Account API], [读取授权数据],
@@ -85,7 +85,7 @@ $ "Agent" = "LLM" + "Harness" + "Tools" $
 === 3.1 三种 Action 表示
 
 #table(columns: 3,
-[方式], [例子], [特点],
+table.header([方式], [例子], [特点]),
 [Text as Action], [`search, Pittsburgh`], [易于阅读，但缺少强类型约束],
 [JSON as Action], [`{"name":"search","query":"Pittsburgh"}`], [结构明确，容易验证],
 [Code as Action], [`result = search("Pittsburgh")`], [可表达循环、条件、变量和复杂计算],
@@ -214,7 +214,7 @@ tokenizer.apply_chat_template(
 Qwen、Mistral 和 DeepSeek 可以用不同协议表达同一个工具调用。
 
 #table(columns: 2,
-[模型示例], [格式特征],
+table.header([模型示例], [格式特征]),
 [Qwen], [使用 Tool Call、Function 和 Parameter 标签],
 [Mistral], [使用专门的控制 token、结构化调用及 ID],
 [DeepSeek], [使用 DSML 调用结构],
@@ -248,7 +248,7 @@ Pittsburgh
 现在可以把原因分清楚：
 
 #table(columns: 3,
-[组件], [作用], [可能出现的差异],
+table.header([组件], [作用], [可能出现的差异]),
 [Chat Template], [将消息、工具定义转换为模型输入], [不同 Provider 使用不同序列化实现],
 [Tool Parser], [将模型输出解析为结构化调用], [Parser 与模型输出协议不匹配],
 [Constrained Decoding], [限制模型可以生成的格式], [不同约束实现和配置],
@@ -441,7 +441,7 @@ GET /weather?city=Pittsburgh
 这里的区别是：
 
 #table(columns: 2,
-[概念], [本质],
+table.header([概念], [本质]),
 [Python Function], [进程内可执行函数],
 [REST API], [通过 HTTP 暴露资源或操作的接口设计方式],
 [FastAPI], [用于构建 Web API 的 Python 框架],
@@ -471,7 +471,7 @@ Agent 可以直接调用 REST API，也可以通过 MCP Server 间接调用。
 === 6.3 OpenAPI 和 MCP 的区别
 
 #table(columns: 3,
-[维度], [OpenAPI / REST], [MCP],
+table.header([维度], [OpenAPI / REST], [MCP]),
 [主要用途], [描述和调用 HTTP 接口], [向 AI 应用提供标准化能力接口],
 [发现机制], [获取 OpenAPI 文档], [运行时 `tools/list`],
 [调用机制], [HTTP Method + URL], [MCP `tools/call`],
@@ -533,7 +533,7 @@ Berkeley Function Calling Leaderboard 覆盖了多种工具调用任务。评估
 === 8.1 四个层次的评估
 
 #table(columns: 3,
-[层次], [研究问题], [指标],
+table.header([层次], [研究问题], [指标]),
 [Selection], [工具选对了吗？], [Precision、Recall],
 [Arguments], [参数生成正确吗？], [AST / Schema Match],
 [Trajectory], [工具调用顺序正确吗？], [Sequence Success],
@@ -619,7 +619,7 @@ CodeAct 可以作为一种可比较的交互接口，但不应默认它一定能
 对于同一 Scheduling Agent，可以分别报告：
 
 #table(columns: 2,
-[维度], [建议指标],
+table.header([维度], [建议指标]),
 [Action Validity], [合法动作率],
 [Task Performance], [累计持有成本、平均等待时间],
 [Reliability], [解析失败、执行失败、重试率],
@@ -636,7 +636,7 @@ CodeAct 可以作为一种可比较的交互接口，但不应默认它一定能
 == 十、工具使用的六个核心概念
 
 #table(columns: 2,
-[概念], [一句话理解],
+table.header([概念], [一句话理解]),
 [*Tool Calling*], [模型生成调用请求，外部系统执行],
 [*Chat Template*], [将 Messages 和 Tools 序列化为模型输入],
 [*Harness*], [负责工具注册、解析、验证、执行和状态管理],

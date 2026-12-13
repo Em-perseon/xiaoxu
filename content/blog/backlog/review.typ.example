@@ -1,0 +1,13 @@
+// 复制到 <分类>/<作品英文短名>/index.typ，将 games 换成所在分类的目录名。
+// 在上一级 index.typ 里添加对应的 journal-link 即可。副标题可以省略。
+#import "../../index.typ": review, spoiler
+
+#show: review.with("games", "作品名", subtitle: [一句话感想])
+
+// 直接写正文。可选的小节示例：
+// == 印象最深的片段
+//
+// == 过了一阵子再回看
+
+// 可选的剧透段落：
+// #spoiler[这里写涉及结局的部分。]

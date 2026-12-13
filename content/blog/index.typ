@@ -1,23 +1,29 @@
 #import "../index.typ": template, tufted
+#import "../_components.typ": page-title, still, group-heading, entry, recent
 
-#show: template.with(
-  title: "Blog",
-)
+#show: template.with(title: "Blog")
 
-#html.elem("a", attrs: (class: "back-link", href: "/xiaoxu/"))[← 返回首页]
+#page-title("Blog", art: still(14, "名乃笑着抱住阪本"))[读论文、瞎折腾，也聊聊日常小事。]
 
-= Blog
+#group-heading("专题")
+#html.nav(class: "entries collections", aria-label: "博客专题", {
+  entry("paper-reading/", "book", "论文随看", "精读与随手记")
+  entry("tinkering/", "tools", "瞎折腾", "小工具与实验记录")
+  entry("backlog/", "bookmark", "补坑手记", "玩过、看过、读过的作品")
+})
 
-#html.elem("nav", attrs: (class: "section-index", aria-label: "博客文章"))[
-  #html.elem("a", attrs: (href: "sense-of-order/"))[#html.elem("span")[关于秩序感] #html.elem("b")[2026 · 12 · 10　→]]
-  #html.elem("a", attrs: (href: "first-steps-in-design-science-research/"))[#html.elem("span")[初入 Design Science Research 有感] #html.elem("b")[2026 · 11 · 25　→]]
-  #html.elem("a", attrs: (href: "inspiration-from-experiments/"))[#html.elem("span")[做实验有感] #html.elem("b")[2026 · 11 · 19　→]]
-  #html.elem("a", attrs: (href: "best-and-worst-of-times/"))[#html.elem("span")[这是一个很好的时代，这也是一个很坏的时代] #html.elem("b")[2026 · 10 · 29　→]]
-  #html.elem("a", attrs: (href: "agent-evaluation-harness/"))[#html.elem("span")[别只看 Agent 的最后一句话] #html.elem("b")[2026 · 10 · 02　→]]
-  #html.elem("a", attrs: (href: "2026-06-23-throatache/"))[#html.elem("span")[生病小记] #html.elem("b")[2026 · 06 · 23　→]]
-  #html.elem("a", attrs: (href: "2026-06-01-experiment-notes/"))[#html.elem("span")[实验小记] #html.elem("b")[2026 · 06 · 01　→]]
-  #html.elem("a", attrs: (href: "2026-05-25-first/"))[#html.elem("span")[为什么想要随笔] #html.elem("b")[2026 · 05 · 25　→]]
-  #html.elem("a", attrs: (href: "paper-reading/"))[#html.elem("span")[论文随看] #html.elem("b")[专题　→]]
-  #html.elem("a", attrs: (href: "tinkering/"))[#html.elem("span")[瞎折腾] #html.elem("b")[专题　→]]
-  #html.elem("a", attrs: (href: "backlog/"))[#html.elem("span")[补坑] #html.elem("b")[专题　→]]
+#group-heading("文章", href: "/xiaoxu/timeline/", more: "完整时间线")
+#html.nav(class: "recent", aria-label: "博客文章")[
+  #for (path, title, date) in (
+    ("sense-of-order", "关于秩序感", "2026-12-10"),
+    ("first-steps-in-design-science-research", "初入 Design Science Research 有感", "2026-11-25"),
+    ("inspiration-from-experiments", "做实验有感", "2026-11-19"),
+    ("best-and-worst-of-times", "这是一个很好的时代，这也是一个很坏的时代", "2026-10-29"),
+    ("agent-evaluation-harness", "别只看 Agent 的最后一句话", "2026-10-02"),
+    ("2026-06-23-throatache", "生病小记", "2026-06-23"),
+    ("2026-06-01-experiment-notes", "实验小记", "2026-06-01"),
+    ("2026-05-25-first", "为什么想要随笔", "2026-05-25"),
+  ) {
+    recent(path, title, date)
+  }
 ]

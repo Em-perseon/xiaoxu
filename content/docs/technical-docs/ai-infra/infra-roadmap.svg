@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4b5563"/>
+    </marker>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-size: 16px; font-weight: 700; fill: #1f2937; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-size: 12px; fill: #4b5563; }
+      .sec-label { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+      .box-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; font-weight: 700; fill: #111827; }
+      .box-sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-size: 11.5px; fill: #374151; }
+      .tag { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-size: 11px; font-weight: 600; }
+      .wall-title { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-size: 12.5px; font-weight: 700; }
+      .wall-sub { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif; font-size: 11px; fill: #4b5563; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="980" height="420" rx="12" fill="#fffff8"/>
+
+  <!-- Header -->
+  <text x="490" y="34" text-anchor="middle" class="title">大模型 Infra 全景：从训练集群到高吞吐推理的系统优化版图</text>
+  <text x="490" y="54" text-anchor="middle" class="sub">围绕三大硬件约束（显存墙 · 带宽墙 · 算力墙），贯穿训练并行、算子与架构设计、推理部署六大核心模块</text>
+
+  <!-- Three Hardware Walls Banner -->
+  <rect x="30" y="72" width="290" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <text x="175" y="94" text-anchor="middle" class="wall-title" fill="#92400e">显存墙（Memory Capacity）</text>
+  <text x="175" y="113" text-anchor="middle" class="wall-sub">参数 / 优化器状态 / KV Cache 撑爆单卡显存</text>
+
+  <rect x="345" y="72" width="290" height="54" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="490" y="94" text-anchor="middle" class="wall-title" fill="#075985">带宽墙（Memory &amp; Interconnect IO）</text>
+  <text x="490" y="113" text-anchor="middle" class="wall-sub">HBM 反复读写与多卡梯度通信拖慢计算</text>
+
+  <rect x="660" y="72" width="290" height="54" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="805" y="94" text-anchor="middle" class="wall-title" fill="#5b21b6">算力与吞吐墙（Compute &amp; Serving）</text>
+  <text x="805" y="113" text-anchor="middle" class="wall-sub">稠密计算成本高、推理并发受显存碎片制约</text>
+
+  <!-- Stage 1: Training -->
+  <rect x="30" y="148" width="225" height="238" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="142" y="172" text-anchor="middle" class="sec-label" fill="#b45309">阶段一 · 大规模训练</text>
+
+  <rect x="46" y="188" width="193" height="178" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+  <text x="142" y="214" text-anchor="middle" class="box-title">1. 分布式训练</text>
+  <text x="142" y="236" text-anchor="middle" class="box-sub">DP → DDP（Ring-AllReduce）</text>
+  <text x="142" y="256" text-anchor="middle" class="box-sub">通信计算重叠（分桶反传）</text>
+  <line x1="66" y1="270" x2="218" y2="270" stroke="#fde68a" stroke-width="1"/>
+  <text x="142" y="290" text-anchor="middle" class="box-sub">DeepSpeed ZeRO 1 / 2 / 3</text>
+  <text x="142" y="310" text-anchor="middle" class="box-sub">切分优化器 · 梯度 · 参数</text>
+  <rect x="76" y="328" width="132" height="24" rx="12" fill="#fef3c7"/>
+  <text x="142" y="344" text-anchor="middle" class="tag" fill="#92400e">破单卡显存 &amp; 通信瓶颈</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="255" y1="268" x2="287" y2="268" stroke="#4b5563" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Kernel & Architecture -->
+  <rect x="292" y="148" width="406" height="238" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.4"/>
+  <text x="495" y="172" text-anchor="middle" class="sec-label" fill="#0369a1">阶段二 · 算子与高效架构（训练 &amp; 推理共用）</text>
+
+  <!-- Box 2: FlashAttention -->
+  <rect x="308" y="188" width="182" height="178" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="399" y="214" text-anchor="middle" class="box-title">2. FlashAttention</text>
+  <text x="399" y="236" text-anchor="middle" class="box-sub">感知 HBM / SRAM 存储层级</text>
+  <text x="399" y="256" text-anchor="middle" class="box-sub">Tiling 分块 + 算子融合</text>
+  <text x="399" y="276" text-anchor="middle" class="box-sub">Online Softmax 精确归一化</text>
+  <text x="399" y="296" text-anchor="middle" class="box-sub">反向重计算省掉 O(N²) 缓存</text>
+  <rect x="336" y="328" width="126" height="24" rx="12" fill="#e0f2fe"/>
+  <text x="399" y="344" text-anchor="middle" class="tag" fill="#075985">破注意力 HBM IO 墙</text>
+
+  <!-- Box 3: KV Cache & MLA -->
+  <rect x="502" y="188" width="182" height="84" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="593" y="210" text-anchor="middle" class="box-title">3. KV Cache 与 MLA</text>
+  <text x="593" y="230" text-anchor="middle" class="box-sub">MHA → MQA → GQA → MLA</text>
+  <text x="593" y="248" text-anchor="middle" class="box-sub">低秩压缩 · 矩阵吸收 · 解耦 RoPE</text>
+  <text x="593" y="264" text-anchor="middle" class="tag" fill="#0369a1">极致压缩 KV Cache</text>
+
+  <!-- Box 4: MoE -->
+  <rect x="502" y="282" width="182" height="84" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="593" y="304" text-anchor="middle" class="box-title">4. MoE 混合专家</text>
+  <text x="593" y="324" text-anchor="middle" class="box-sub">稀疏路由 · 负载均衡辅助损失</text>
+  <text x="593" y="342" text-anchor="middle" class="box-sub">细粒度专家 + 共享专家（DeepSeek）</text>
+  <text x="593" y="358" text-anchor="middle" class="tag" fill="#5b21b6">大参数容量 · 小激活算力</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="698" y1="268" x2="730" y2="268" stroke="#4b5563" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Inference & Serving -->
+  <rect x="735" y="148" width="215" height="238" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="842" y="172" text-anchor="middle" class="sec-label" fill="#6d28d9">阶段三 · 低比特与高吞吐推理</text>
+
+  <!-- Box 5: Quantization -->
+  <rect x="751" y="188" width="183" height="84" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="842" y="210" text-anchor="middle" class="box-title">5. 模型量化</text>
+  <text x="842" y="230" text-anchor="middle" class="box-sub">对称 / 非对称 · PTQ / QAT</text>
+  <text x="842" y="248" text-anchor="middle" class="box-sub">LLM.int8() 异常值混合精度</text>
+  <text x="842" y="264" text-anchor="middle" class="tag" fill="#5b21b6">省显存 · 降搬运 · 提算速</text>
+
+  <!-- Box 6: vLLM -->
+  <rect x="751" y="282" width="183" height="84" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="842" y="304" text-anchor="middle" class="box-title">6. vLLM 推理引擎</text>
+  <text x="842" y="324" text-anchor="middle" class="box-sub">PagedAttention 分页管理</text>
+  <text x="842" y="342" text-anchor="middle" class="box-sub">Prefix 共享 + Copy-on-Write</text>
+  <text x="842" y="358" text-anchor="middle" class="tag" fill="#5b21b6">显存利用率 20–40% → 96%</text>
+
+  <!-- Footer -->
+  <text x="490" y="406" text-anchor="middle" class="sub">自左向右：先让超大模型训得起来（分布式），再让核心层算得省且快（FlashAttention / MLA / MoE），最后让线上推理服务扛住高并发（量化 / vLLM）</text>
+</svg>

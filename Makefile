@@ -13,7 +13,7 @@ html: $(HTML_FILES) assets
 # $< is the first prerequisite (the .typ file)
 # $@ is the target (the .html file)
 # $(@D) is the directory part of the target
-_site/%.html: content/%.typ
+_site/%.html: content/%.typ config.typ content/_components.typ
 	@mkdir -p $(@D)
 	$(TYPST) compile --root .. --features html --format html $< $@
 
