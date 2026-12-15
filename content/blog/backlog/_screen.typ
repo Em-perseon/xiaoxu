@@ -40,6 +40,8 @@
   ]
 }
 
+#let note-key(season, number) = str(season) + "/" + str(number)
+
 #let season-panel(i, season, notes, multiple) = {
   let group = if multiple { "season-" + str(i + 1) } else { "episode" }
   let name = if multiple { numbering("第一季", i + 1) } else { "" }
@@ -55,7 +57,8 @@
       for n in range(1, season.count + 1) {
         let prefix = if multiple { name + " · " } else { "" }
         let scene = if "scenes" in season { season.scenes.at(n - 1) }
-        episode(group, n, prefix + "第 " + str(n) + " 集", notes.at(str(n), default: none), scene: scene)
+        let note = notes.at(note-key(i + 1, n), default: none)
+        episode(group, n, prefix + "第 " + str(n) + " 集", note, scene: scene)
       }
     })
   ]
@@ -65,20 +68,42 @@
   src: "/xiaoxu/assets/series/soundtrack.js", defer: "",
 ))[]
 
-#let screen-page(key, info, section: "series", overall: none, episodes: (:)) = {
+// A review is a regular Typst article. Only top-level episode headings
+// switch the destination of the following text. Ordinary subheadings stay in it.
+#let review-notes(body, seasons) = {
+  let notes = (:)
+  let key = "overall"
+  let marker = regex("^(?:第([0-9]+)季)?第([0-9]+)集$")
+  for part in body.at("children", default: (body,)) {
+    if part.func() == heading and part.at("depth", default: 1) == 1 {
+      let title = part.body.at("text", default: "").replace(regex("\s+"), "")
+      if title == "总体评价" {
+        key = "overall"
+        continue
+      }
+      let match = title.match(marker)
+      if match != none {
+        let (season, number) = match.captures
+        season = if season == none { 1 } else { int(season) }
+        number = int(number)
+        assert(season >= 1 and season <= seasons.len(), message: "季数超出范围 " + title)
+        assert(number >= 1 and number <= seasons.at(season - 1).count, message: "集数超出范围 " + title)
+        key = note-key(season, number)
+        continue
+      }
+    }
+    // A heading followed by only blank lines or comments is still unwritten.
+    if key not in notes and part in ([], [ ], parbreak()) { continue }
+    notes.insert(key, notes.at(key, default: []) + part)
+  }
+  notes
+}
+
+#let screen-page(key, info, body, section: "series") = {
   let seasons = info.at("seasons", default: ())
   let multiple = seasons.len() > 1
-  let entries = if seasons.len() == 0 { () } else if multiple { episodes } else { (episodes,) }
-  assert(entries.len() == seasons.len(), message: "请为每季预留点评位置")
-  let notes = entries.enumerate().map(((i, season)) => {
-    let valid = range(1, seasons.at(i).count + 1).map(str)
-    let saved = (:)
-    for (number, body) in season.pairs() {
-      assert(number in valid, message: "集号超出了本季范围：" + number)
-      if body != [] and body != none { saved.insert(number, body) }
-    }
-    saved
-  })
+  let notes = review-notes(body, seasons)
+  let overall = notes.remove("overall", default: none)
   let title = if seasons.len() == 0 and "editions" in info { info.title + " · " + info.editions.at(key) } else { info.title }
   let animated = section == "anime"
   template(title: title + " · 补坑手记")[
@@ -133,7 +158,7 @@
         soundtrack-script
       }
       #html.h3[总体评价]
-      #if overall == none or overall == [] {
+      #if overall == none {
         html.p(class: "review-empty")[还没写下总体评价。]
       } else {
         html.div(class: "overall-text")[#overall]
@@ -141,11 +166,11 @@
       #if seasons.len() > 0 {
         html.div(class: "episode-heading")[
           #html.h3[分集点评]
-          #html.span[已写 #notes.map(s => s.len()).sum() / #total(info) 集]
+          #html.span[已写 #notes.len() / #total(info) 集]
         ]
         html.div(class: "seasons", {
           for (i, season) in seasons.enumerate() {
-            season-panel(i, season, notes.at(i), multiple)
+            season-panel(i, season, notes, multiple)
           }
         })
       }

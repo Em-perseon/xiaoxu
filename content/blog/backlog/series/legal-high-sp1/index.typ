@@ -1,4 +1,5 @@
-#import "../index.typ": drama, spoiler
+#import "../index.typ": drama, spoiler, still
 
-// 2013 年特别篇 · 校园欺凌案。整篇感想写在 overall 的方括号里。
-#drama("legal-high-sp1", overall: [])
+#show: drama.with("legal-high-sp1")
+
+= 总体评价

@@ -34,7 +34,7 @@
   ),
 )
 
-#let drama(key, ..options) = screen-page(key, shows.at(key), ..options)
+#let drama(key, body) = screen-page(key, shows.at(key), body)
 
 #show: category.with("series")
 

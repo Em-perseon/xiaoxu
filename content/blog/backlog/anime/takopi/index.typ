@@ -1,15 +1,7 @@
-#import "../index.typ": animation, spoiler
+#import "../index.typ": animation, spoiler, still
 
-#animation(
-  "takopi",
-  // 总评和每集的感想分别写在方括号内。涉及结局的段落可用 #spoiler[正文] 折叠。
-  overall: [],
-  episodes: (
-    "1": [], // 给 2016 年的你
-    "2": [], // 章鱼哔的救赎
-    "3": [], // 章鱼哔的告解
-    "4": [], // 东同学的救赎
-    "5": [], // 给 2022 年的你
-    "6": [], // 给 2016 年的你们
-  ),
-)
+#show: animation.with("takopi")
+
+// 想单独聊某一集时，另起一行写「= 第 3 集」，然后在下面写正文。
+
+= 总体评价

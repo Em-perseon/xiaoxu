@@ -21,7 +21,7 @@
   ),
 )
 
-#let animation(key, ..options) = screen-page(key, anime.at(key), section: "anime", ..options)
+#let animation(key, body) = screen-page(key, anime.at(key), body, section: "anime")
 
 #show: category.with("anime")
 
