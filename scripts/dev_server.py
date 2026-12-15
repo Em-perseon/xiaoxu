@@ -117,7 +117,9 @@ def build(changed: set[Path] | None = None) -> bool:
     print("\n[预览] 正在重新编译……", flush=True)
     return_codes = []
 
-    shared = (*WATCH_FILES, ROOT / "content" / "_components.typ")
+    backlog = ROOT / "content" / "blog" / "backlog"
+    shared = (*WATCH_FILES, ROOT / "content" / "_components.typ",
+              backlog / "_screen.typ", backlog / "series/index.typ", backlog / "anime/index.typ")
     if changed is None or any(path in changed for path in shared):
         return_codes.append(subprocess.run(["make", "-B", "html"], cwd=ROOT).returncode)
     else:

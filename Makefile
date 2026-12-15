@@ -9,6 +9,10 @@ HTML_FILES := $(patsubst content/%.typ,_site/%.html,$(TYP_FILES))
 # The main target 'html' depends on all generated HTML files and assets
 html: $(HTML_FILES) assets
 
+# Shared episode layout and each category's catalogue feed its detail pages.
+$(filter _site/blog/backlog/series/%,$(HTML_FILES)): content/blog/backlog/_screen.typ content/blog/backlog/series/index.typ
+$(filter _site/blog/backlog/anime/%,$(HTML_FILES)): content/blog/backlog/_screen.typ content/blog/backlog/anime/index.typ
+
 # Pattern rule to compile .typ files to .html files
 # $< is the first prerequisite (the .typ file)
 # $@ is the target (the .html file)
