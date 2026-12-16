@@ -10,6 +10,15 @@
 
 #html.elem("div", attrs: (class: "timeline"))[
   #html.elem("article", attrs: (class: "timeline-item"))[
+    #html.elem("time", attrs: (datetime: "2026-12-16"))[2026 · 12 · 16]
+    #html.elem("div", attrs: (class: "timeline-content"))[
+      #html.elem("h3")[关于家庭与婚姻的一些思考]
+      #html.elem("p")[看完《章鱼哔的原罪》和在海底捞看到两桌家庭后的一点真实记录：聊了聊心里对理想伴侣与温暖家庭的向往，也诚实写下对生育成本、冷漠关系与柴米油盐的隐忧。]
+      #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/blog/family-and-marriage/")[阅读文章 →]]
+    ]
+  ]
+
+  #html.elem("article", attrs: (class: "timeline-item"))[
     #html.elem("time", attrs: (datetime: "2026-12-12"))[2026 · 12 · 12]
     #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[大模型 Infra 的漫游指南]
