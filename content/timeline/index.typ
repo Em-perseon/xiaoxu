@@ -13,7 +13,7 @@
     #html.elem("time", attrs: (datetime: "2026-12-16"))[2026 · 12 · 16]
     #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[关于家庭与婚姻的一些思考]
-      #html.elem("p")[看完《章鱼哔的原罪》和在海底捞看到两桌家庭后的一点真实记录：聊了聊心里对理想伴侣与温暖家庭的向往，也诚实写下对生育成本、冷漠关系与柴米油盐的隐忧。]
+      #html.elem("p")[刚看完《章鱼哔的原罪》，又在海底捞撞见两桌各刷各手机的一家人。一边还是向往两个人的温暖，一边又怕走着走着变沉默，趁脑子还热记了下来。]
       #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/blog/family-and-marriage/")[阅读文章 →]]
     ]
   ]
@@ -40,7 +40,7 @@
     #html.elem("time", attrs: (datetime: "2026-12-10"))[2026 · 12 · 10]
     #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[关于秩序感]
-      #html.elem("p")[一次久违的自省：聊聊 AI 与短视频带来的时间碎片化，怀念曾经连贯充实的日子，也在新环境里试着慢慢找回自己的秩序感。]
+      #html.elem("p")[等 AI 吐结果的空档顺手刷起短视频，一抬头天都黑了。突然很怀念以前去图书馆坐一上午、吃完麻辣香锅再回去小睡的日子，试着在新学校里把那种秩序感找回来。]
       #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/blog/sense-of-order/")[阅读文章 →]]
     ]
   ]
@@ -58,7 +58,7 @@
     #html.elem("time", attrs: (datetime: "2026-11-25"))[2026 · 11 · 25]
     #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[初入 Design Science Research 有感]
-      #html.elem("p")[刚开始接触 DSR 的一点想法：聊了聊对“理论驱动设计”的改观，也顺带想了想 AI 时代该怎么找真正有价值的研究问题。]
+      #html.elem("p")[刚看 DSR 论文时还觉得有点“套皮”，听完师兄组会才明白它搭的是能长久沿用的框架；顺带也被 autoresearch 吐出来的一堆廉价 idea 逼着想了想，AI 时代什么问题才真值钱。]
       #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/blog/first-steps-in-design-science-research/")[阅读文章 →]]
     ]
   ]
@@ -67,7 +67,7 @@
     #html.elem("time", attrs: (datetime: "2026-11-19"))[2026 · 11 · 19]
     #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[做实验有感]
-      #html.elem("p")[不想再只把论文当故事会刷了，试着用 AI 把 Agent Harness 论文做成交互式 HTML 跑一遍，顺手记下一点关于工程与研究的随想。]
+      #html.elem("p")[不想再把论文当故事会刷完就忘，干脆让 AI 把那篇 Agent Harness 论文拆成交互式 HTML 点着看，顺便把冒出来的几个念头记了下来。]
       #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/blog/inspiration-from-experiments/")[阅读文章 →]]
     ]
   ]
@@ -94,7 +94,7 @@
     #html.elem("time", attrs: (datetime: "2026-10-30"))[2026 · 10 · 30]
     #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[这是一个很好的时代，这也是一个很坏的时代]
-      #html.elem("p")[从初识 ChatGPT 到用 AI 辅助科研，记录便利、感触与时代变化中的焦虑。]
+      #html.elem("p")[晚上让 Codex 一句话把两年前的 PPO 代码跑快了好几倍，想起大二照着 CSDN 装 Anaconda 都能装进 C 盘的自己——享了 AI 这么多红利，却还是总怕被这趟快车甩在后面。]
       #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/blog/best-and-worst-of-times/")[阅读文章 →]]
     ]
   ]
@@ -165,7 +165,7 @@
     #html.elem("time", attrs: (datetime: "2026-09-05"))[2026 · 09 · 05]
     #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[我要成为菲律宾人]
-      #html.elem("p")[记录在 ChatGPT 方案页面变化后，如何通过 Clash Verge 和代理节点继续折腾菲律宾区方案的过程。]
+      #html.elem("p")[眼馋别人低价开菲律宾区 ChatGPT，结果 OpenAI 把切换国家按钮藏没了。本以为点两下就能搞定，硬是拿 Clash Verge 和代理节点折腾了一整晚，顺手给「瞎折腾」开了个张。]
       #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/blog/tinkering/clash-verge-node/")[阅读这次折腾 →]]
     ]
   ]
@@ -255,7 +255,7 @@
     #html.elem("time", attrs: (datetime: "2026-06-23"))[2026 · 06 · 23]
     #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[生病小记]
-      #html.elem("p")[一篇关于生病与生活状态的短记。]
+      #html.elem("p")[周四晚上狂炫 KFC 炸鸡，结果喉咙直接肿到连喝水都疼。淋着小雨开完组会回来吞了两颗阿莫西林，趁等药效的工夫碎碎念了一篇——“祝你身体健康”真是句顶大的祝福。]
       #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/blog/2026-06-23-throatache/")[阅读随笔 →]]
     ]
   ]
@@ -264,7 +264,7 @@
     #html.elem("time", attrs: (datetime: "2026-06-01"))[2026 · 06 · 01]
     #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[实验小记]
-      #html.elem("p")[记录实验过程中的片段与想法。]
+      #html.elem("p")[拍脑袋让 Codex 写脚本跑了两天实验，回头一看对比条件压根不公平，时间和钱一块打了水漂。痛定思痛决定老老实实列清单、用 Zotero 管文献，顺便放张瑞士风景眼馋一下。]
       #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/blog/2026-06-01-experiment-notes/")[阅读随笔 →]]
     ]
   ]
@@ -273,7 +273,7 @@
     #html.elem("time", attrs: (datetime: "2026-05-25"))[2026 · 05 · 25]
     #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[为什么想要随笔]
-      #html.elem("p")[这个网站最初的一篇随笔。]
+      #html.elem("p")[想写随笔的念头拖了半年，趁课程和杂事刚忙完终于敲下了第一篇。虽然写的时候还有点羞耻，也不知道能坚持多久，但总比留在 B 站那个没下文的《多元函数微分》好吧。]
       #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/blog/2026-05-25-first/")[阅读随笔 →]]
     ]
   ]
