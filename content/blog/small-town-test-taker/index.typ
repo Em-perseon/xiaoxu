@@ -25,7 +25,6 @@
           #image("xqc-ai-ghost-human.jpg", width: 100%, alt: "xQc 直播截图梗图：晚了兄弟晚了，AI 把鬼变成人，字幕为我再去学点东西读几本书")
         ]
       ]
-      #html.elem("figcaption")[1% 的灵感加 99% 的 token——看着挺乐呵，笑完又忍不住琢磨半天。]
     ]
   } else {
     figure(
@@ -35,7 +34,6 @@
         image("xqc-token-genius.jpg", width: 100%),
         image("xqc-ai-ghost-human.jpg", width: 100%),
       ),
-      caption: [1% 的灵感加 99% 的 token],
     )
   }
 }
@@ -46,7 +44,7 @@
 
 #context {
   if target() == "html" {
-    html.elem("figure", attrs: (class: "doc-figure-compact"))[
+    html.elem("figure", attrs: (class: "doc-figure-compact", style: "margin-inline: auto; text-align: center;"))[
       #image("prank-28-years-ai.jpg", width: 100%, alt: "梗图：[整人大挑战] 骗他们去学校整整 28 年，然后用 AI 代替他们")
       #html.elem("figcaption")[最后用一张最近看一次绷不住一次的图收个尾吧。]
     ]
