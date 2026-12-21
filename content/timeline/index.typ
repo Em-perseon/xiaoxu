@@ -10,6 +10,15 @@
 
 #html.elem("div", attrs: (class: "timeline"))[
   #html.elem("article", attrs: (class: "timeline-item"))[
+    #html.elem("time", attrs: (datetime: "2026-12-21"))[2026 · 12 · 21]
+    #html.elem("div", attrs: (class: "timeline-content"))[
+      #html.elem("h3")[小镇做题家]
+      #html.elem("p")[深度用了 GPT-6.3 Astra，又刷到做题王视频和 xQc 在直播间对着 Claude 喊“swarm it”搓游戏。笑完回过神来挺割裂的——刷了十几年的题好像一瞬间被抹平了，只能真的走一步看一步。]
+      #html.elem("p", attrs: (class: "timeline-link"))[#link("/xiaoxu/blog/small-town-test-taker/")[阅读文章 →]]
+    ]
+  ]
+
+  #html.elem("article", attrs: (class: "timeline-item"))[
     #html.elem("time", attrs: (datetime: "2026-12-16"))[2026 · 12 · 16]
     #html.elem("div", attrs: (class: "timeline-content"))[
       #html.elem("h3")[关于家庭与婚姻的一些思考]

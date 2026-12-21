@@ -23,10 +23,10 @@
 
   #group-heading("最近写下", href: "/xiaoxu/timeline/", more: "完整时间线")
   #html.nav(class: "recent", aria-label: "最近写下")[
+    #recent("/xiaoxu/blog/small-town-test-taker", "小镇做题家", "2026-12-21")
     #recent("/xiaoxu/blog/family-and-marriage", "关于家庭与婚姻的一些思考", "2026-12-16")
     #recent("/xiaoxu/docs/technical-docs/ai-infra", "大模型 Infra 的漫游指南", "2026-12-12")
     #recent("/xiaoxu/docs/technical-docs/llm/enterprise-ontology", "企业级 Agent 与本体模型（Ontology）", "2026-12-11")
     #recent("/xiaoxu/blog/sense-of-order", "关于秩序感", "2026-12-10")
-    #recent("/xiaoxu/docs/technical-docs/cv-generative", "视觉生成模型的漫游指南", "2026-12-10")
   ]
 ]

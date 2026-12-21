@@ -15,6 +15,7 @@
 #group-heading("文章", href: "/xiaoxu/timeline/", more: "完整时间线")
 #html.nav(class: "recent", aria-label: "博客文章")[
   #for (path, title, date) in (
+    ("small-town-test-taker", "小镇做题家", "2026-12-21"),
     ("family-and-marriage", "关于家庭与婚姻的一些思考", "2026-12-16"),
     ("sense-of-order", "关于秩序感", "2026-12-10"),
     ("first-steps-in-design-science-research", "初入 Design Science Research 有感", "2026-11-25"),
