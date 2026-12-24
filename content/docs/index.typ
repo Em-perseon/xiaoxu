@@ -5,7 +5,7 @@
 
 #page-title("Docs", art: still(20, "大家围在美绪的画桌旁"))[上课和自学时攒下的学习笔记。]
 
-#group-heading("漫游指南", href: "technical-docs/", more: "技术文档")
+#group-heading("漫游指南")
 #guides
 
 #group-heading("分类浏览")

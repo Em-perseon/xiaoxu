@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 84" fill="none" stroke="#345880" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="1.6">
+    <style>@media (prefers-color-scheme:dark) { .waves {stroke:#95b4d3;} }</style>
+    <path class="waves" d="M5 26C32 6 48 42 76 24Q89 16 103 21M2 36C36 14 48 52 76 34Q88 26 101 30M3 46C36 24 48 62 76 44Q87 36 101 40M5 55C36 34 48 72 76 54Q89 45 103 51"/>
+    <circle cx="139" cy="42" r="38.5" fill="#fcfaf4" fill-opacity=".68" stroke-dasharray="66 1 33 2 124 1 67"/>
+    <circle cx="139" cy="42" r="34.7" stroke-width="0.85"/>
+    <path d="M137 24C162 21 166 56 143 60C117 64 111 26 137 24Z" stroke-width="2"/>
+    <path d="M133 37L133 41M145 36L145 40M130 46Q138 57 149 45" stroke-width="2.4"/>
+    <path d="M139 12v6M139 65v6M109 42h6M163 42h6M118 21l4 5M156 59l4 4M118 63l4-4M156 25l4-5M112 31l4 1.5M161 51l5 2M128 15l1.5 4M148 64l2 5M150 15l-2 4M130 64l-2 5M112 53l4-2M161 33l5-2" stroke-width="2"/>
+  </g>
+</svg>

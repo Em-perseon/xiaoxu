@@ -23,14 +23,14 @@
   class: "guide",
   href: "/xiaoxu/docs/technical-docs/" + id + "/",
 )[
-  #html.strong[#title#icon("arrow-up")]
-  #html.span(class: "topics")[#topics]
+  #html.strong[#title]
+  #html.span(class: "topics")[#topics.replace(" · ", "\u{a0}· ")]
 ]
 
 #let guides = html.nav(class: "guides", aria-label: "漫游指南")[
-  #guide("llm", "大语言模型的漫游指南", "RAG · 强化学习 · 智能体记忆 · 企业本体")
-  #guide("ai-infra", "大模型 Infra 的漫游指南", "分布式训练 · FlashAttention · MLA · MoE · 量化 · vLLM")
-  #guide("cv-generative", "视觉生成模型的漫游指南", "VAE · DDPM · Flow Matching · DiT · CLIP")
+  #guide("llm", "大语言模型", "RAG · 强化学习 · 智能体记忆 · 企业本体")
+  #guide("ai-infra", "大模型 Infra", "分布式训练 · FlashAttention · MLA · MoE · 量化 · vLLM")
+  #guide("cv-generative", "视觉生成模型", "VAE · DDPM · Flow Matching · DiT · CLIP")
 ]
 
 #let social = html.div(class: "social", role: "group", aria-label: "找到我")[
@@ -67,7 +67,7 @@
 
 #let entry(href, symbol, name, description) = html.a(
   href: href,
-  icon(symbol) + html.span[#html.strong[#name]#html.small[#description]] + icon("arrow"),
+  icon(symbol) + html.span[#html.strong[#name]#html.small[#description]],
 )
 
 #let recent(path, title, date) = html.a(href: path + "/")[

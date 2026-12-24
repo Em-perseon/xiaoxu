@@ -28,21 +28,17 @@ section > h2, section > h3, section > h4, section > h5 {
 section > h2 {
     margin: 0.8rem 0 1.65rem;
     letter-spacing: -0.02em;
-    font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+    font-size: clamp(1.65rem, 3vw, 2.1rem);
 }
 
 section > h3 {
     margin: 2.45rem 0 1.15rem;
-    padding-bottom: 0.55rem;
-    border-bottom: 1px solid var(--line);
-    font-size: 1.55rem;
+    font-size: 1.4rem;
 }
 
 section > h4 {
     margin: 1.9rem 0 0.9rem;
-    padding-left: 0.8rem;
-    border-left: 3px solid #80abe2;
-    font-size: 1.22rem;
+    font-size: 1.18rem;
 }
 
 section > h5 {
@@ -66,7 +62,7 @@ section > p:has(> .back-link) {
 :where(section:has(> h2)) :is(p, li, td, .marginnote) a:not(.footnote-ref-link, .back-link) {
     color: var(--blue);
     text-decoration: underline;
-    text-decoration-color: #82a8d8;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
     text-underline-offset: 0.22em;
 }
 
@@ -75,7 +71,11 @@ section > p:has(> .back-link) {
     text-underline-offset: 0.22em;
 }
 
-.back-link, .footnote-ref-link {
+.back-link {
+    color: var(--muted);
+}
+
+.footnote-ref-link {
     color: var(--blue);
 }
 
@@ -100,12 +100,6 @@ section blockquote {
     border-left: 3px solid var(--sky-border);
     padding-left: 1.25rem;
     color: var(--muted);
-}
-
-/* A table already supplies the rule under an adjacent heading. */
-section > h3:has(+ .table-wrap, + .router-policy-box > .table-wrap, + figure > .table-wrap, + .grpo-symbol-table) {
-    border-bottom: 0;
-    padding-bottom: 0;
 }
 
 /* The wrapper scrolls only when the native table cannot fit. */
@@ -381,7 +375,7 @@ nav[role="doc-toc"] {
     font-size: 0.93rem;
     margin-block: 1.5rem;
     padding: 0.85rem 1.1rem;
-    border-radius: 0.7rem;
+    border-radius: 0.3rem;
     background: var(--sky);
     line-height: 1.55;
 }
