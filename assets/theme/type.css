@@ -1,0 +1,8 @@
+/* Shared by the site and the standalone lesson. Use installed fonts only. */
+:root {
+    --song: "Songti SC", STSong, "Noto Serif CJK SC", "Noto Serif SC",
+        "Source Han Serif SC", SimSun;
+    --serif: "Iowan Old Style", "Palatino Linotype", Georgia, var(--song), serif;
+    --display: Didot, "Bodoni 72", "Bodoni MT", var(--serif);
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, var(--song), monospace;
+}

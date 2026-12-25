@@ -1,5 +1,7 @@
 #import "../../../../config.typ": template, tufted
 
+#import "../../../_components.typ": chapter-list
+
 #show: template.with(
   title: "大模型 Infra 的漫游指南",
 )
@@ -13,6 +15,19 @@
 #heading(level: 1, outlined: false)[大模型 Infra 的漫游指南]
 
 #outline(title: [目录], depth: 3)
+
+== 推荐阅读顺序 <loc-6>
+
+本专题按“先训得起来 → 再优化核心算子与架构 → 最后做好低比特与高并发推理”的顺序组织，建议顺着往下读：
+
+#chapter-list("大模型 Infra 专题文章", (
+  ("distributed-training/", "分布式训练：从 DP、DDP 到 DeepSpeed ZeRO", "训练并行"),
+  ("flash-attention/", "FlashAttention：IO 感知的精确注意力", "算子优化"),
+  ("kv-cache-and-mla/", "KV Cache 与 MLA：注意力显存压缩演进", "显存压缩"),
+  ("moe/", "MoE 与 DeepSeekMoE：稀疏激活的混合专家架构", "稀疏架构"),
+  ("quantization/", "模型量化：从基础映射到 LLM.int8()", "低比特压缩"),
+  ("vllm/", "vLLM 与 PagedAttention：像操作系统一样管显存", "推理引擎"),
+))
 
 #let summary-box(title, body) = context {
   if target() == "html" {
@@ -101,32 +116,6 @@
     [*vLLM*], [推理引擎], [KV Cache 静态预分配造成严重显存浪费与碎片], [PagedAttention 分页映射、KV 共享、Copy-on-Write],
   )
 ]
-
-== 推荐阅读顺序
-
-本专题按“先训得起来 → 再优化核心算子与架构 → 最后做好低比特与高并发推理”的顺序组织，建议顺着往下读：
-
-#context {
-  if target() == "html" {
-    html.elem("nav", attrs: (class: "section-index", aria-label: "大模型 Infra 专题文章"))[
-      #html.elem("a", attrs: (href: "distributed-training/"))[#html.elem("span")[1. 分布式训练：从 DP、DDP 到 DeepSpeed ZeRO] #html.elem("b")[训练并行　→]]
-      #html.elem("a", attrs: (href: "flash-attention/"))[#html.elem("span")[2. FlashAttention：IO 感知的精确注意力] #html.elem("b")[算子优化　→]]
-      #html.elem("a", attrs: (href: "kv-cache-and-mla/"))[#html.elem("span")[3. KV Cache 与 MLA：注意力显存压缩演进] #html.elem("b")[显存压缩　→]]
-      #html.elem("a", attrs: (href: "moe/"))[#html.elem("span")[4. MoE 与 DeepSeekMoE：稀疏激活的混合专家架构] #html.elem("b")[稀疏架构　→]]
-      #html.elem("a", attrs: (href: "quantization/"))[#html.elem("span")[5. 模型量化：从基础映射到 LLM.int8()] #html.elem("b")[低比特压缩　→]]
-      #html.elem("a", attrs: (href: "vllm/"))[#html.elem("span")[6. vLLM 与 PagedAttention：像操作系统一样管显存] #html.elem("b")[推理引擎　→]]
-    ]
-  } else {
-    [
-      - #link("distributed-training/")[1. 分布式训练：从 DP、DDP 到 DeepSpeed ZeRO]
-      - #link("flash-attention/")[2. FlashAttention：IO 感知的精确注意力]
-      - #link("kv-cache-and-mla/")[3. KV Cache 与 MLA：注意力显存压缩演进]
-      - #link("moe/")[4. MoE 与 DeepSeekMoE：稀疏激活的混合专家架构]
-      - #link("quantization/")[5. 模型量化：从基础映射到 LLM.int8()]
-      - #link("vllm/")[6. vLLM 与 PagedAttention：像操作系统一样管显存]
-    ]
-  }
-}
 
 == 主要参考资料
 

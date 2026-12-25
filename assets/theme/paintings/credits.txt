@@ -1,0 +1,19 @@
+The four works below and their reproductions are marked as public domain on
+Wikimedia Commons. WebP copies are served locally. The layout frames a detail
+of each painting, with different framing on smaller screens.
+
+creation.webp, creation-small.webp
+Michelangelo Buonarroti — The Creation of Adam
+https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg
+
+school.webp
+Raphael — The School of Athens
+https://commons.wikimedia.org/wiki/File:Escola_de_Atenas.jpg
+
+spring.webp
+Sandro Botticelli — Primavera
+https://commons.wikimedia.org/wiki/File:Botticelli-primavera.jpg
+
+port.webp
+Claude Lorrain — Seaport with the Embarkation of the Queen of Sheba
+https://commons.wikimedia.org/wiki/File:Claude_Lorrain_-_Seaport_with_the_Embarkation_of_the_Queen_of_Sheba_-_WGA05002.jpg

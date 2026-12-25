@@ -1,15 +1,16 @@
 #import "../index.typ": template, tufted
-#import "../_components.typ": page-title, still, group-heading, entry, recent
+#import "../_components.typ": page-title, painting, group-heading, entry, recent
 
 #show: template.with(title: "Blog")
 
-#page-title("Blog", art: still(14, "名乃笑着抱住阪本"))[读论文、瞎折腾，也聊聊日常小事。]
+#painting("spring")
+#page-title("Blog")[读论文、瞎折腾，也聊聊日常小事。]
 
 #group-heading("专题")
 #html.nav(class: "entries collections", aria-label: "博客专题", {
-  entry("paper-reading/", "book", "论文随看", "精读与随手记")
-  entry("tinkering/", "tools", "瞎折腾", "小工具与实验记录")
-  entry("backlog/", "bookmark", "补坑手记", "玩过、看过、读过的作品")
+  entry("paper-reading/", "论文随看", "精读与随手记")
+  entry("tinkering/", "瞎折腾", "小工具与实验记录")
+  entry("backlog/", "补坑手记", "玩过、看过、读过的作品")
 })
 
 #group-heading("文章", href: "/xiaoxu/timeline/", more: "完整时间线")

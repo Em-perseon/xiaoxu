@@ -4,9 +4,10 @@
   title: "Timeline",
 )
 
-#import "../_components.typ": page-title, still
+#import "../_components.typ": page-title, painting
 
-#page-title("Timeline", art: still(5, "名乃拉开窗帘"))[按时间记录小站里的新变化。]
+#painting("port")
+#page-title("Timeline")[按时间记录小站里的新变化。]
 
 #html.elem("div", attrs: (class: "timeline"))[
   #html.elem("article", attrs: (class: "timeline-item"))[

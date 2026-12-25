@@ -59,24 +59,25 @@ section > p:has(> .back-link) {
     margin: 0;
 }
 
-:where(section:has(> h2)) :is(p, li, td, .marginnote) a:not(.footnote-ref-link, .back-link) {
-    color: var(--blue);
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-    text-underline-offset: 0.22em;
+:where(section:has(> h2)) :is(p, li, td, .marginnote) a:not(.footnote-ref-link, .back-link, nav a) {
+    color: var(--accent);
+    font-weight: 600;
 }
 
-:where(section:has(> h2)) :is(p, li, td) a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.22em;
+:where(section:has(> h2)) :is(p, li, td, .marginnote) a:not(.footnote-ref-link, .back-link, nav a):hover {
+    color: var(--muted);
 }
 
 .back-link {
     color: var(--muted);
 }
 
+.back-link:hover {
+    color: var(--ink);
+}
+
 .footnote-ref-link {
-    color: var(--blue);
+    color: var(--accent);
 }
 
 section :is(ul, ol) {
@@ -88,7 +89,7 @@ section li {
 }
 
 section li::marker {
-    color: var(--blue);
+    color: var(--accent);
 }
 
 section li p + p {
@@ -97,7 +98,7 @@ section li p + p {
 
 section blockquote {
     margin: 1.4rem 0;
-    border-left: 3px solid var(--sky-border);
+    border-left: 3px solid var(--line);
     padding-left: 1.25rem;
     color: var(--muted);
 }
@@ -168,7 +169,7 @@ section blockquote {
 
 @media (hover: hover) {
     .table-wrap tbody tr:hover {
-        background: color-mix(in srgb, var(--blue) 4%, transparent);
+        background: color-mix(in srgb, var(--accent) 4%, transparent);
     }
 }
 
@@ -312,12 +313,12 @@ span[role="math"] svg {
 }
 
 .marginnote:target, .footnote-ref:hover + .marginnote {
-    border-left-color: var(--blue);
+    border-left-color: var(--accent);
     color: var(--ink);
 }
 
 .footnote-ref:target {
-    text-decoration: underline;
+    background: var(--wash);
 }
 
 .footnote-ref {
@@ -376,7 +377,7 @@ nav[role="doc-toc"] {
     margin-block: 1.5rem;
     padding: 0.85rem 1.1rem;
     border-radius: 0.3rem;
-    background: var(--sky);
+    background: var(--wash);
     line-height: 1.55;
 }
 
@@ -426,7 +427,7 @@ nav[role="doc-toc"] li a:any-link {
 }
 
 nav[role="doc-toc"] li a:is(:hover, [aria-current]) {
-    color: var(--blue);
+    color: var(--accent);
 }
 
 @media (min-width: 80rem) {
@@ -460,7 +461,7 @@ nav[role="doc-toc"] li a:is(:hover, [aria-current]) {
     }
 
     nav[role="doc-toc"] li a:is(:hover, [aria-current]) {
-        border-color: var(--blue);
+        border-color: var(--accent);
     }
 }
 

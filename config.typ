@@ -11,6 +11,7 @@
   title: "Xiaoxu",
   lang: "zh",
   css: (
+    "/xiaoxu/assets/theme/type.css",
     "/xiaoxu/assets/theme/site.css",
     "/xiaoxu/assets/tufted.css",
     "/xiaoxu/assets/custom.css",

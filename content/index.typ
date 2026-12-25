@@ -1,16 +1,17 @@
 #import "../config.typ": template, tufted
 
-#import "_components.typ": group-heading, guides, portrait, social, recent
+#import "_components.typ": group-heading, guides, painting, portrait, social, recent
 
 #show: template.with(title: "Xiaoxu · Home")
 
 #html.div(class: "home-page")[
+  #painting("creation")
   #html.div(class: "profile")[
-    #html.div[
+    #html.div(class: "identity")[
+      #portrait
       #html.h1[Xiaoxu]
       #html.p(class: "tagline")[想做一个不一样的商科生 · 天天开心]
     ]
-    #portrait
     #html.div(class: "intro")[
       #html.p[上课和自学的笔记放在 #link("/xiaoxu/docs/")[Docs]。我在 #link("/xiaoxu/blog/")[Blog] 里聊论文、瞎折腾，也记点生活小事。]
       #html.p[爱听 Imagine Dragons，看番偏爱反乌托邦。看过、玩过、读过的，慢慢写进#link("/xiaoxu/blog/backlog/")[补坑手记]。]

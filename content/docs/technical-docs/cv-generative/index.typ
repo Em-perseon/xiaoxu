@@ -1,5 +1,7 @@
 #import "../../../../config.typ": template, tufted
 
+#import "../../../_components.typ": chapter-list
+
 #show: template.with(
   title: "视觉生成模型的漫游指南",
 )
@@ -13,6 +15,19 @@
 #heading(level: 1, outlined: false)[视觉生成模型的漫游指南]
 
 #outline(title: [目录], depth: 3)
+
+== 推荐阅读顺序 <loc-5>
+
+本专题按“先建空间 → 再懂生成范式 → 再换骨干网络 → 最后接上文本条件”的顺序组织，各章之间前后衔接，建议顺着往下读：
+
+#chapter-list("视觉生成模型专题文章", (
+  ("vae/", "VAE：隐空间与变分自编码器", "空间压缩"),
+  ("ddpm/", "DDPM：去噪扩散概率模型", "离散扩散"),
+  ("score-and-sde/", "Score-Based Model 与 SDE 统一视角", "连续统一"),
+  ("flow-matching/", "Flow Matching：从扩散到直线概率流", "现代范式"),
+  ("backbone-unet-dit/", "去噪骨干演进：U-Net、ViT 与 DiT", "网络架构"),
+  ("clip/", "CLIP：视觉与语言的语义桥梁", "条件控制"),
+))
 
 #let summary-box(title, body) = context {
   if target() == "html" {
@@ -94,32 +109,6 @@
     [*CLIP*], [条件编码器], [打通文本与图像语义空间，支持自然语言控制], [文生图文本条件 + 零样本理解],
   )
 ]
-
-== 推荐阅读顺序
-
-本专题按“先建空间 → 再懂生成范式 → 再换骨干网络 → 最后接上文本条件”的顺序组织，各章之间前后衔接，建议顺着往下读：
-
-#context {
-  if target() == "html" {
-    html.elem("nav", attrs: (class: "section-index", aria-label: "视觉生成模型专题文章"))[
-      #html.elem("a", attrs: (href: "vae/"))[#html.elem("span")[1. VAE：隐空间与变分自编码器] #html.elem("b")[空间压缩　→]]
-      #html.elem("a", attrs: (href: "ddpm/"))[#html.elem("span")[2. DDPM：去噪扩散概率模型] #html.elem("b")[离散扩散　→]]
-      #html.elem("a", attrs: (href: "score-and-sde/"))[#html.elem("span")[3. Score-Based Model 与 SDE 统一视角] #html.elem("b")[连续统一　→]]
-      #html.elem("a", attrs: (href: "flow-matching/"))[#html.elem("span")[4. Flow Matching：从扩散到直线概率流] #html.elem("b")[现代范式　→]]
-      #html.elem("a", attrs: (href: "backbone-unet-dit/"))[#html.elem("span")[5. 去噪骨干演进：U-Net、ViT 与 DiT] #html.elem("b")[网络架构　→]]
-      #html.elem("a", attrs: (href: "clip/"))[#html.elem("span")[6. CLIP：视觉与语言的语义桥梁] #html.elem("b")[条件控制　→]]
-    ]
-  } else {
-    [
-      - #link("vae/")[1. VAE：隐空间与变分自编码器]
-      - #link("ddpm/")[2. DDPM：去噪扩散概率模型]
-      - #link("score-and-sde/")[3. Score-Based Model 与 SDE 统一视角]
-      - #link("flow-matching/")[4. Flow Matching：从扩散到直线概率流]
-      - #link("backbone-unet-dit/")[5. 去噪骨干演进：U-Net、ViT 与 DiT]
-      - #link("clip/")[6. CLIP：视觉与语言的语义桥梁]
-    ]
-  }
-}
 
 == 主要参考资料
 
