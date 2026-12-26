@@ -124,9 +124,11 @@ def build(changed: set[Path] | None = None) -> bool:
         return_codes.append(subprocess.run(["make", "-B", "html"], cwd=ROOT).returncode)
     elif all(path.suffix == ".typ" for path in changed) and any(
         backlog in path.parents or path == backlog.parent / "_posts.typ"
-        or path == ROOT / "content" / "travel" / "_map.typ" for path in changed
+        or path == ROOT / "content" / "travel" / "_map.typ"
+        or path == ROOT / "content" / "docs" / "course-notes" / "database" / "_course.typ"
+        for path in changed
     ):
-        # Follow the Makefile dependencies for archives, reviews and map includes.
+        # Follow the Makefile dependencies for shared page templates and indexes.
         return_codes.append(subprocess.run(["make", "html"], cwd=ROOT).returncode)
     else:
         changed_assets = {

@@ -45,6 +45,7 @@
 #let courses = (
   ("cmu-ai-agents-fall-2026/", "CMU 11-768 · AI Agents", "2026 秋季 · 工具使用与长上下文管理"),
   ("ai-and-management-research/", "人工智能与经管研究", "期中复习 · 从感知机到 LLM Agent"),
+  ("database/", "数据库概论", "关系模型、SQL、事务与并发控制、MySQL"),
   ("advanced-econometrics/", "高级计量经济学", "尚未发布笔记"),
   ("advanced-microeconomics/", "高级微观经济学", "尚未发布笔记"),
 )

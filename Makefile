@@ -10,6 +10,7 @@ HTML_FILES := $(patsubst content/%.typ,_site/%.html,$(TYP_FILES))
 html: $(HTML_FILES) assets
 
 _site/travel/index.html: content/travel/_map.typ assets/travel/world.json assets/travel/china.json
+$(filter _site/docs/course-notes/database/%,$(HTML_FILES)): content/docs/course-notes/database/_course.typ
 _site/blog/index.html _site/blog/life/index.html _site/blog/research/index.html: content/blog/_posts.typ
 
 # Changes to a review can add or remove it from both indexes.

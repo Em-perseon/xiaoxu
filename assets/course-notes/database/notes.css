@@ -1,0 +1,59 @@
+section:has(.database-note) > h2 {
+    text-wrap: balance;
+}
+
+.database-figure {
+    margin: 1.3rem 0;
+    text-align: center;
+}
+
+.database-figure img {
+    display: block;
+    margin: auto;
+    cursor: zoom-in;
+}
+
+.database-figure figcaption {
+    margin-top: 0.55rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+section:has(.database-note) li > ol {
+    list-style-type: lower-alpha;
+}
+
+section:has(.database-note) li ol ol {
+    list-style-type: lower-roman;
+}
+
+section:has(.database-note) li ol ol ol {
+    list-style-type: disc;
+}
+
+section:has(.database-note) li ol ol ol ol {
+    list-style-type: circle;
+    padding-inline-start: 1em;
+}
+
+section:has(.database-note) li pre {
+    margin-block: 0.8rem;
+}
+
+@media (max-width: 38rem) {
+    section:has(.database-note) li > ol {
+        padding-inline-start: 1em;
+        list-style-type: disc;
+    }
+
+    section:has(.database-note) li ol ol {
+        padding-inline-start: 0.72em;
+        list-style-type: circle;
+    }
+
+    section:has(.database-note) li ol ol ol ol {
+        list-style-type: none;
+        padding-inline-start: 0.38em;
+        border-left: 1px solid var(--line);
+    }
+}

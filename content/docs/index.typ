@@ -11,7 +11,7 @@
   #guides
 
   #group-heading("课程笔记", href: "course-notes/", more: "全部课程")
-  #topic-list("课程笔记", "course-notes/", courses, limit: 4)
+  #topic-list("课程笔记", "course-notes/", courses, limit: 5)
 
   #html.footer[#html.a(href: "writing-example/")[Typst 写作示例]]
 ]
