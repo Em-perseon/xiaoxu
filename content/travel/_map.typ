@@ -69,7 +69,7 @@
 #let atlas(body) = [
   #html.elem("link", attrs: (rel: "stylesheet", href: "/xiaoxu/assets/travel/map.css"))
   #html.div(class: "atlas")[
-    #html.div(class: "atlas-title")[
+    #html.div(class: "page-title atlas-title")[
       #html.h1[Travel]
       #html.div(class: "map-scope", role: "group", aria-label: "地图范围")[
         #html.elem("button", attrs: (type: "button", id: "show-china", aria-pressed: "true"))[中国]

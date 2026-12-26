@@ -1,13 +1,14 @@
 #import "../../../config.typ": template
+#import "../../_components.typ": section-cover
 #import "_journal.typ": sections, journal-link, category, spoiler, review
 #import "_catalogue.typ": works
 #import "_screen.typ": cover, soundtrack-script
 
 #show: template.with(title: "补坑手记")
 
+#section-cover("补坑手记", "rehearsal", "blog")
+
 #html.div(class: "collection")[
-  #html.a(class: "back-link", href: "/xiaoxu/blog/")[← 返回 Blog]
-  #html.h1[补坑手记]
   #html.elem("div", attrs: (class: "collection-tools", hidden: ""))[
     #html.div(class: "collection-kinds", role: "group", aria-label: "作品分类", {
       for key in ("all", "series", "anime", "movies", "games", "books") {

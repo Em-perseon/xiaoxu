@@ -91,7 +91,14 @@
     creation: ("米开朗基罗《创造亚当》局部，两只手的指尖即将相触", 3524, 1599),
     school: ("拉斐尔《雅典学院》局部，柏拉图和亚里士多德并肩交谈", 1552, 1067),
     spring: ("波提切利《春》局部，橘林中的人们", 1664, 1094),
+    wanderer: ("卡斯帕·大卫·弗里德里希《雾海上的旅行者》局部，旅人背对观者，望向云雾中的群山", 1664, 2135),
     port: ("克洛德·洛兰《示巴女王登船的海港》局部，晨光下的帆船与码头", 1664, 1265),
+    orrery: ("约瑟夫·赖特《讲解太阳系仪的哲学家》局部，孩子们俯身看着灯光下的行星模型", 1600, 1123),
+    luncheon: ("雷诺阿《游艇上的午餐》局部，朋友们在露台上交谈", 1600, 1185),
+    astronomer: ("维米尔《天文学家》局部，学者伸手触碰窗边的天球仪", 1174, 1347),
+    rehearsal: ("德加《舞台上的芭蕾排练》局部，舞者们在台上练习", 1600, 1276),
+    homer: ("阿尔玛-塔德玛《朗读荷马史诗》局部，海边露台上的人们听着朗读", 1600, 802),
+    station: ("莫奈《圣拉扎尔火车站》局部，蒸汽笼罩着站台和列车", 1600, 1171),
   ).at(name)
   let base = "/xiaoxu/assets/theme/paintings/" + name
   html.div(class: "painting " + name)[
@@ -107,14 +114,19 @@
   ]
 }
 
-// Episode credits are kept in assets/theme/nichijou/credits.txt.
-#let still(episode, description) = html.div(class: "still")[
-  #html.elem("img", attrs: (
-    src: "/xiaoxu/assets/theme/nichijou/" + str(episode) + ".webp",
-    alt: "《日常》第 " + str(episode) + " 话，" + description,
-    width: "720", height: "405",
-  ))
-]
+// 分类页共享横幅和返回入口，文章与作品页保留各自的开头。
+#let section-cover(name, art, parent) = {
+  let (href, label) = (
+    docs: ("/xiaoxu/docs/", "← 返回 Docs"),
+    blog: ("/xiaoxu/blog/", "← 返回 Blog"),
+    backlog: ("/xiaoxu/blog/backlog/", "← 返回补坑手记"),
+  ).at(parent)
+  painting(art)
+  html.div(class: "section-title")[
+    #html.h1[#name]
+    #html.a(class: "back-link", href: href)[#label]
+  ]
+}
 
 #let page-title(name, intro, art: none) = html.div(class: "page-title")[
   #html.div[

@@ -1,4 +1,4 @@
-#import "../_components.typ": group-heading, recent
+#import "../_components.typ": group-heading, recent, section-cover
 
 #let groups = (
   life: (name: "生活随笔", articles: (
@@ -48,8 +48,7 @@
   let name = groups.at(section).name
   let items = articles(section)
   let years = items.map(row => row.last().slice(0, 4)).dedup()
-  html.a(class: "back-link", href: "/xiaoxu/blog/")[← 返回 Blog]
-  heading(level: 1, name)
+  section-cover(name, (life: "luncheon", research: "astronomer", tinkering: "orrery").at(section), "blog")
   for year in years {
     let rows = items.filter(row => row.last().starts-with(year))
     html.details(class: "archive-year", open: year == years.first())[

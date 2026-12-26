@@ -1,13 +1,8 @@
-body:has(.atlas) {
-    max-width: 56rem;
-}
-
 .atlas {
     --sea: #fafaf8;
     --grid: #eaeae6;
     --land: #cccac2;
     --visited: #817665;
-    margin-top: 1.95rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -179,9 +174,7 @@ body:has(.atlas) {
 .read-trip { color: var(--ink); }
 
 @media (max-width: 38rem) {
-    .atlas { margin-top: 1.35rem; }
     .atlas-title { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem; }
-    .atlas-title h1 { font-size: 2.25rem; }
     .map-pickers { grid-column: 1 / 3; margin: 0; gap: 0.6rem; }
     .map-pickers select { font-size: 0.92rem; }
     .map-frame { margin: 1.25rem -2vw 0; }

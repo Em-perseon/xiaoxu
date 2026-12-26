@@ -37,7 +37,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-body:has(.home-page, .page-title) {
+body:has(.home-page, .page-title, .section-title) {
     max-width: 47.5rem;
 }
 
@@ -143,9 +143,33 @@ header a[aria-current] {
     object-position: center 25.5%;
 }
 
+.painting.wanderer img {
+    width: 101.5%;
+    left: -0.75%;
+    object-position: center 32%;
+}
+
 .painting.port img {
     object-position: center 53%;
 }
+
+/* Keep the subject in view as the frame gets taller on narrow screens. */
+.painting.orrery img {
+    width: 118%;
+    left: -6%;
+    object-position: center 60%;
+}
+
+.painting.homer img {
+    width: 109%;
+    left: -9%;
+    object-position: center 9%;
+}
+
+.painting.luncheon img { object-position: center 11%; }
+.painting.astronomer img { object-position: center 41%; }
+.painting.rehearsal img { object-position: center 47%; }
+.painting.station img { object-position: center 90%; }
 
 /* Center the fingertips and the two philosophers within their frames. */
 .painting:is(.creation, .school) img {
@@ -254,19 +278,30 @@ h1 {
     gap: 1.65rem;
 }
 
-section > .still {
-    float: right;
-    width: min(35%, 9.75rem);
-    margin: 0 0 1.4rem 1.4rem;
+.section-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin: clamp(1.5rem, 4vw, 2.25rem) 0 1.4rem;
 }
 
-section > .still img {
-    display: block;
-    width: 100%;
+.section-title h1 {
+    font-size: clamp(1.65rem, 3.2vw, 2rem);
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0.015em;
 }
 
-section > .still ~ :is(.entries, h3) {
-    clear: right;
+.section-title .back-link {
+    font-size: 0.94rem;
+    white-space: nowrap;
+}
+
+section:has(> .section-title) > p {
+    color: var(--text);
+    line-height: 1.95;
 }
 
 /* Contact links and QR popovers */
@@ -438,6 +473,17 @@ section > .still ~ :is(.entries, h3) {
 }
 
 /* Blog lists and yearly archives */
+.post-index a span {
+    text-wrap: balance;
+}
+
+@media (max-width: 32rem) {
+    .section-index.post-index a {
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+}
+
 .directory .recent a span, .archive-year .recent a span {
     text-wrap: balance;
 }
@@ -465,20 +511,6 @@ section > .still ~ :is(.entries, h3) {
 }
 
 /* Work collection */
-.collection {
-    margin-top: 2rem;
-}
-
-.collection .back-link {
-    font-size: 0.94rem;
-}
-
-.collection h1 {
-    margin: 0.85rem 0 1.4rem;
-    font: 600 clamp(1.7rem, 3.2vw, 2rem)/1.4 var(--serif);
-    letter-spacing: 0.015em;
-}
-
 .collection-tools:not([hidden]), .collection-kinds,
 .collection-tools label, .collection-pages:not([hidden]) {
     display: flex;
@@ -578,8 +610,7 @@ section > .still ~ :is(.entries, h3) {
 }
 
 @media (max-width: 43rem) {
-    .collection { margin-top: 1.3rem; }
-    .collection h1 { margin-bottom: 0.9rem; }
+    .section-title { margin-bottom: 0.9rem; }
     .collection-tools { margin-bottom: 1.25rem; gap: 0; }
     .collection-kinds { width: 100%; justify-content: space-between; }
     .collection-kinds button { font-size: 0.94rem; }

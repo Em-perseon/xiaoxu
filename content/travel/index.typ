@@ -1,8 +1,10 @@
 #import "../../config.typ": template
+#import "../_components.typ": painting
 #import "_map.typ": atlas, memory
 
 #show: template.with(title: "Travel · 旅行手记")
 
+#painting("wanderer")
 #show: atlas
 
 // 新手记写在最上面。第一个参数填地图上的城市名或省名，第二个填标题。

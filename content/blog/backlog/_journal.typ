@@ -1,5 +1,5 @@
 #import "../../../config.typ": template
-#import "../../_components.typ": icon
+#import "../../_components.typ": icon, section-cover
 
 #let sections = (
   games: ("游戏", "难忘的关卡、剧情和通关感想。"),
@@ -21,8 +21,7 @@
 #let category(key, body) = {
   let (name, intro) = sections.at(key)
   template(title: name + " · 补坑手记")[
-    #html.a(class: "back-link", href: "/xiaoxu/blog/backlog/")[← 返回补坑手记]
-    #heading(level: 1)[#name]
+    #section-cover(name, "rehearsal", "backlog")
     #html.p[#intro]
     #if body == [] {
       html.div(class: "journal-empty")[还没有发表手记。]

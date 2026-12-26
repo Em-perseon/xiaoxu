@@ -1,15 +1,11 @@
 #import "../index.typ": template, tufted
-#import "../../_components.typ": still
+#import "../../_components.typ": section-cover
 
 #show: template.with(
   title: "瞎折腾",
 )
 
-#html.elem("a", attrs: (class: "back-link", href: "/xiaoxu/blog/"))[← 返回 Blog]
-
-= 瞎折腾
-
-#still(10, "祐子和美绪露出同样惊讶的表情")
+#section-cover("瞎折腾", "orrery", "blog")
 
 一个放在 Blog 里的长期专题，记录那些不一定有明确结论的尝试：改网站、做小工具、试新框架、拆解奇怪的问题，以及“先做出来再说”的想法。
 
@@ -17,7 +13,7 @@
 
 == 折腾记录
 
-#html.elem("nav", attrs: (class: "section-index", aria-label: "瞎折腾记录"))[
+#html.elem("nav", attrs: (class: "section-index post-index", aria-label: "瞎折腾记录"))[
   #html.elem("a", attrs: (href: "can-jev-do-scheduling/"))[#html.elem("span")[Can JEV Do Scheduling? A 200-Event Pilot with Structured State and Objective History] #html.elem("b")[2026 · 09 · 23　→]]
   #html.elem("a", attrs: (href: "clash-verge-node/"))[#html.elem("span")[我要成为菲律宾人] #html.elem("b")[开始记录　→]]
 ]
