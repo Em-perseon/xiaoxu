@@ -9,6 +9,7 @@ HTML_FILES := $(patsubst content/%.typ,_site/%.html,$(TYP_FILES))
 # The main target 'html' depends on all generated HTML files and assets
 html: $(HTML_FILES) assets
 
+_site/index.html _site/timeline/index.html: content/timeline/_entries.typ
 _site/travel/index.html: content/travel/_map.typ assets/travel/world.json assets/travel/china.json
 $(filter _site/docs/course-notes/database/%,$(HTML_FILES)): content/docs/course-notes/database/_course.typ
 _site/blog/index.html _site/blog/life/index.html _site/blog/research/index.html: content/blog/_posts.typ

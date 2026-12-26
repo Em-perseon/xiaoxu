@@ -2,6 +2,8 @@
 
 #import "_components.typ": group-heading, guides, painting, portrait, social, recent
 
+#import "timeline/_entries.typ": entries
+
 #show: template.with(title: "Xiaoxu · Home")
 
 #html.div(class: "home-page")[
@@ -17,13 +19,12 @@
   ]
 
   #group-heading("最近写下", href: "/xiaoxu/timeline/", more: "完整时间线")
-  #html.nav(class: "recent", aria-label: "最近写下")[
-    #recent("/xiaoxu/blog/small-town-test-taker", "小镇做题家", "2026-12-21")
-    #recent("/xiaoxu/blog/family-and-marriage", "关于家庭与婚姻的一些思考", "2026-12-16")
-    #recent("/xiaoxu/docs/technical-docs/ai-infra", "大模型 Infra 的漫游指南", "2026-12-12")
-    #recent("/xiaoxu/docs/technical-docs/llm/enterprise-ontology", "企业级 Agent 与本体模型（Ontology）", "2026-12-11")
-    #recent("/xiaoxu/blog/sense-of-order", "关于秩序感", "2026-12-10")
-  ]
+  #html.nav(class: "recent", aria-label: "最近写下", {
+    let posts = entries.filter(item => item.home)
+    for item in posts.slice(0, calc.min(5, posts.len())) {
+      recent("/xiaoxu/" + item.path, item.title, item.date)
+    }
+  })
 
   #group-heading("漫游指南", href: "/xiaoxu/docs/", more: "全部文档")
   #guides

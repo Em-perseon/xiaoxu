@@ -124,6 +124,7 @@ def build(changed: set[Path] | None = None) -> bool:
         return_codes.append(subprocess.run(["make", "-B", "html"], cwd=ROOT).returncode)
     elif all(path.suffix == ".typ" for path in changed) and any(
         backlog in path.parents or path == backlog.parent / "_posts.typ"
+        or path == ROOT / "content" / "timeline" / "_entries.typ"
         or path == ROOT / "content" / "travel" / "_map.typ"
         or path == ROOT / "content" / "docs" / "course-notes" / "database" / "_course.typ"
         for path in changed

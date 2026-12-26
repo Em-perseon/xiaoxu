@@ -23,6 +23,10 @@ assets/                            CSS and static assets
 
 ## Writing
 
+Add new publications at the top of `content/timeline/_entries.typ`. Timeline
+shows every entry. Home shows the first five linked entries unless marked
+`home: false`, which is useful for site announcements.
+
 Add an entry to `content/blog/_posts.typ` to list it in the Blog. The overview
 shows the latest three posts in each section. For a screen review, write in
 the existing work's `index.typ` under `content/blog/backlog/series/` or
