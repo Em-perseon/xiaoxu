@@ -1,4 +1,4 @@
-#import "../index.typ": category, spoiler
+#import "../_journal.typ": category, spoiler
 #import "../_screen.typ": screen-page, shelf, still
 
 // 有 seasons 的作品显示选集，其余作品只显示总体评价。

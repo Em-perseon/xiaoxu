@@ -8,5 +8,5 @@
 
 = 技术文档
 
-#import "../../_components.typ": guides
-#guides
+#import "../../_components.typ": topic-list, guide-topics
+#topic-list("漫游指南", "/xiaoxu/docs/technical-docs/", guide-topics)

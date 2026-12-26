@@ -1,62 +1,45 @@
 #import "../../../config.typ": template
-#import "../../_components.typ": icon
+#import "_journal.typ": sections, journal-link, category, spoiler, review
+#import "_catalogue.typ": works
+#import "_screen.typ": cover, soundtrack-script
 
 #show: template.with(title: "补坑手记")
 
-#let sections = (
-  games: ("游戏", "难忘的关卡、剧情和通关感想。"),
-  movies: ("电影", "散场后还记得的镜头和台词。"),
-  series: ("电视剧", "从第一集到大结局，聊聊剧里的人。"),
-  anime: ("动漫", "追过的番、看过的漫画和想重温的片段。"),
-  books: ("书籍", "划过线的句子和合上书后的想法。"),
-)
-
-#let journal-link(path, title, summary: none) = html.div(
-  class: "journal-link",
-  html.a(href: path, html.span[
-    #html.strong[#title]
-    #if summary != none { html.small[#summary] }
-  ] + icon("arrow")),
-)
-
-// 分类页可以直接写正文，也可以用 journal-link 列出独立的作品手记。
-#let category(key, body) = {
-  let (name, intro) = sections.at(key)
-  template(title: name + " · 补坑手记")[
-    #html.a(class: "back-link", href: "/xiaoxu/blog/backlog/")[← 返回补坑手记]
-    #heading(level: 1)[#name]
-    #html.p[#intro]
-    #if body == [] {
-      html.div(class: "journal-empty")[还没有发表手记。]
-    } else {
-      body
+#html.div(class: "collection")[
+  #html.a(class: "back-link", href: "/xiaoxu/blog/")[← 返回 Blog]
+  #html.h1[补坑手记]
+  #html.elem("div", attrs: (class: "collection-tools", hidden: ""))[
+    #html.div(class: "collection-kinds", role: "group", aria-label: "作品分类", {
+      for key in ("all", "series", "anime", "movies", "games", "books") {
+        let name = if key == "all" { "全部" } else { sections.at(key).first() }
+        html.elem("button", attrs: (
+          type: "button", data-kind: key, aria-pressed: repr(key == "all"),
+        ))[#name]
+      }
+    })
+    #html.elem("label")[#html.elem("input", attrs: (type: "checkbox", id: "written"))#html.span[只看有手记的作品]]
+  ]
+  #html.nav(class: "series-shelf works", aria-label: "全部作品", {
+    for work in works {
+      let info = html.small[
+        #work.label
+        #if work.written { html.span[有手记] }
+      ]
+      html.elem("a", attrs: (
+        href: work.href, data-type: work.kind, data-written: repr(work.written),
+        ..if work.soundtrack { (data-soundtrack: "",) } else { (:) },
+      ), cover(work.slug) + html.strong(work.title) + info)
     }
+  })
+  #html.elem("p", attrs: (class: "collection-empty", role: "status", hidden: ""))[]
+  #html.elem("div", attrs: (class: "collection-pages", hidden: ""))[
+    #html.button(type: "button")[上一页]
+    #html.elem("span", attrs: (aria-live: "polite",))[]
+    #html.button(type: "button")[下一页]
   ]
-}
-
-#let spoiler(body) = html.details(class: "journal-spoiler")[
-  #html.summary[以下内容涉及剧透]
-  #body
+  #html.elem("noscript")[
+    #for (key, (name, _)) in sections.pairs() { html.a(href: key + "/")[#name] }
+  ]
 ]
-
-#let review(key, title, subtitle: none, body) = {
-  let name = sections.at(key).first()
-  template(title: title)[
-    #html.a(class: "back-link", href: "/xiaoxu/blog/backlog/" + key + "/")[← 返回#name]
-    #heading(level: 1, outlined: false)[#title]
-    #if subtitle != none { html.p(class: "article-subtitle")[#subtitle] }
-    #body
-  ]
-}
-
-#html.a(class: "back-link", href: "/xiaoxu/blog/")[← 返回 Blog]
-
-= 补坑手记
-
-有时候刚看完一部电影就想写两句，有时候游戏通关了很久，才想聊聊当初的某个选择。
-
-#html.nav(class: "journal-index", aria-label: "手记分类", {
-  for (key, (name, intro)) in sections.pairs() {
-    journal-link(key + "/", name, summary: intro)
-  }
-})
+#html.elem("script", attrs: (src: "/xiaoxu/assets/theme/collection.js", defer: ""))[]
+#soundtrack-script

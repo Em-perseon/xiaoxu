@@ -14,10 +14,27 @@ content/docs/index.typ             Docs
 content/docs/technical-docs/       Technical documentation
 content/docs/course-notes/         Course notes
 content/blog/index.typ             Blog index
+content/blog/_posts.typ            Blog entries and yearly archives
+content/travel/index.typ           Travel memories and links to posts
 content/cv/index.typ               CV
 config.typ                         Site navigation and shared config
 assets/                            CSS and static assets
 ```
+
+## Writing
+
+Add an entry to `content/blog/_posts.typ` to list it in the Blog. The overview
+shows the latest three posts in each section. For a screen review, write in
+the existing work's `index.typ` under `content/blog/backlog/series/` or
+`content/blog/backlog/anime/`. A heading alone leaves the work on the shelf
+without listing it as a written review.
+
+Add a `#memory` block in `content/travel/index.typ`, e.g.
+`#memory("武汉", "手记标题")[正文]`. Chinese city names also mark their province.
+For a whole province, use its name instead. For other locations, select a
+place on the world map and copy the `region` code from the URL.
+Photos go in `assets/travel/`. The optional `post` field is the directory
+relative to `content/blog/`. A region is marked only once it has an entry.
 
 ## Local Preview
 

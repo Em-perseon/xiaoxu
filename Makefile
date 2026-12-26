@@ -9,9 +9,18 @@ HTML_FILES := $(patsubst content/%.typ,_site/%.html,$(TYP_FILES))
 # The main target 'html' depends on all generated HTML files and assets
 html: $(HTML_FILES) assets
 
+_site/travel/index.html: content/travel/_map.typ assets/travel/world.json assets/travel/china.json
+_site/blog/index.html _site/blog/life/index.html _site/blog/research/index.html: content/blog/_posts.typ
+
+# Changes to a review can add or remove it from both indexes.
+_site/blog/index.html _site/blog/backlog/index.html: content/blog/backlog/_catalogue.typ \
+    $(wildcard content/blog/backlog/series/*/index.typ content/blog/backlog/anime/*/index.typ) \
+    content/blog/backlog/series/index.typ content/blog/backlog/anime/index.typ
+_site/blog/index.html $(filter _site/blog/backlog/%,$(HTML_FILES)): content/blog/backlog/_journal.typ content/blog/backlog/_screen.typ
+
 # Shared episode layout and each category's catalogue feed its detail pages.
-$(filter _site/blog/backlog/series/%,$(HTML_FILES)): content/blog/backlog/_screen.typ content/blog/backlog/series/index.typ
-$(filter _site/blog/backlog/anime/%,$(HTML_FILES)): content/blog/backlog/_screen.typ content/blog/backlog/anime/index.typ
+$(filter _site/blog/backlog/series/%,$(HTML_FILES)): content/blog/backlog/series/index.typ
+$(filter _site/blog/backlog/anime/%,$(HTML_FILES)): content/blog/backlog/anime/index.typ
 
 # Pattern rule to compile .typ files to .html files
 # $< is the first prerequisite (the .typ file)

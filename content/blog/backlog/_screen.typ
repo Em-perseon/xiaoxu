@@ -1,5 +1,5 @@
 #import "../../../config.typ": template
-#import "index.typ": sections
+#import "_journal.typ": sections
 
 // Stills are inline, non-interactive figures. Source credits live in assets/series/.
 #let still(path, alt, caption: none, width: 1000, height: 563) = html.figure(class: "review-still")[
@@ -178,14 +178,18 @@
   ]
 }
 
+#let screen-label(key, info) = {
+  if "seasons" in info {
+    let edition = if info.seasons.len() == 1 { info.seasons.first().year } else { str(info.seasons.len()) + " 季" }
+    edition + " · " + str(total(info)) + " 集"
+  } else {
+    info.editions.at(key)
+  }
+}
+
 #let shelf(shows, label) = html.nav(class: "series-shelf", aria-label: label, {
   for (key, info) in shows.pairs() {
-    let subtitle = if "seasons" in info {
-      let edition = if info.seasons.len() == 1 { info.seasons.first().year } else { str(info.seasons.len()) + " 季" }
-      [#edition · #total(info) 集]
-    } else {
-      info.editions.at(key)
-    }
+    let subtitle = screen-label(key, info)
     html.elem("a", attrs: (
       href: key + "/", ..if "soundtrack" in info { (data-soundtrack: "",) } else { (:) },
     ), cover(key) + html.strong[#info.title] + html.small[#subtitle])

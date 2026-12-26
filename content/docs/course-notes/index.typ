@@ -1,6 +1,6 @@
 #import "../../../config.typ": template, tufted
 
-#import "../../_components.typ": entry, still
+#import "../../_components.typ": courses, entry, still
 
 #show: template.with(title: "课程笔记")
 
@@ -10,8 +10,7 @@
 = 课程笔记
 
 #html.nav(class: "entries", aria-label: "课程专题", {
-  entry("cmu-ai-agents-fall-2026/", "CMU 11-768 · AI Agents", "2026 秋季 · 工具使用与长上下文管理")
-  entry("ai-and-management-research/", "人工智能与经管研究", "期中复习 · 从感知机到 LLM Agent")
-  entry("advanced-econometrics/", "高级计量经济学", "尚未发布笔记")
-  entry("advanced-microeconomics/", "高级微观经济学", "尚未发布笔记")
+  for (path, name, description) in courses {
+    entry(path, name, description)
+  }
 })

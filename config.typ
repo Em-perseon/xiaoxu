@@ -5,6 +5,7 @@
     "/xiaoxu/": "Home",
     "/xiaoxu/docs/": "Docs",
     "/xiaoxu/blog/": "Blog",
+    "/xiaoxu/travel/": "Travel",
     "/xiaoxu/timeline/": "Timeline",
     "/xiaoxu/cv/": "CV",
   ),

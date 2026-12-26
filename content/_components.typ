@@ -19,19 +19,35 @@
   #if href != none { html.a(href: href)[#more] }
 ]
 
-#let guide(id, title, topics) = html.a(
-  class: "guide",
-  href: "/xiaoxu/docs/technical-docs/" + id + "/",
-)[
+#let topic-link(href, title, topics) = html.a(class: "guide", href: href)[
   #html.strong[#title]
   #html.span(class: "topics")[#topics.replace(" · ", "\u{a0}· ")]
 ]
 
-#let guides = html.nav(class: "guides", aria-label: "漫游指南")[
-  #guide("llm", "大语言模型", "RAG · 强化学习 · 智能体记忆 · 企业本体")
-  #guide("ai-infra", "大模型 Infra", "分布式训练 · FlashAttention · MLA · MoE · 量化 · vLLM")
-  #guide("cv-generative", "视觉生成模型", "VAE · DDPM · Flow Matching · DiT · CLIP")
-]
+#let topic-list(label, base, items, limit: none) = html.nav(
+  class: "guides", aria-label: label, {
+    let rows = if limit == none { items } else { items.slice(0, calc.min(items.len(), limit)) }
+    for (path, title, note) in rows {
+      topic-link(base + path, title, note)
+    }
+  },
+)
+
+// 首页按这里的顺序展示，完整目录保留所有条目。
+#let guide-topics = (
+  ("llm/", "大语言模型", "RAG · 强化学习 · 智能体记忆 · 企业本体"),
+  ("ai-infra/", "大模型 Infra", "分布式训练 · FlashAttention · MLA · MoE · 量化 · vLLM"),
+  ("cv-generative/", "视觉生成模型", "VAE · DDPM · Flow Matching · DiT · CLIP"),
+)
+#let guide-limit = 3
+#let guides = topic-list("漫游指南", "/xiaoxu/docs/technical-docs/", guide-topics, limit: guide-limit)
+
+#let courses = (
+  ("cmu-ai-agents-fall-2026/", "CMU 11-768 · AI Agents", "2026 秋季 · 工具使用与长上下文管理"),
+  ("ai-and-management-research/", "人工智能与经管研究", "期中复习 · 从感知机到 LLM Agent"),
+  ("advanced-econometrics/", "高级计量经济学", "尚未发布笔记"),
+  ("advanced-microeconomics/", "高级微观经济学", "尚未发布笔记"),
+)
 
 // Build each row in code so Typst doesn't parse the number as a separate list.
 #let chapter-list(label, chapters) = context {

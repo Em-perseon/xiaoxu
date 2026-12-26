@@ -1,4 +1,4 @@
-#import "../index.typ": category, spoiler
+#import "../_journal.typ": category, spoiler
 #import "../_screen.typ": screen-page, shelf, still
 
 // The episode title and still are separate from the author's review.

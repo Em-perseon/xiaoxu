@@ -122,6 +122,12 @@ def build(changed: set[Path] | None = None) -> bool:
               backlog / "_screen.typ", backlog / "series/index.typ", backlog / "anime/index.typ")
     if changed is None or any(path in changed for path in shared):
         return_codes.append(subprocess.run(["make", "-B", "html"], cwd=ROOT).returncode)
+    elif all(path.suffix == ".typ" for path in changed) and any(
+        backlog in path.parents or path == backlog.parent / "_posts.typ"
+        or path == ROOT / "content" / "travel" / "_map.typ" for path in changed
+    ):
+        # Follow the Makefile dependencies for archives, reviews and map includes.
+        return_codes.append(subprocess.run(["make", "html"], cwd=ROOT).returncode)
     else:
         changed_assets = {
             path

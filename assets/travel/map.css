@@ -1,0 +1,190 @@
+body:has(.atlas) {
+    max-width: 56rem;
+}
+
+.atlas {
+    --sea: #fafaf8;
+    --grid: #eaeae6;
+    --land: #cccac2;
+    --visited: #817665;
+    margin-top: 1.95rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    .atlas {
+        --sea: #1e1e20;
+        --grid: #323234;
+        --land: #575653;
+        --visited: #c3b397;
+    }
+}
+
+.atlas-title, .map-tools, .place {
+    display: flex;
+    align-items: baseline;
+    gap: 1.6rem;
+}
+
+.map-scope, .map-tools, #no-memories, .place small {
+    color: var(--muted);
+    font-size: 0.96rem;
+}
+
+.map-scope, .map-pickers {
+    display: flex;
+    align-items: baseline;
+    gap: 1.2rem;
+}
+
+.map-scope button { padding: 0.45rem 0; }
+.map-scope button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.map-scope button:hover { color: var(--ink); }
+.map-pickers { margin-left: auto; }
+
+.map-pickers select {
+    padding: 0.45rem 0;
+    background: var(--paper);
+    color: var(--ink);
+    border: none;
+    cursor: pointer;
+    width: 7em;
+    font: inherit;
+    font-size: 0.96rem;
+    text-overflow: ellipsis;
+}
+
+.map-frame {
+    margin: 1.4rem auto 0;
+    max-width: 48rem;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.travel-map {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1000 / 670;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.travel-map g[data-layer]:not(.active) { display: none; }
+
+.travel-map text {
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    fill: var(--text);
+    font-weight: 500;
+    paint-order: stroke;
+    stroke: var(--land);
+    stroke-width: 0.16em;
+    stroke-linejoin: round;
+}
+
+.travel-map [data-for] { pointer-events: all; cursor: pointer; }
+.travel-map .marked { fill: var(--paper); stroke: var(--visited); }
+.travel-map .chosen { stroke: var(--ink); }
+.travel-map .inset { fill: none; stroke: var(--line); }
+.travel-map .inset-name { fill: var(--muted); stroke: none; font-size: min(1em, 23px); }
+
+.travel-map.zoomed {
+    touch-action: none;
+    cursor: grab;
+}
+
+.travel-map path {
+    vector-effect: non-scaling-stroke;
+}
+
+.ocean {
+    fill: var(--sea);
+    stroke: var(--grid);
+}
+
+.graticule {
+    stroke: var(--grid);
+    stroke-width: 0.65;
+    fill: none;
+    pointer-events: none;
+}
+
+.land {
+    fill: var(--land);
+    stroke: var(--paper);
+    stroke-width: 0.8;
+    stroke-linejoin: round;
+    cursor: pointer;
+}
+
+.land.visited { fill: var(--visited); }
+.land.selected { fill: var(--ink); }
+.land[data-code="460300"], .land[data-code="460000"] { stroke-width: 0.25; }
+@media (hover: hover) {
+    .land:hover:not(.selected) { fill: var(--muted); }
+}
+
+.travel-map.dragging, .travel-map.dragging .land { cursor: grabbing; }
+
+.map-label {
+    position: absolute;
+    transform: translate(-50%, -125%);
+    pointer-events: none;
+    font-size: 0.86rem;
+    padding: 0.07rem 0.54rem;
+    color: var(--paper);
+    background: var(--ink);
+    white-space: nowrap;
+    border-radius: 0.2rem;
+}
+
+.map-tools {
+    justify-content: space-between;
+    align-items: center;
+    margin: 0.4rem 0 1.15rem;
+}
+
+.map-tools a {
+    font-size: 0.82rem;
+    font-style: italic;
+}
+
+.map-tools > div { display: flex; align-items: center; }
+
+.map-tools button {
+    font-size: 1.28rem;
+    min-width: 2.4rem;
+    min-height: 2.6rem;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.map-tools button:disabled { cursor: default; opacity: 0.4; }
+.map-tools button:enabled:hover, .map-tools a:hover { color: var(--ink); }
+#reset-map, #back-china { font-size: 0.9rem; }
+#back-china { margin-right: 1rem; }
+
+.memories {
+    border-top: 1px solid var(--line);
+    padding-top: 1.55rem;
+}
+
+.memories h2 { margin-bottom: 0.6rem; font-size: 1.23rem; }
+.memory { margin-top: 1.6rem; color: var(--text); }
+.place { justify-content: space-between; }
+.place h3 { margin: 0; font-size: 1.08rem; }
+.memory p { margin-block: 0.5rem; }
+.memory img { max-width: 100%; max-height: 70vh; margin-top: 0.6rem; }
+.read-trip { color: var(--ink); }
+
+@media (max-width: 38rem) {
+    .atlas { margin-top: 1.35rem; }
+    .atlas-title { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem; }
+    .atlas-title h1 { font-size: 2.25rem; }
+    .map-pickers { grid-column: 1 / 3; margin: 0; gap: 0.6rem; }
+    .map-pickers select { font-size: 0.92rem; }
+    .map-frame { margin: 1.25rem -2vw 0; }
+    .map-tools { margin-bottom: 0.65rem; }
+    .memories { padding-top: 1.15rem; }
+}

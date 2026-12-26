@@ -12,10 +12,7 @@
       #html.h1[Xiaoxu]
       #html.p(class: "tagline")[想做一个不一样的商科生 · 天天开心]
     ]
-    #html.div(class: "intro")[
-      #html.p[上课和自学的笔记放在 #link("/xiaoxu/docs/")[Docs]。我在 #link("/xiaoxu/blog/")[Blog] 里聊论文、瞎折腾，也记点生活小事。]
-      #html.p[爱听 Imagine Dragons，看番偏爱反乌托邦。看过、玩过、读过的，慢慢写进#link("/xiaoxu/blog/backlog/")[补坑手记]。]
-    ]
+    #html.p(class: "intro")[人类你好，我是 Xiaoxu，这里是我的个人网站，我会在这里记录一些关于我的杂七杂八的东西，希望通过这些你对我有一个大概的印象，也欢迎你来和我沟通和交流。]
     #social
   ]
 
