@@ -515,7 +515,7 @@ figure figcaption, .course-note-caption {
 .series-cover {
     display: block;
     width: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 7 / 10;
     object-fit: cover;
     object-position: center top;
     border-radius: 0.25rem;
@@ -527,8 +527,12 @@ figure figcaption, .course-note-caption {
 }
 
 .series-shelf:has(> a:only-child) .series-cover,
-.anime .series-cover {
+.drama:is(.anime, .movies, .games) .series-cover {
     aspect-ratio: auto;
+}
+
+.series-shelf .series-cover {
+    object-position: center;
 }
 
 .series-shelf strong, .series-shelf small {
@@ -540,6 +544,7 @@ figure figcaption, .course-note-caption {
     margin: 0.75rem 0 0.2rem;
     font-size: 1.12rem;
     font-weight: 600;
+    text-wrap: balance;
 }
 
 .series-shelf small, .drama-original, .review-empty, .episode-heading span {
@@ -566,12 +571,15 @@ figure figcaption, .course-note-caption {
     margin-block: 1.5rem 2rem;
 }
 
-.season-art .series-cover + .series-cover,
-.drama:has(#season-2:checked) .season-art .series-cover:first-child {
+.season-art .series-cover:not(:first-child),
+.drama:has(.season:not(:first-child) > input:checked) .season-art .series-cover:first-child {
     display: none;
 }
 
-.drama:has(#season-2:checked) .season-art .series-cover + .series-cover {
+.drama:has(#season-2:checked) .season-art .series-cover:nth-child(2),
+.drama:has(#season-3:checked) .season-art .series-cover:nth-child(3),
+.drama:has(#season-4:checked) .season-art .series-cover:nth-child(4),
+.drama:has(#season-5:checked) .season-art .series-cover:nth-child(5) {
     display: block;
     object-position: center;
 }
@@ -581,10 +589,15 @@ figure figcaption, .course-note-caption {
     font-size: clamp(1.5rem, 4vw, 2rem);
     line-height: 1.3;
     letter-spacing: -0.02em;
+    text-wrap: balance;
 }
 
 .drama-original {
     margin-block: 0.2rem 0.75rem;
+}
+
+.cast-name {
+    white-space: nowrap;
 }
 
 .drama > h3, .episode-heading {
@@ -824,8 +837,22 @@ figure figcaption, .course-note-caption {
         column-gap: 0.9rem;
     }
 
+    .seasons:has(#season-4) .season-year {
+        display: none;
+    }
+
     .season > label, .edition-nav {
         font-size: 0.87rem;
+    }
+
+    .edition-nav:has(> :nth-child(5)) {
+        display: block;
+        text-wrap: balance;
+    }
+
+    .edition-nav:has(> :nth-child(5)) > * {
+        display: inline-block;
+        margin-inline-end: 0.9rem;
     }
 
     .episode-list {
@@ -833,7 +860,15 @@ figure figcaption, .course-note-caption {
         gap: 0.35rem;
     }
 
-    .episode-list:has(> .episode:nth-child(6):last-child) {
+    .episode-list:has(> .episode:is(:nth-child(8), :nth-child(16)):last-child) {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+
+    .episode-list:has(> .episode:is(:nth-child(9), :nth-child(10)):last-child) {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .episode-list:has(> .episode:is(:nth-child(6), :nth-child(11), :nth-child(12)):last-child) {
         grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 

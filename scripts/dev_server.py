@@ -118,8 +118,7 @@ def build(changed: set[Path] | None = None) -> bool:
     return_codes = []
 
     backlog = ROOT / "content" / "blog" / "backlog"
-    shared = (*WATCH_FILES, ROOT / "content" / "_components.typ",
-              backlog / "_screen.typ", backlog / "series/index.typ", backlog / "anime/index.typ")
+    shared = (*WATCH_FILES, ROOT / "content" / "_components.typ", backlog / "_screen.typ")
     if changed is None or any(path in changed for path in shared):
         return_codes.append(subprocess.run(["make", "-B", "html"], cwd=ROOT).returncode)
     elif all(path.suffix == ".typ" for path in changed) and any(
@@ -129,8 +128,12 @@ def build(changed: set[Path] | None = None) -> bool:
         or path == ROOT / "content" / "docs" / "course-notes" / "database" / "_course.typ"
         for path in changed
     ):
-        # Follow the Makefile dependencies for shared page templates and indexes.
-        return_codes.append(subprocess.run(["make", "html"], cwd=ROOT).returncode)
+        # macOS Make compares whole seconds. Pass the edits already detected by
+        # the watcher so a quick second save also rebuilds dependent indexes.
+        command = ["make"]
+        for path in sorted(changed):
+            command.extend(["-W", str(path.relative_to(ROOT))])
+        return_codes.append(subprocess.run([*command, "html"], cwd=ROOT).returncode)
     else:
         changed_assets = {
             path

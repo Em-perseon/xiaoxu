@@ -1,5 +1,6 @@
 #import "../_journal.typ": category, spoiler
 #import "../_screen.typ": screen-page, shelf, still
+#import "../movies/index.typ": film-links, movies
 
 // The episode title and still are separate from the author's review.
 #let anime = (
@@ -19,12 +20,43 @@
       ),
     ),),
   ),
+  chainsaw-man: (
+    title: "电锯人", original: "チェンソーマン",
+    creator: "藤本树", cast: "户谷菊之介、楠木灯、坂田将吾、菲鲁兹·蓝",
+    genre: "日本动画 / 动作 / 奇幻",
+    seasons: ((year: "2022", count: 12),),
+  ),
+  terror-in-resonance: (
+    title: "东京残响", original: "残響のテロル",
+    cast: "石川界人、齐藤壮马、种崎敦美", genre: "日本动画 / 悬疑 / 犯罪",
+    seasons: ((year: "2014", count: 11),),
+  ),
+  psycho-pass: (
+    title: "心灵测量者", original: "PSYCHO-PASS サイコパス",
+    cast: "花泽香菜、关智一、梶裕贵、中村悠一", genre: "日本动画 / 科幻 / 犯罪",
+    seasons: ((year: "2012", count: 22), (year: "2014", count: 11), (year: "2019", count: 8)),
+  ),
+  made-in-abyss: (
+    title: "来自深渊", original: "メイドインアビス",
+    creator: "土笔章人", cast: "富田美忧、伊濑茉莉也、井泽诗织",
+    genre: "日本动画 / 奇幻 / 冒险",
+    seasons: ((year: "2017", count: 13), (year: "2022", count: 12)),
+  ),
+  dandadan: (
+    title: "胆大党", original: "ダンダダン",
+    creator: "龙幸伸", cast: "若山诗音、花江夏树", genre: "日本动画 / 奇幻 / 喜剧",
+    season-name: "第一季", seasons: ((year: "2024", count: 12),),
+  ),
+  fool-night: (
+    title: "愚者之夜", original: "フールナイト / Fool Night",
+    creator: "安田佳澄", genre: "科幻 / 悬疑", year: "2021", format: "漫画",
+  ),
 )
 
-#let animation(key, body) = screen-page(key, anime.at(key), body, section: "anime")
+#let animation(key, body) = screen-page(
+  key, anime.at(key), body, section: "anime", related: film-links(key),
+)
 
 #show: category.with("anime")
 
-== 动画
-
-#shelf(anime, "动画手记")
+#shelf(anime, "动漫手记", films: movies)

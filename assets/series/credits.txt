@@ -49,3 +49,62 @@ Episode images from https://www.tbs.co.jp/anime/takopi_project/series/story/
 04: img/story_04/04.jpg
 05: img/story_05/02.jpg
 06: img/story_06/02.jpg
+
+电视剧封面
+unnatural.webp — TBS / MyDramaList
+https://mydramalist.com/25422-unnatural
+https://www.tbs.co.jp/unnatural2018/story/
+signal.webp, signal-2.webp — CJ ENM / tvN
+https://www.cjenm.com/ko/featured-contents/시그널/
+https://www.cjenm.com/ko/featured-contents/두번째-시그널/
+the-long-season.webp — JustWatch / Tencent Video
+https://www.justwatch.com/us/tv-show/the-long-season
+https://wetv.vip/zh-cn/play/srw3kfh68aa9y3b
+
+电视动画与剧场版封面 — MyAnimeList
+chainsaw-man.webp — https://myanimelist.net/anime/44511
+chainsaw-man-reze.webp — https://myanimelist.net/anime/57555
+terror-in-resonance.webp — https://myanimelist.net/anime/23283
+psycho-pass.webp — https://myanimelist.net/anime/13601
+psycho-pass-2.webp — https://myanimelist.net/anime/23281
+psycho-pass-3.webp — https://myanimelist.net/anime/39491
+made-in-abyss.webp — https://myanimelist.net/anime/34599
+made-in-abyss-2.webp — https://myanimelist.net/anime/41084
+dandadan.webp — https://myanimelist.net/anime/57334
+psycho-pass-movie.webp — https://myanimelist.net/anime/21339
+psycho-pass-ss1.webp — https://myanimelist.net/anime/37440
+psycho-pass-ss2.webp — https://myanimelist.net/anime/37441
+psycho-pass-ss3.webp — https://myanimelist.net/anime/37442
+psycho-pass-first-inspector.webp — https://myanimelist.net/anime/40858
+psycho-pass-providence.webp — https://myanimelist.net/anime/52747
+made-in-abyss-journey.webp — https://myanimelist.net/anime/37514
+made-in-abyss-twilight.webp — https://myanimelist.net/anime/37515
+made-in-abyss-dawn.webp — https://myanimelist.net/anime/36862
+made-in-abyss-awakening.webp — https://myanimelist.net/anime/54250
+
+剧场版与总集篇目录
+https://chainsawman.dog/movie_reze/
+https://psycho-pass.com/
+https://miabyss.com/movie_part1/intro.html
+
+游戏封面 — Steam library_600x900
+hollow-knight.webp — https://store.steampowered.com/app/367520/
+silksong.webp — https://store.steampowered.com/app/1030300/
+slay-the-spire.webp — https://store.steampowered.com/app/646570/
+slay-the-spire-2.webp — https://store.steampowered.com/app/2868840/
+isaac-rebirth.webp — https://store.steampowered.com/app/250900/
+
+怪奇物语 / Stranger Things & 暗黑 / Dark — Netflix, season posters via TVmaze
+stranger-things.webp — https://www.tvmaze.com/seasons/9601/stranger-things-season-1
+stranger-things-2.webp — https://www.tvmaze.com/seasons/52465/stranger-things-season-2
+stranger-things-3.webp — https://www.tvmaze.com/seasons/73742/stranger-things-season-3
+stranger-things-4.webp — https://www.tvmaze.com/seasons/100928/stranger-things-season-4
+stranger-things-5.webp — https://www.tvmaze.com/seasons/137136/stranger-things-season-5
+dark.webp — https://www.tvmaze.com/seasons/46649/dark-season-1
+dark-2.webp — https://www.tvmaze.com/seasons/84187/dark-season-2
+dark-3.webp — https://www.tvmaze.com/seasons/97710/dark-season-3
+
+愚者之夜 / フールナイト — 安田佳澄，小学馆
+fool-night.webp — 第 1 卷封面
+https://shogakukan-comic.jp/book?isbn=9784098608669
+https://shogakukan-comic.jp/book-images/w400/books/9784098608669.jpg

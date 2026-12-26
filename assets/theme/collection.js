@@ -3,6 +3,7 @@
     const controls = collection.querySelector(".collection-tools");
     const buttons = [...controls.querySelectorAll("[data-kind]")];
     const items = [...collection.querySelectorAll(".works a")];
+    const mainLinks = new Map(items.map(item => [item, item.getAttribute("href")]));
     const written = controls.querySelector("#written");
     const empty = collection.querySelector(".collection-empty");
     const pager = collection.querySelector(".collection-pages");
@@ -19,13 +20,17 @@
             button.setAttribute("aria-pressed", String(button === active));
         }
         const results = items.filter(item =>
-            (kind === "all" || item.dataset.type === kind) &&
+            (kind === "all" ? !item.hasAttribute("data-filter-only") : item.dataset.type === kind) &&
             (!written.checked || item.dataset.written === "true")
         );
         const count = Math.ceil(results.length / limit);
         page = Math.max(0, Math.min(page, count - 1));
         const visible = new Set(results.slice(page * limit, (page + 1) * limit));
-        for (const item of items) item.hidden = !visible.has(item);
+        for (const item of items) {
+            item.hidden = !visible.has(item);
+            const review = item.dataset.review;
+            item.setAttribute("href", written.checked && review ? review : mainLinks.get(item));
+        }
 
         empty.hidden = results.length > 0;
         empty.textContent = results.length ? "" : written.checked

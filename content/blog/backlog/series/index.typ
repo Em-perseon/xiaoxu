@@ -32,12 +32,38 @@
     cast: "堺雅人、上户彩", genre: "职场 / 剧情",
     seasons: ((year: "2013", count: 10), (year: "2020", count: 10)),
   ),
+  unnatural: (
+    title: "非自然死亡", original: "アンナチュラル",
+    cast: "石原里美、井浦新、洼田正孝", genre: "日剧 / 法医 / 悬疑",
+    seasons: ((year: "2018", count: 10),),
+  ),
+  signal: (
+    title: "信号", original: "시그널 / 두번째 시그널",
+    cast: "李帝勋、金惠秀、赵震雄", genre: "韩剧 / 悬疑 / 犯罪",
+    seasons: ((year: "2016", count: 16), (year: "2026", count: 8)),
+  ),
+  the-long-season: (
+    title: "漫长的季节", original: "The Long Season",
+    cast: "范伟、秦昊、陈明昊", genre: "国产剧 / 悬疑 / 家庭",
+    seasons: ((year: "2023", count: 12),),
+  ),
+  stranger-things: (
+    title: "怪奇物语", original: "Stranger Things",
+    cast: "米莉·波比·布朗、薇诺娜·瑞德、大卫·哈伯", genre: "美剧 / 科幻 / 悬疑",
+    seasons: (
+      (year: "2016", count: 8), (year: "2017", count: 9), (year: "2019", count: 8),
+      (year: "2022", count: 9), (year: "2025", count: 8),
+    ),
+  ),
+  dark: (
+    title: "暗黑", original: "Dark",
+    cast: "路易斯·霍夫曼、丽莎·维卡里", genre: "德剧 / 科幻 / 悬疑",
+    seasons: ((year: "2017", count: 10), (year: "2019", count: 8), (year: "2020", count: 8)),
+  ),
 )
 
 #let drama(key, body) = screen-page(key, shows.at(key), body)
 
 #show: category.with("series")
 
-== 日剧
-
-#shelf(shows, "日剧手记")
+#shelf(shows, "电视剧手记")

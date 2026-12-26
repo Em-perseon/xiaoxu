@@ -13,7 +13,7 @@
 | 课程介绍和章节链接 | 每门课的 `index.typ`，例如 [《数据库概论》](content/docs/course-notes/database/index.typ) |
 | 指南和课程在 Docs 上的一行简介 | [共享目录](content/_components.typ) 里的 `guide-topics` 和 `courses` |
 | 生活随笔、研究随笔、瞎折腾 | [文章目录](content/blog/) · [Blog 分类列表](content/blog/_posts.typ) |
-| 补坑手记 | [电视剧](content/blog/backlog/series/) 或 [动漫](content/blog/backlog/anime/) 下每部作品的 `index.typ` |
+| 补坑手记 | [电视剧](content/blog/backlog/series/) · [动漫](content/blog/backlog/anime/) · [电影](content/blog/backlog/movies/) · [游戏](content/blog/backlog/games/) 下每部作品的 `index.typ` |
 | 地图上的旅行记忆 | [Travel 手记](content/travel/index.typ) · [照片目录](assets/travel/) |
 | 时间线和首页「最近写下」 | [更新记录](content/timeline/_entries.typ) |
 
@@ -54,9 +54,13 @@ Timeline 按文件里的顺序展示全部记录。首页取前五条有链接�
 
 ## 写剧评和旅行手记
 
-**剧评**直接写在作品页。比如打开[《章鱼哔的原罪》](content/blog/backlog/anime/takopi/index.typ)，在 `= 总体评价` 下写正文。只留标题或注释的作品会留在片单里，写了正文才会进入 Blog 的「补坑手记」。
+**补坑手记**按系列展示，每个系列只有一张卡。点进去可以选季，也可以切换到特别篇、剧场版或游戏续作。勾选「只看有手记的作品」后，点卡片会直接打开写过的那一篇。
 
-想单聊某一集就另起一行写 `= 第 3 集`。多季剧用 `= 第 2 季 第 3 集`，特别篇单独一页。
+打开作品的 `index.typ`，在 `= 总体评价` 下写正文。例如[《章鱼哔的原罪》](content/blog/backlog/anime/takopi/index.typ)和漫画[《愚者之夜》](content/blog/backlog/anime/fool-night/index.typ)。只留标题或注释的作品会留在列表里，写了正文才会进入 Blog 的「补坑手记」。
+
+想单聊某一集就另起一行写 `= 第 3 集`。多季剧用 `= 第 2 季 第 3 集`，例如[《信号》](content/blog/backlog/series/signal/index.typ)。
+
+**电影、特别篇和游戏**各自有独立的作品页，直接在 `= 总体评价` 下写。比如[《电锯人：蕾塞篇》](content/blog/backlog/movies/chainsaw-man-reze/index.typ)和[《空洞骑士》](content/blog/backlog/games/hollow-knight/index.typ)。想分段时可以用 `==` 写小标题。
 
 **旅行手记**写在 [Travel](content/travel/index.typ) 里，一条记忆用一个 `#memory`。最简写法是 `#memory("武汉", "手记标题")[正文]`。
 

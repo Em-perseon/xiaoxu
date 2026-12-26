@@ -24,10 +24,12 @@
     for work in works {
       let info = html.small[
         #work.label
-        #if work.written { html.span[有手记] }
+        #if work.note != none { html.span[有手记] }
       ]
       html.elem("a", attrs: (
-        href: work.href, data-type: work.kind, data-written: repr(work.written),
+        href: work.href, data-type: work.kind, data-written: repr(work.note != none),
+        ..if work.note != none { (data-review: work.note.href,) } else { (:) },
+        ..if work.filter-only { (data-filter-only: "", hidden: "") } else { (:) },
         ..if work.soundtrack { (data-soundtrack: "",) } else { (:) },
       ), cover(work.slug) + html.strong(work.title) + info)
     }

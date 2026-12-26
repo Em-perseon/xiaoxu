@@ -51,7 +51,7 @@
         type: "radio", name: "season", id: group, aria-controls: group + "-list",
         ..if i == 0 { (checked: "",) } else { (:) },
       ))
-      html.elem("label", attrs: ("for": group,))[#name · #season.year]
+      html.elem("label", attrs: ("for": group,))[#name#html.span(class: "season-year")[ · #season.year]]
     }
     #html.div(class: "episode-list", id: group + "-list", role: "radiogroup", aria-label: name + "选集", {
       for n in range(1, season.count + 1) {
@@ -99,20 +99,30 @@
   notes
 }
 
-#let screen-page(key, info, body, section: "series") = {
+#let work-name(key, info) = {
+  if "editions" in info and "date" in info {
+    info.title + " · " + info.editions.at(key)
+  } else { info.title }
+}
+
+#let screen-page(key, info, body, section: "series", related: ()) = {
   let seasons = info.at("seasons", default: ())
   let multiple = seasons.len() > 1
   let notes = review-notes(body, seasons)
   let overall = notes.remove("overall", default: none)
-  let title = if seasons.len() == 0 and "editions" in info { info.title + " · " + info.editions.at(key) } else { info.title }
+  let title = work-name(key, info)
   let animated = section == "anime"
+  let path = section + "/" + key
+  let links = if "editions" in info {
+    info.editions.pairs().map(((slug, name)) => (section + "/" + slug, name))
+  } else { related }
   template(title: title + " · 补坑手记")[
-    #html.div(class: if animated { "drama anime" } else { "drama" })[
+    #html.div(class: "drama " + section)[
       #html.a(class: "back-link", href: "/xiaoxu/blog/backlog/" + section + "/")[← 返回#(sections.at(section).first())]
       #html.div(class: "drama-info")[
         #html.div(class: "season-art", {
           cover(key)
-          if multiple { cover(key + "-2") }
+          for i in range(2, seasons.len() + 1) { cover(key + "-" + str(i)) }
         })
         #html.div[
           #html.h2[#info.title]
@@ -120,24 +130,34 @@
           #html.p[
             #if multiple {
               [全 #seasons.len() 季 · #total(info) 集]
+            } else if "season-name" in info {
+              [#seasons.first().year 年 · #info.season-name · #total(info) 集]
             } else if seasons.len() == 1 {
               [#seasons.first().year #if animated [年] else [年版] · 全 #total(info) 集]
+            } else if "year" in info {
+              [#info.year 年 · #info.format]
             } else {
               [#info.date · 特别篇]
             }
           ]
           #html.p[#info.genre]
           #if "creator" in info { html.p[原作　#info.creator] }
-          #html.p[#if animated [配音] else [主演]　#info.cast]
+          #if "studio" in info { html.p[动画制作　#info.studio] }
+          #if "developer" in info { html.p[开发　#info.developer] }
+          #if "dlc" in info { html.p[扩展内容　#info.dlc] }
+          #if "cast" in info {
+            let names = info.cast.split("、").map(name => html.span(class: "cast-name", name))
+            html.p[#if animated [配音] else [主演]　#names.join([、])]
+          }
         ]
       ]
-      #if "editions" in info {
+      #if links.len() > 0 {
         html.nav(class: "edition-nav", aria-label: "切换作品", {
-          for (slug, name) in info.editions {
-            if slug == key {
+          for (slug, name) in links {
+            if slug == path {
               html.elem("span", attrs: (aria-current: "page"))[#name]
             } else {
-              html.a(href: "../" + slug + "/", name)
+              html.a(href: "/xiaoxu/blog/backlog/" + slug + "/", name)
             }
           }
         })
@@ -180,18 +200,52 @@
 
 #let screen-label(key, info) = {
   if "seasons" in info {
-    let edition = if info.seasons.len() == 1 { info.seasons.first().year } else { str(info.seasons.len()) + " 季" }
+    let edition = if info.seasons.len() == 1 {
+      info.at("season-name", default: info.seasons.first().year)
+    } else { str(info.seasons.len()) + " 季" }
     edition + " · " + str(total(info)) + " 集"
+  } else if "year" in info {
+    info.year + " · " + info.at("developer", default: info.format)
   } else {
     info.editions.at(key)
   }
 }
 
-#let shelf(shows, label) = html.nav(class: "series-shelf", aria-label: label, {
-  for (key, info) in shows.pairs() {
-    let subtitle = screen-label(key, info)
+// 同一个系列在每个书架上只出现一次。手记仍然按作品分别保存。
+#let shelf-cards(items, films: (:)) = {
+  let groups = (:)
+  for (key, info) in items.pairs() {
+    let family = if "editions" in info { info.editions.keys().first() } else { info.at("tv", default: key) }
+    groups.insert(family, groups.at(family, default: ()) + (key,))
+  }
+  groups.pairs().map(((family, keys)) => {
+    let key = keys.first()
+    let info = items.at(key)
+    let films-here = films.keys().filter(slug => films.at(slug).tv == family)
+    let label = if films-here.len() > 0 {
+      let tv = if info.seasons.len() == 1 { str(total(info)) + " 集" } else { str(info.seasons.len()) + " 季" }
+      tv + " · " + str(films-here.len()) + " 部剧场版"
+    } else if keys.len() == 1 {
+      screen-label(key, info)
+    } else if "tv" in info {
+      str(keys.len()) + " 部剧场版"
+    } else if "seasons" in info {
+      str(info.seasons.len()) + " 季 · " + str(keys.len() - 1) + " 部特别篇"
+    } else {
+      str(keys.len()) + " 款游戏 · " + info.developer
+    }
+    (
+      key: key, members: keys, films: films-here, family: family,
+      title: info.at("series-title", default: info.title), label: label,
+    )
+  })
+}
+
+#let shelf(shows, label, films: (:)) = html.nav(class: "series-shelf", aria-label: label, {
+  for card in shelf-cards(shows, films: films) {
+    let key = card.key
     html.elem("a", attrs: (
-      href: key + "/", ..if "soundtrack" in info { (data-soundtrack: "",) } else { (:) },
-    ), cover(key) + html.strong[#info.title] + html.small[#subtitle])
+      href: key + "/", ..if "soundtrack" in shows.at(key) { (data-soundtrack: "",) } else { (:) },
+    ), cover(key) + html.strong(card.title) + html.small(card.label))
   }
 }) + if shows.values().any(info => "soundtrack" in info) { soundtrack-script } else { [] }
