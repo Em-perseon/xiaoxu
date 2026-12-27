@@ -10,6 +10,9 @@
     const back = document.querySelector("#back-china");
     const heading = document.querySelector("#region-title");
     const empty = document.querySelector("#no-memories");
+    const visits = [...document.querySelectorAll(".visit")];
+    const visitGroups = document.querySelectorAll(".visit-group");
+    const count = document.querySelector("#visit-count");
     const memories = [...document.querySelectorAll(".memory")];
     const label = document.querySelector(".map-label");
     const zoomIn = document.querySelector("#zoom-in");
@@ -25,14 +28,27 @@
     let drag;
     let zoomTarget;
 
-    for (const memory of memories) {
-        const {country, province, region} = memory.dataset;
-        for (const code of [country, province, region]) areas.get(code)?.classList.add("visited");
+    // The two map files use different codes for Hong Kong and Macao.
+    const worldCode = {810000: "HK", 820000: "MO"};
+    const foreignCities = new Map();
+    for (const record of [...visits, ...memories]) {
+        const {country, province, region, city} = record.dataset;
+        for (const code of [country, province, region, worldCode[region]]) {
+            if (code) areas.get(code)?.classList.add("visited");
+        }
+        if (city) {
+            if (!foreignCities.has(country)) foreignCities.set(country, new Set());
+            foreignCities.get(country).add(city);
+        }
     }
 
-    // Keep place names legible and omit colliding labels on smaller screens.
+    // Coastal labels use [x, y] in em and an optional minimum map font size.
+    const offsets = {
+        "120000": [2.1, 0.1], "310000": [1.8, -0.6], "320000": [2.35, -1.6, 20],
+        "810000": [1.65, 0.5], "820000": [-0.55, 1.35], GB: [-1.7, -0.4],
+    };
     function layoutNames() {
-        if (!layer || layer.dataset.layer === "world") return;
+        if (!layer) return;
         const unit = width / svg.clientWidth / zoom;
         const size = Math.max(12 * unit, Math.min(17, 15 * unit));
         layer.style.fontSize = size + "px";
@@ -45,12 +61,42 @@
         names.sort((a, b) => priority(b) - priority(a));
         for (const node of names) {
             const path = areas.get(node.dataset.for);
-            const x = Number(path.dataset.x), y = Number(path.dataset.y);
-            const w = node.textContent.length * size / 2;
-            const overlap = boxes.some(b => Math.abs(x - b.x) < w + b.w + size * 0.3
-                && Math.abs(y - b.y) < size * 1.18);
+            const px = Number(path.dataset.x), py = Number(path.dataset.y);
             const marked = priority(node) > 0;
-            const hide = overlap || (!marked && Number(node.dataset.radius) < size * 0.62);
+            const placement = marked && offsets[node.dataset.for];
+            const offset = placement && size >= (placement[2] ?? 0) && placement;
+            let x = px + (offset ? offset[0] * size : 0);
+            let y = py + (offset ? offset[1] * size : 0);
+            const w = node.textContent.length * size / 2;
+            const overlaps = (tx, ty) => boxes.some(b => Math.abs(tx - b.x) < w + b.w + size * 0.2
+                && Math.abs(ty - b.y) < size * 1.1);
+            // Keep nearby visited places readable before dropping a label on phones.
+            if (marked && !offset && overlaps(x, y)) {
+                const shifts = [
+                    [0, -0.3], [0, 0.3], [-0.4, 0], [0.4, 0],
+                    [0, -0.55], [0, 0.55], [-0.8, 0], [0.8, 0],
+                ];
+                const shift = shifts.find(([dx, dy]) => !overlaps(px + dx * size, py + dy * size));
+                if (shift) {
+                    x += shift[0] * size;
+                    y += shift[1] * size;
+                }
+            }
+            const hide = overlaps(x, y) || (!marked && Number(node.dataset.radius) < size * 0.62);
+            node.setAttribute("x", x);
+            node.setAttribute("y", y);
+            node.classList.toggle("outside", Boolean(offset));
+            const leader = placement && layer.querySelector('[data-leader="' + node.dataset.for + '"]');
+            if (offset) {
+                const line = leader || document.createElementNS(svg.namespaceURI, "line");
+                line.dataset.leader = node.dataset.for;
+                line.setAttribute("x1", px);
+                line.setAttribute("y1", py);
+                line.setAttribute("x2", x);
+                line.setAttribute("y2", y);
+                line.style.display = hide ? "none" : "";
+                if (!line.parentNode) node.before(line);
+            } else if (leader) leader.remove();
             node.style.display = hide ? "none" : "";
             node.classList.toggle("marked", marked);
             node.classList.toggle("chosen", path === selected);
@@ -98,7 +144,7 @@
         }
     }
 
-    function select(code) {
+    function select(code, city = "") {
         if (code !== "world" && !areas.has(code)) code = "CN";
         const area = areas.get(code);
         const parent = area?.parentNode.dataset.layer;
@@ -106,13 +152,20 @@
         const global = layerId === "world";
         const changed = layer.dataset.layer !== layerId;
         if (changed) showLayer(layerId);
+        const cities = foreignCities.get(code);
+        if (!cities?.has(city)) city = "";
+        if (global) {
+            cityPicker.hidden = !cities;
+            cityPicker.replaceChildren(new Option("全部城市", ""));
+            for (const name of cities || []) cityPicker.add(new Option(name, name));
+        }
         selected?.classList.remove("selected");
         selected = area?.parentNode === layer ? area : null;
         selected?.classList.add("selected");
         zoomTarget = selected;
         const province = parent === "CN" ? code : layerId;
         provincePicker.value = global ? "CN" : province;
-        cityPicker.value = code;
+        cityPicker.value = global ? city : code;
         picker.value = global ? code : "world";
         back.hidden = global || code === "CN";
         label.hidden = true;
@@ -121,17 +174,33 @@
         layoutNames();
 
         const name = area?.dataset.name;
-        heading.textContent = !area || code === "CN" ? "旅行手记"
+        heading.textContent = !area || code === "CN" ? "去过的地方"
+            : city ? name + " · " + city
             : !global && province !== code ? areas.get(province).dataset.name + " · " + name : name;
-        for (const note of memories) {
-            const data = note.dataset;
-            note.hidden = code !== "world" && ![data.country, data.province, data.region].includes(code);
+        function matches({dataset: data}) {
+            return code === "world" || (!city || data.city === city) &&
+                [data.country, data.province, data.region, worldCode[data.region]].includes(code);
         }
-        empty.hidden = memories.some(note => !note.hidden);
-        empty.textContent = memories.length ? "这里还没有留下旅行手记。" : "还没有写下第一篇游记。";
+        const visible = visits.filter(matches);
+        const region = visible[0]?.dataset.region;
+        const single = visible.length === 1 && (city !== "" || region === code || worldCode[region] === code);
+        if (single && visible[0].dataset.place) heading.textContent += " · " + visible[0].dataset.place;
+        for (const visit of visits) visit.hidden = single || !matches(visit);
+        for (const group of visitGroups) {
+            group.hidden = !group.querySelector(".visit:not([hidden])");
+            group.querySelector(".visit-country").hidden = code !== "world";
+        }
+        count.textContent = visible.length && !single ? visible.length + " 处" : "";
+        for (const note of memories) note.hidden = !matches(note);
+        const hasNotes = memories.some(note => !note.hidden);
+        document.querySelector(".memories").hidden = !hasNotes;
+        empty.hidden = visible.length > 0 || hasNotes;
+        empty.textContent = "这里还没有留下足迹。";
         const url = new URL(location.href);
         if (code === "CN") url.searchParams.delete("region");
         else url.searchParams.set("region", code);
+        if (city) url.searchParams.set("city", city);
+        else url.searchParams.delete("city");
         if (url.href !== location.href) history.replaceState(history.state, "", url);
     }
 
@@ -141,9 +210,20 @@
         else frame(factor, cx, cy);
     }
 
-    for (const menu of [picker, provincePicker, cityPicker]) {
+    for (const menu of [picker, provincePicker]) {
         menu.addEventListener("change", () => select(menu.value));
     }
+    cityPicker.addEventListener("change", () => {
+        if (layer.dataset.layer === "world") select(picker.value, cityPicker.value);
+        else select(cityPicker.value);
+    });
+    document.querySelector(".footprints").addEventListener("click", event => {
+        const link = event.target.closest("a");
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const params = new URL(link.href).searchParams;
+        select(params.get("region"), params.get("city"));
+    });
     china.addEventListener("click", () => select("CN"));
     back.addEventListener("click", () => select("CN"));
     world.addEventListener("click", () => select("world"));
@@ -196,5 +276,6 @@
         if (zoom === 1) finish();
     });
 
-    select(new URLSearchParams(location.search).get("region"));
+    const params = new URLSearchParams(location.search);
+    select(params.get("region"), params.get("city"));
 })();

@@ -81,6 +81,13 @@
 .travel-map [data-for] { pointer-events: all; cursor: pointer; }
 .travel-map .marked { fill: var(--paper); stroke: var(--visited); }
 .travel-map .chosen { stroke: var(--ink); }
+.travel-map .outside { fill: var(--ink); stroke: var(--paper); stroke-width: 0.3em; }
+.travel-map [data-leader] {
+    stroke: var(--muted);
+    stroke-width: 0.8;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+}
 .travel-map .inset { fill: none; stroke: var(--line); }
 .travel-map .inset-name { fill: var(--muted); stroke: none; font-size: min(1em, 23px); }
 
@@ -160,12 +167,38 @@
 #reset-map, #back-china { font-size: 0.9rem; }
 #back-china { margin-right: 1rem; }
 
-.memories {
+.travel-records {
     border-top: 1px solid var(--line);
     padding-top: 1.55rem;
 }
 
-.memories h2 { margin-bottom: 0.6rem; font-size: 1.23rem; }
+.travel-records h2 { margin: 0; font-size: 1.23rem; }
+.visit-heading, .visit-group:not([hidden]) {
+    display: flex;
+    align-items: baseline;
+}
+.visit-heading {
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+}
+.visit-heading small, .visit-country {
+    color: var(--muted);
+    font-size: 0.93rem;
+}
+.visit-country { flex: 0 0 4rem; }
+.visit-places {
+    text-wrap: balance;
+    color: var(--text);
+}
+.visit:not([hidden]) {
+    display: inline-block;
+    margin-right: 1.5rem;
+    padding-block: 0.32rem;
+}
+.visit:is(:hover, :focus-visible) { color: var(--ink); font-weight: 600; }
+.visit-group + .visit-group { margin-top: 0.5rem; }
+.memories { margin-top: 2rem; }
+.memories:not(:has(.memory)) { display: none; }
 .memory { margin-top: 1.6rem; color: var(--text); }
 .place { justify-content: space-between; }
 .place h3 { margin: 0; font-size: 1.08rem; }
@@ -179,5 +212,7 @@
     .map-pickers select { font-size: 0.92rem; }
     .map-frame { margin: 1.25rem -2vw 0; }
     .map-tools { margin-bottom: 0.65rem; }
-    .memories { padding-top: 1.15rem; }
+    .travel-records { padding-top: 1.15rem; }
+    .visit:not([hidden]) { margin-right: 1.1rem; }
+    .visit-country { flex-basis: 3.3rem; }
 }

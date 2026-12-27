@@ -62,7 +62,9 @@ Timeline 按文件里的顺序展示全部记录。首页取前五条有链接�
 
 **电影、特别篇和游戏**各自有独立的作品页，直接在 `= 总体评价` 下写。比如[《电锯人：蕾塞篇》](content/blog/backlog/movies/chainsaw-man-reze/index.typ)和[《空洞骑士》](content/blog/backlog/games/hollow-knight/index.typ)。想分段时可以用 `==` 写小标题。
 
-**旅行手记**写在 [Travel](content/travel/index.typ) 里，一条记忆用一个 `#memory`。最简写法是 `#memory("武汉", "手记标题")[正文]`。
+**旅行足迹和手记**都写在 [Travel](content/travel/index.typ) 里。只想点亮地图，就在 `visits` 里加地名。国内城市放在 `CN` 下，景点可以写成 `("湖州", "南浔古镇")`。海外城市按地区代码整理，例如 `GB: ("伦敦", "剑桥")`。
+
+想写游记时，再加一段 `#memory("武汉", "手记标题")[正文]`。海外城市可以写成 `#memory("GB", "手记标题", city: "伦敦")[正文]`，这样选剑桥时就不会显示伦敦的手记。
 
 - 写城市会同时点亮省份，也可以只填省名。其他国家或地区可从世界地图选中后复制网址里的 `region` 代码。
 - 关联上面的随笔用 `post: "walk"`。配图放进 [`assets/travel/`](assets/travel/)，用 `photo` 填文件名、`alt` 写图片说明。
