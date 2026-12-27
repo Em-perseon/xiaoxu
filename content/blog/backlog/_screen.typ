@@ -44,7 +44,7 @@
 
 #let season-panel(i, season, notes, multiple) = {
   let group = if multiple { "season-" + str(i + 1) } else { "episode" }
-  let name = if multiple { numbering("第一季", i + 1) } else { "" }
+  let name = if multiple { season.at("name", default: numbering("第一季", i + 1)) } else { "" }
   html.div(class: "season")[
     #if multiple {
       html.elem("input", attrs: (
@@ -222,7 +222,9 @@
     let key = keys.first()
     let info = items.at(key)
     let films-here = films.keys().filter(slug => films.at(slug).tv == family)
-    let label = if films-here.len() > 0 {
+    let label = if "shelf-label" in info {
+      info.shelf-label
+    } else if films-here.len() > 0 {
       let tv = if info.seasons.len() == 1 { str(total(info)) + " 集" } else { str(info.seasons.len()) + " 季" }
       tv + " · " + str(films-here.len()) + " 部剧场版"
     } else if keys.len() == 1 {

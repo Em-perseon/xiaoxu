@@ -2,6 +2,15 @@
 #import "../_screen.typ": screen-page, shelf, still
 #import "../movies/index.typ": film-links, movies
 
+#let danganronpa = (
+  series-title: "弹丸论破", creator: "Spike Chunsoft", studio: "Lerche",
+  genre: "日本动画 / 悬疑 / 推理",
+  editions: (
+    danganronpa: "初代", danganronpa-future: "3 · 未来篇", danganronpa-despair: "3 · 绝望篇",
+    danganronpa-hope: "3 · 希望篇", danganronpa-25: "2.5 · OVA",
+  ),
+)
+
 // The episode title and still are separate from the author's review.
 #let anime = (
   takopi: (
@@ -50,6 +59,92 @@
   fool-night: (
     title: "愚者之夜", original: "フールナイト / Fool Night",
     creator: "安田佳澄", genre: "科幻 / 悬疑", year: "2021", format: "漫画",
+  ),
+  kuroko: (
+    title: "黑子的篮球", original: "黒子のバスケ",
+    creator: "藤卷忠俊", cast: "小野贤章、小野友树", genre: "日本动画 / 运动 / 校园",
+    seasons: ((year: "2012", count: 25), (year: "2013", count: 25), (year: "2015", count: 25)),
+  ),
+  run-with-the-wind: (
+    title: "强风吹拂", original: "風が強く吹いている",
+    creator: "三浦紫苑", cast: "大塚刚央、丰永利行", genre: "日本动画 / 运动 / 青春",
+    seasons: ((year: "2018", count: 23),),
+  ),
+  back-street-girls: (
+    title: "后街女孩", original: "Back Street Girls －ゴクドルズ－",
+    creator: "ジャスミン・ギュ", cast: "贯井柚佳、前田佳织里、赤尾光",
+    genre: "日本动画 / 喜剧 / 偶像",
+    seasons: ((year: "2018", count: 10),),
+  ),
+  sakamoto: (
+    title: "在下坂本，有何贵干？", original: "坂本ですが？",
+    creator: "佐野菜见", cast: "绿川光、游佐浩二、杉田智和", genre: "日本动画 / 喜剧 / 校园",
+    seasons: ((year: "2016", count: 12),),
+  ),
+  kabaneri: (
+    title: "甲铁城的卡巴内瑞", original: "甲鉄城のカバネリ",
+    studio: "WIT STUDIO", cast: "畠中祐、千本木彩花", genre: "日本动画 / 动作 / 奇幻",
+    seasons: ((year: "2016", count: 12),),
+  ),
+  tokyo-ghoul: (
+    title: "东京喰种", original: "東京喰種トーキョーグール",
+    creator: "石田翠", cast: "花江夏树、雨宫天", genre: "日本动画 / 奇幻 / 悬疑",
+    seasons: (
+      (year: "2014", count: 12), (year: "2015", count: 12, name: "√A"),
+      (year: "2018", count: 12, name: ":re Ⅰ"), (year: "2018", count: 12, name: ":re Ⅱ"),
+    ),
+  ),
+  guilty-crown: (
+    title: "罪恶王冠", original: "ギルティクラウン",
+    studio: "Production I.G", cast: "梶裕贵、茅野爱衣、中村悠一",
+    genre: "日本动画 / 科幻 / 动作",
+    seasons: ((year: "2011", count: 22),),
+  ),
+  re-zero: (
+    title: "Re:从零开始的异世界生活", original: "Re:ゼロから始める異世界生活",
+    creator: "长月达平", cast: "小林裕介、高桥李依、水濑祈", genre: "日本动画 / 奇幻 / 冒险",
+    season-name: "第一季", seasons: ((year: "2016", count: 25),),
+  ),
+  nichijou: (
+    title: "日常", original: "Nichijou",
+    creator: "新井圭一", cast: "本多真梨子、相泽舞、富樫美铃", genre: "日本动画 / 喜剧 / 校园",
+    seasons: ((year: "2011", count: 26),),
+  ),
+  danganronpa: (
+    ..danganronpa, title: "弹丸论破", original: "ダンガンロンパ 希望の学園と絶望の高校生 THE ANIMATION",
+    shelf-label: "37 集 · 1 部 OVA", seasons: ((year: "2013", count: 13),),
+  ),
+  danganronpa-future: (
+    ..danganronpa, title: "弹丸论破 3：未来篇", original: "ダンガンロンパ3 -The End of 希望ヶ峰学園- 未来編",
+    seasons: ((year: "2016", count: 12),),
+  ),
+  danganronpa-despair: (
+    ..danganronpa, title: "弹丸论破 3：绝望篇", original: "ダンガンロンパ3 -The End of 希望ヶ峰学園- 絶望編",
+    seasons: ((year: "2016", count: 11),),
+  ),
+  danganronpa-hope: (
+    ..danganronpa, title: "弹丸论破 3：希望篇", original: "ダンガンロンパ3 -The End of 希望ヶ峰学園- 希望編",
+    year: "2016", format: "完结篇",
+  ),
+  danganronpa-25: (
+    ..danganronpa, title: "超级弹丸论破 2.5：狛枝凪斗与世界的破坏者",
+    original: "スーパーダンガンロンパ2.5 狛枝凪斗と世界の破壊者",
+    year: "2017", format: "OVA",
+  ),
+  kekkai-sensen: (
+    title: "血界战线", original: "血界戦線 / 幻界战线",
+    creator: "内藤泰弘", cast: "阪口大助、小山力也、中井和哉", genre: "日本动画 / 奇幻 / 动作",
+    seasons: ((year: "2015", count: 12), (year: "2017", count: 12)),
+  ),
+  noragami: (
+    title: "野良神", original: "ノラガミ",
+    creator: "安达渡嘉", cast: "神谷浩史、内田真礼、梶裕贵", genre: "日本动画 / 奇幻 / 动作",
+    seasons: ((year: "2014", count: 12), (year: "2015", count: 13)),
+  ),
+  erased: (
+    title: "只有我不存在的城市", original: "僕だけがいない街",
+    creator: "三部敬", cast: "满岛真之介、土屋太凤、悠木碧", genre: "日本动画 / 悬疑 / 科幻",
+    seasons: ((year: "2016", count: 12),),
   ),
 )
 

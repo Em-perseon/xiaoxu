@@ -9,6 +9,10 @@
   tv: "made-in-abyss", series-title: "来自深渊", format: "剧场版", studio: "Kinema Citrus",
   creator: "土笔章人", genre: "日本动画 / 奇幻 / 冒险",
 )
+#let kuroko = (
+  tv: "kuroko", series-title: "黑子的篮球", format: "剧场版", studio: "Production I.G",
+  creator: "藤卷忠俊", genre: "日本动画 / 运动 / 校园",
+)
 
 #let movies = (
   chainsaw-man-reze: (
@@ -61,6 +65,25 @@
   made-in-abyss-awakening: (
     ..abyss, title: "来自深渊：觉醒的神秘", original: "メイドインアビス 目覚める神秘",
     year: "2026", short: "觉醒的神秘",
+  ),
+  kuroko-winter-1: (
+    ..kuroko, title: "黑子的篮球 冬季杯总集篇：影与光",
+    original: "黒子のバスケ ウインターカップ総集編 ～影と光～",
+    year: "2016", short: "影与光", format: "总集篇·第一部",
+  ),
+  kuroko-winter-2: (
+    ..kuroko, title: "黑子的篮球 冬季杯总集篇：泪水的前方",
+    original: "黒子のバスケ ウインターカップ総集編 ～涙の先へ～",
+    year: "2016", short: "泪水的前方", format: "总集篇·第二部",
+  ),
+  kuroko-winter-3: (
+    ..kuroko, title: "黑子的篮球 冬季杯总集篇：门的另一侧",
+    original: "黒子のバスケ ウインターカップ総集編 ～扉の向こう～",
+    year: "2016", short: "门的另一侧", format: "总集篇·第三部",
+  ),
+  kuroko-last-game: (
+    ..kuroko, title: "黑子的篮球：终极一战", original: "劇場版 黒子のバスケ LAST GAME",
+    year: "2017", short: "终极一战",
   ),
 )
 
