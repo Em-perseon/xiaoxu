@@ -1,33 +1,23 @@
-#import "../../../../config.typ": template, tufted
+#import "../../../../config.typ": template
+#import "../../../_components.typ": chapter-list, guide-index, guide-roadmap
 
-#import "../../../_components.typ": chapter-list
+#let title = "视觉生成模型的漫游指南"
+#show: template.with(title: title)
 
-#show: template.with(
-  title: "视觉生成模型的漫游指南",
-)
+#guide-index(title, "luncheon", with-outline: true)[
+  == 推荐阅读顺序 <loc-5>
 
-#context {
-  if target() == "html" {
-    html.elem("a", attrs: (class: "back-link", href: "/xiaoxu/docs/technical-docs/"))[← 返回技术文档]
-  }
-}
+  本专题按“先建空间 → 再懂生成范式 → 再换骨干网络 → 最后接上文本条件”的顺序组织，各章之间前后衔接，建议顺着往下读：
 
-#heading(level: 1, outlined: false)[视觉生成模型的漫游指南]
-
-#outline(title: [目录], depth: 3)
-
-== 推荐阅读顺序 <loc-5>
-
-本专题按“先建空间 → 再懂生成范式 → 再换骨干网络 → 最后接上文本条件”的顺序组织，各章之间前后衔接，建议顺着往下读：
-
-#chapter-list("视觉生成模型专题文章", (
-  ("vae/", "VAE：隐空间与变分自编码器", "空间压缩"),
-  ("ddpm/", "DDPM：去噪扩散概率模型", "离散扩散"),
-  ("score-and-sde/", "Score-Based Model 与 SDE 统一视角", "连续统一"),
-  ("flow-matching/", "Flow Matching：从扩散到直线概率流", "现代范式"),
-  ("backbone-unet-dit/", "去噪骨干演进：U-Net、ViT 与 DiT", "网络架构"),
-  ("clip/", "CLIP：视觉与语言的语义桥梁", "条件控制"),
-))
+  #chapter-list("视觉生成模型专题文章", (
+    ("vae/", "VAE：隐空间与变分自编码器", "空间压缩"),
+    ("ddpm/", "DDPM：去噪扩散概率模型", "离散扩散"),
+    ("score-and-sde/", "Score-Based Model 与 SDE 统一视角", "连续统一"),
+    ("flow-matching/", "Flow Matching：从扩散到直线概率流", "现代范式"),
+    ("backbone-unet-dit/", "去噪骨干演进：U-Net、ViT 与 DiT", "网络架构"),
+    ("clip/", "CLIP：视觉与语言的语义桥梁", "条件控制"),
+  ))
+]
 
 #let summary-box(title, body) = context {
   if target() == "html" {
@@ -58,19 +48,9 @@
 3. *骨干问题（用什么网络来预测噪声或速度）：* 负责每一步去噪的神经网络长什么样？——架构上经历了 *U-Net → ViT / DiT* 的升级，而且它与上面的生成范式是解耦的。
 4. *条件问题（怎么听懂人类自然语言）：* 如何让生成过程严格按照文字描述来画，而不是随机盲画？——*CLIP* 负责对齐图文语义，再配合 Cross-Attention、adaLN 与 Classifier-Free Guidance（CFG）把条件注入去噪网络。
 
-#context {
-  if target() == "html" {
-    html.elem("figure", attrs: (class: "agent-eval-figure"))[
-      #image("generative-roadmap.svg")
-      #html.elem("figcaption")[四大模块如何拼装成现代文生图系统：VAE 负责像素与潜空间互转，DDPM / Score-SDE / Flow Matching 定义分布搬运的数学目标，U-Net / DiT 担任去噪骨干，CLIP 提供跨模态文本条件。]
-    ]
-  } else {
-    figure(
-      image("generative-roadmap.svg", width: 100%),
-      caption: [四大模块拼装成现代文生图系统的全景架构。],
-    )
-  }
-}
+#guide-roadmap(
+  image("generative-roadmap.svg", width: 100%, alt: "四大模块拼装成现代文生图系统的全景架构。"),
+)[四大模块如何拼装成现代文生图系统：VAE 负责像素与潜空间互转，DDPM / Score-SDE / Flow Matching 定义分布搬运的数学目标，U-Net / DiT 担任去噪骨干，CLIP 提供跨模态文本条件。]
 
 == 两条主线的演进逻辑
 

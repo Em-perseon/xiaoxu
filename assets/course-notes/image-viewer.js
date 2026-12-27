@@ -1,5 +1,5 @@
 (() => {
-  const images = [...document.querySelectorAll('.course-note img[alt]')]
+  const images = [...document.querySelectorAll('.course-note img[alt], .guide-roadmap img[alt]')]
     .filter(image => image.alt.trim());
   if (!images.length) return;
 
@@ -23,14 +23,23 @@
   const close = dialog.querySelector('[data-close]');
   const caption = dialog.querySelector('.course-image-caption');
   let trigger;
+  let diagramWidth = 0;
   let priorOverflow;
 
   function resetZoom() {
     zoom.setAttribute('aria-pressed', 'false');
-    zoom.textContent = '放大 2×';
+    zoom.textContent = diagramWidth ? '放大' : '放大 2×';
     enlarged.style.width = '';
     stage.classList.remove('is-zoomed');
     stage.scrollTo(0, 0);
+  }
+
+  function zoomIn() {
+    const fittedWidth = enlarged.getBoundingClientRect().width;
+    stage.classList.add('is-zoomed');
+    enlarged.style.width = Math.max(fittedWidth * 2, diagramWidth) + 'px';
+    zoom.setAttribute('aria-pressed', 'true');
+    zoom.textContent = '适应窗口';
   }
 
   for (const image of images) {
@@ -45,6 +54,9 @@
     button.append(image);
     button.addEventListener('click', () => {
       trigger = button;
+      diagramWidth = image.closest('.guide-roadmap') ? image.naturalWidth : 0;
+      dialog.classList.toggle('roadmap-viewer', diagramWidth > 0);
+      dialog.querySelector('.course-image-toolbar span').textContent = diagramWidth ? '专题全景图' : '图片大图';
       enlarged.src = image.currentSrc || image.src;
       enlarged.alt = image.alt;
       caption.textContent = image.alt;
@@ -52,17 +64,15 @@
       priorOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       dialog.showModal();
+      // On phones a fitted diagram would barely be larger than the preview.
+      if (diagramWidth && stage.clientWidth < 760) zoomIn();
       close.focus();
     });
   }
 
   zoom.addEventListener('click', () => {
     if (zoom.getAttribute('aria-pressed') === 'true') return resetZoom();
-    const fittedWidth = enlarged.getBoundingClientRect().width;
-    stage.classList.add('is-zoomed');
-    enlarged.style.width = `${fittedWidth * 2}px`;
-    zoom.setAttribute('aria-pressed', 'true');
-    zoom.textContent = '适应窗口';
+    zoomIn();
   });
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {

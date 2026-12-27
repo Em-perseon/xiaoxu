@@ -35,7 +35,7 @@
 
 // 首页按这里的顺序展示，完整目录保留所有条目。
 #let guide-topics = (
-  ("llm/", "大语言模型", "RAG · 强化学习 · 智能体记忆 · 企业本体"),
+  ("llm/", "大语言模型", "强化学习 · RAG · 智能体记忆 · 企业本体"),
   ("ai-infra/", "大模型 Infra", "分布式训练 · FlashAttention · MLA · MoE · 量化 · vLLM"),
   ("cv-generative/", "视觉生成模型", "VAE · DDPM · Flow Matching · DiT · CLIP"),
 )
@@ -53,12 +53,12 @@
 // Build each row in code so Typst doesn't parse the number as a separate list.
 #let chapter-list(label, chapters) = context {
   if target() == "html" {
-    html.nav(class: "section-index chapters", aria-label: label, {
+    html.nav(class: "chapters", aria-label: label, {
       for (i, (path, title, note)) in chapters.enumerate() {
         html.a(
           href: path,
           html.span(class: "chapter-number", str(i + 1) + ".")
-            + html.span(title)
+            + html.span(class: "chapter-title", title)
             + html.small(note),
         )
       }
@@ -118,6 +118,7 @@
 #let section-cover(name, art, parent) = {
   let (href, label) = (
     docs: ("/xiaoxu/docs/", "← 返回 Docs"),
+    technical: ("/xiaoxu/docs/technical-docs/", "← 返回技术文档"),
     blog: ("/xiaoxu/blog/", "← 返回 Blog"),
     backlog: ("/xiaoxu/blog/backlog/", "← 返回补坑手记"),
   ).at(parent)
@@ -128,6 +129,37 @@
   ]
 }
 
+// 指南先列出可直接阅读的章节。较长的导读另有页内目录。
+#let guide-index(title, art, with-outline: false, body) = context {
+  if target() == "html" {
+    section-cover(title, art, "technical")
+    body
+    if with-outline {
+      html.elem("details", attrs: (class: "guide-outline",))[
+        #html.elem("summary")[正文目录]
+        #outline(title: none, depth: 3)
+      ]
+    }
+  } else {
+    heading(level: 1, outlined: false, title)
+    if with-outline { outline(title: [目录], depth: 3) }
+    body
+  }
+}
+
+#let guide-roadmap(diagram, caption) = context {
+  if target() == "html" {
+    html.elem("link", attrs: (rel: "stylesheet", href: "/xiaoxu/assets/course-notes/image-viewer.css"))
+    html.elem("script", attrs: (src: "/xiaoxu/assets/course-notes/image-viewer.js", defer: ""))[]
+    html.elem("figure", attrs: (class: "guide-roadmap"))[
+      #diagram
+      #html.elem("figcaption", caption)
+    ]
+  } else {
+    figure(diagram, caption: diagram.alt)
+  }
+}
+
 #let page-title(name, intro, art: none) = html.div(class: "page-title")[
   #html.div[
     #html.h1[#name]
@@ -135,11 +167,6 @@
   ]
   #art
 ]
-
-#let entry(href, name, description) = html.a(
-  href: href,
-  [#html.strong[#name]#html.small[#description]],
-)
 
 #let recent(path, title, date) = html.a(href: path + "/")[
   #html.span[#title]

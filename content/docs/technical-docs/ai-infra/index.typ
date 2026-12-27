@@ -1,33 +1,23 @@
-#import "../../../../config.typ": template, tufted
+#import "../../../../config.typ": template
+#import "../../../_components.typ": chapter-list, guide-index, guide-roadmap
 
-#import "../../../_components.typ": chapter-list
+#let title = "大模型 Infra 的漫游指南"
+#show: template.with(title: title)
 
-#show: template.with(
-  title: "大模型 Infra 的漫游指南",
-)
+#guide-index(title, "station", with-outline: true)[
+  == 推荐阅读顺序 <loc-6>
 
-#context {
-  if target() == "html" {
-    html.elem("a", attrs: (class: "back-link", href: "/xiaoxu/docs/technical-docs/"))[← 返回技术文档]
-  }
-}
+  本专题按“先训得起来 → 再优化核心算子与架构 → 最后做好低比特与高并发推理”的顺序组织，建议顺着往下读：
 
-#heading(level: 1, outlined: false)[大模型 Infra 的漫游指南]
-
-#outline(title: [目录], depth: 3)
-
-== 推荐阅读顺序 <loc-6>
-
-本专题按“先训得起来 → 再优化核心算子与架构 → 最后做好低比特与高并发推理”的顺序组织，建议顺着往下读：
-
-#chapter-list("大模型 Infra 专题文章", (
-  ("distributed-training/", "分布式训练：从 DP、DDP 到 DeepSpeed ZeRO", "训练并行"),
-  ("flash-attention/", "FlashAttention：IO 感知的精确注意力", "算子优化"),
-  ("kv-cache-and-mla/", "KV Cache 与 MLA：注意力显存压缩演进", "显存压缩"),
-  ("moe/", "MoE 与 DeepSeekMoE：稀疏激活的混合专家架构", "稀疏架构"),
-  ("quantization/", "模型量化：从基础映射到 LLM.int8()", "低比特压缩"),
-  ("vllm/", "vLLM 与 PagedAttention：像操作系统一样管显存", "推理引擎"),
-))
+  #chapter-list("大模型 Infra 专题文章", (
+    ("distributed-training/", "分布式训练：从 DP、DDP 到 DeepSpeed ZeRO", "训练并行"),
+    ("flash-attention/", "FlashAttention：IO 感知的精确注意力", "算子优化"),
+    ("kv-cache-and-mla/", "KV Cache 与 MLA：注意力显存压缩演进", "显存压缩"),
+    ("moe/", "MoE 与 DeepSeekMoE：稀疏激活的混合专家架构", "稀疏架构"),
+    ("quantization/", "模型量化：从基础映射到 LLM.int8()", "低比特压缩"),
+    ("vllm/", "vLLM 与 PagedAttention：像操作系统一样管显存", "推理引擎"),
+  ))
+]
 
 #let summary-box(title, body) = context {
   if target() == "html" {
@@ -59,19 +49,9 @@
 
 本专题整理了六项最核心的大模型 Infra 技术——*分布式训练（DP / DDP / ZeRO）*、*FlashAttention*、*KV Cache 与 MLA*、*MoE*、*模型量化*、*vLLM（PagedAttention）*。它们并非彼此割裂的技巧，而是分别站在训练集群、GPU 算子、Transformer 架构和推理引擎四层，逐一凿穿上述三堵墙。
 
-#context {
-  if target() == "html" {
-    html.elem("figure", attrs: (class: "agent-eval-figure"))[
-      #image("infra-roadmap.svg")
-      #html.elem("figcaption")[大模型 Infra 六大核心模块全景：左侧解决大规模训练的显存与多卡通信瓶颈，中间在算子与架构层打破注意力 IO 墙、KV Cache 膨胀和稠密算力上限，右侧在推理部署层通过低比特量化与分页显存管理拉满吞吐。]
-    ]
-  } else {
-    figure(
-      image("infra-roadmap.svg", width: 100%),
-      caption: [大模型 Infra 六大核心模块全景图。],
-    )
-  }
-}
+#guide-roadmap(
+  image("infra-roadmap.svg", width: 100%, alt: "大模型 Infra 六大核心模块全景图。"),
+)[大模型 Infra 六大核心模块全景：左侧解决大规模训练的显存与多卡通信瓶颈，中间在算子与架构层打破注意力 IO 墙、KV Cache 膨胀和稠密算力上限，右侧在推理部署层通过低比特量化与分页显存管理拉满吞吐。]
 
 == 三段式演进逻辑
 

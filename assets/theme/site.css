@@ -415,15 +415,12 @@ section:has(> .section-title) > p {
 }
 
 .guide strong {
-    flex: 0 0 8rem;
-}
-
-.guide strong, .entries strong {
+    flex: 0 0 12rem;
     font-size: 1.04rem;
     font-weight: 500;
 }
 
-.topics, .entries small {
+.topics {
     display: block;
     font-size: 0.9rem;
     color: var(--muted);
@@ -435,11 +432,7 @@ section:has(> .section-title) > p {
     margin-block: 2.25rem 0.62rem;
 }
 
-.directory .guide strong {
-    flex-basis: 12rem;
-}
-
-.directory .guide:is(:hover, :focus-visible) .topics,
+.guide:is(:hover, :focus-visible) .topics,
 .directory footer a:hover {
     color: var(--ink);
 }
@@ -448,28 +441,6 @@ section:has(> .section-title) > p {
     margin-top: 2.2rem;
     font-size: 0.9rem;
     color: var(--muted);
-}
-
-/* Topic links */
-.entries {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2rem;
-}
-
-.collections {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.entries a {
-    display: block;
-    padding-block: 0.85rem;
-}
-
-.entries strong {
-    display: block;
-    line-height: 1.6;
-    margin-bottom: 0.18rem;
 }
 
 /* Blog lists and yearly archives */
@@ -706,10 +677,6 @@ section:has(> .section-title) > p {
         margin-block: 1.85rem 0.32rem;
     }
 
-    .directory .guide {
-        padding-block: 0.64rem;
-    }
-
     .directory footer {
         margin-top: 1.75rem;
     }
@@ -739,16 +706,9 @@ section:has(> .section-title) > p {
         aspect-ratio: 3.65;
     }
 
-    .entries {
-        grid-template-columns: 1fr;
-    }
-
-    .entries a {
-        padding-block: 0.65rem;
-    }
-
     .guide {
         display: block;
+        padding-block: 0.64rem;
     }
 
     .topics {
@@ -828,12 +788,12 @@ section:has(> .section-title) > p {
         font-size: 0.84rem;
     }
 
-    .recent a, .guide, .guide strong, .entries strong {
+    .recent a, .guide, .guide strong {
         font-size: 1rem;
         gap: 0.7rem;
     }
 
-    .topics, .entries small {
+    .topics {
         font-size: 0.84rem;
         word-break: keep-all;
         overflow-wrap: anywhere;
