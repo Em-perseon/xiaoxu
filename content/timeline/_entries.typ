@@ -4,6 +4,7 @@
 )
 
 #let entries = (
+  entry("2026-12-30", "blog/jinri-shoubang", "今日首蚌")[],
   entry("2026-12-26", "docs/course-notes/database", "数据库概论")[
     最近翻到大二下的数据库笔记，才发现当时记得这么详细。王老师讲得很好，我最后却没考好。把五章笔记和 MySQL 的常用操作放上来，希望还能帮到有需要的人。
   ],

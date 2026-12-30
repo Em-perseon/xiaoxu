@@ -2,6 +2,7 @@
 
 #let groups = (
   life: (name: "生活随笔", articles: (
+    ("jinri-shoubang", "今日首蚌", "2026-12-30"),
     ("small-town-test-taker", "小镇做题家", "2026-12-21"),
     ("family-and-marriage", "关于家庭与婚姻的一些思考", "2026-12-16"),
     ("sense-of-order", "关于秩序感", "2026-12-10"),
