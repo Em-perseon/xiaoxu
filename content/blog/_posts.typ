@@ -17,6 +17,7 @@
     ("2026-06-01-experiment-notes", "实验小记", "2026-06-01"),
   )),
   tinkering: (name: "瞎折腾", articles: (
+    ("tinkering/vtuber-and-zotero", "新年第一天，我和 Zotero 都有了新装备", "2027-01-01"),
     ("tinkering/can-jev-do-scheduling", "Can JEV Do Scheduling?", "2026-09-23"),
     ("tinkering/clash-verge-node", "我要成为菲律宾人", "2026-09-05"),
   )),

@@ -4,6 +4,9 @@
 )
 
 #let entries = (
+  entry("2027-01-01", "blog/tinkering/vtuber-and-zotero", "新年第一天，我和 Zotero 都有了新装备")[
+    元旦折腾了两件事：让 Codex 不到半小时把日常照做成能直播的 VTuber 模型，还自己搓了个 Zotero 插件（zotero-verso），把论文对话按篇绑定并分出 main / sub 问题。
+  ],
   entry("2026-12-30", "blog/jinri-shoubang", "今日首蚌")[
     早上醒来发现寝室断电到晚上七点，手机和充电宝凑一块儿也只续命到 27 个电；两小时紧急凑完比赛队伍，躲去实验室又撞上大检查，被老师戳着问学院和导师时甚至当场自爆。真切体会了一把地球 Online 是个开放世界。
   ],
